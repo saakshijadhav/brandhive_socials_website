@@ -4,8 +4,9 @@
  * Load after framer-components.css. Do not reorder sections.
  * ========================================================================== */
 
-/* Preloader: owned overlay (outside Framer) — one rise + letter stagger */
-.bh-preloader {
+/* Preloader: owned overlay — letter stagger (keyframes also injected by JS) */
+.bh-preloader,
+#bh-preloader {
   position: fixed;
   inset: 0;
   z-index: 100000;
@@ -13,80 +14,17 @@
   align-items: center;
   justify-content: center;
   pointer-events: all;
-}
-
-.bh-preloader__bg {
-  position: absolute;
-  inset: 0;
   background: var(--token-88d5059b-bc5d-4e0a-ad79-b21e9a2c4948, #0a0a0a);
 }
 
-.bh-preloader__text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  margin: 0;
-  will-change: transform, opacity;
-}
-
-.bh-preloader__label {
-  margin: 0;
-  font-family: "Inter", "Inter Placeholder", sans-serif;
-  font-size: 38px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 110%;
-  color: #fff;
-  white-space: nowrap;
-}
-
-.bh-preloader-line {
-  white-space: nowrap;
-}
-
-.bh-preloader-char {
-  display: inline-block !important;
-  opacity: 0;
-  filter: blur(5px);
-  transform: translateY(270px);
-  will-change: transform, opacity, filter;
-}
-
-.bh-preloader-text--play .bh-preloader-char {
-  animation: bh-preloader-char-in 0.4s cubic-bezier(0.96, -0.02, 0.38, 1.01)
-    forwards;
-}
-
-@keyframes bh-preloader-char-in {
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-}
-
-.bh-preloader-text--play {
-  opacity: 0.001;
-  transform: translate(-50%, -50%) translateY(640px);
-  animation: bh-preloader-rise 2.1s cubic-bezier(0.56, 0.22, 0.05, 0.99)
-    forwards;
-}
-
-@keyframes bh-preloader-rise {
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) translateY(0);
-  }
-}
-
+#bh-preloader.bh-preloader-exit,
 .bh-preloader.bh-preloader-exit {
   opacity: 0 !important;
-  transition: opacity 0.45s ease !important;
+  transition: opacity 0.5s ease !important;
   pointer-events: none !important;
 }
 
-/* Hide Framer's SSR/hydrated loader forever once we own the intro */
+/* Hide Framer's SSR/hydrated loader — we own the intro */
 .framer-143iyx0-container,
 .framer-1lgjvo2-container,
 html.bh-preloader-playing .framer-143iyx0-container,
@@ -97,16 +35,6 @@ html.bh-preloader-done .framer-1lgjvo2-container {
   visibility: hidden !important;
   pointer-events: none !important;
   opacity: 0 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bh-preloader-char,
-  .bh-preloader-text--play {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: translate(-50%, -50%) translateY(0) !important;
-    animation: none !important;
-  }
 }
 
 /* --- utilities.css --- */
