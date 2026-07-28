@@ -5,8 +5,35 @@
     <title>BrandHive Socials - Web Design, Branding &amp; Digital Growth</title>
     <script src="js/title-lock.js?v=1"></script>
     <script src="js/editor-bar-preload.js"></script>
+    <style id="bh-preloader-critical">
+      .framer-143iyx0-container,
+      .framer-1lgjvo2-container {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
+      }
+      html.bh-preloader-playing:not(.bh-preloader-done)::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: #0a0a0a;
+        pointer-events: all;
+      }
+      .bh-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a0a0a;
+      }
+    </style>
+    <script src="js/preloader-letters.js?v=6"></script>
     <!-- Runtime rebrand: keep BrandHive Socials after Framer hydration -->
-    <script src="js/rebrand-patch.js?v=56"></script>
+    <script src="js/rebrand-patch.js?v=82"></script>
     <!-- Start of headStart -->
 
     <!-- End of headStart -->
@@ -84,8 +111,8 @@
     <link rel="canonical" href="https://brandhivesocials.com/" />
     <meta property="og:url" content="https://brandhivesocials.com/" />
     <link rel="stylesheet" href="css/framer-components.css" />
-    <link rel="stylesheet" href="css/brandhive.css?v=18" />
-    <script src="js/brandhive.js?v=5" defer></script>
+    <link rel="stylesheet" href="css/brandhive.css?v=61" />
+    <script src="js/brandhive.js?v=14" defer></script>
     <!-- Start of headEnd -->
 
     <!-- End of headEnd -->
@@ -2508,8 +2535,7 @@
                     style="height: 100%; width: 100%"
                   >
                     <div
-                      class="framer-1b4e3p4"
-                      data-framer-appear-id="1b4e3p4"
+                      class="framer-1b4e3p4 bh-preloader-text"
                       data-framer-component-type="RichTextContainer"
                       style="
                         --extracted-r6o4lv: var(
@@ -2542,163 +2568,7 @@
                           );
                         "
                       >
-                        <span style="white-space: nowrap"
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >B</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >r</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >a</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >n</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >d</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >H</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >i</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >v</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >e</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >&nbsp;</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >S</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >o</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >c</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >i</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >a</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >l</span
-                          ><span
-                            style="
-                              display: inline-block;
-                              opacity: 0.001;
-                              filter: blur(5px);
-                              transform: translateX(0px) translateY(270px)
-                                scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
-                            "
-                            >s</span
-                          ></span
-                        >
-                        <span style="white-space: nowrap"></span>
+                        <span class="bh-preloader-line"><span class="bh-preloader-char" style="animation-delay:0.300s">B</span><span class="bh-preloader-char" style="animation-delay:0.390s">r</span><span class="bh-preloader-char" style="animation-delay:0.480s">a</span><span class="bh-preloader-char" style="animation-delay:0.570s">n</span><span class="bh-preloader-char" style="animation-delay:0.660s">d</span><span class="bh-preloader-char" style="animation-delay:0.750s">H</span><span class="bh-preloader-char" style="animation-delay:0.840s">i</span><span class="bh-preloader-char" style="animation-delay:0.930s">v</span><span class="bh-preloader-char" style="animation-delay:1.020s">e</span><span class="bh-preloader-char" style="animation-delay:1.110s">&nbsp;</span><span class="bh-preloader-char" style="animation-delay:1.200s">S</span><span class="bh-preloader-char" style="animation-delay:1.290s">o</span><span class="bh-preloader-char" style="animation-delay:1.380s">c</span><span class="bh-preloader-char" style="animation-delay:1.470s">i</span><span class="bh-preloader-char" style="animation-delay:1.560s">a</span><span class="bh-preloader-char" style="animation-delay:1.650s">l</span><span class="bh-preloader-char" style="animation-delay:1.740s">s</span></span>
                       </p>
                     </div>
                     <div
@@ -2732,6 +2602,10 @@
                     <div class="framer-1kxwov3" data-framer-name="Content">
                       <div class="framer-13u7xh5" data-framer-name="Top">
                         <div class="framer-1spzsp8" data-framer-name="Company">
+                          <div class="bh-hero-brand" aria-label="BrandHive Socials">
+                            <p class="bh-hero-brand__word">BrandHive</p>
+                            <p class="bh-hero-brand__word">Socials</p>
+                          </div>
                           <div class="framer-al5dzj" data-framer-name="Title">
                             <div
                               class="framer-13yua5i"
@@ -3525,6 +3399,10 @@
                     <div class="framer-1kxwov3" data-framer-name="Content">
                       <div class="framer-13u7xh5" data-framer-name="Top">
                         <div class="framer-1spzsp8" data-framer-name="Company">
+                          <div class="bh-hero-brand" aria-label="BrandHive Socials">
+                            <p class="bh-hero-brand__word">BrandHive</p>
+                            <p class="bh-hero-brand__word">Socials</p>
+                          </div>
                           <div class="framer-al5dzj" data-framer-name="Title">
                             <div
                               class="framer-13yua5i"
@@ -4981,7 +4859,7 @@
                           class="framer-text framer-styles-preset-1yvd34u"
                           data-styles-preset="GKtOymhXV"
                         >
-                          Projects.
+                          Work.
                         </h2>
                       </div>
                     </div>
@@ -4995,7 +4873,7 @@
                           class="framer-text framer-styles-preset-1yvd34u"
                           data-styles-preset="GKtOymhXV"
                         >
-                          Projects.
+                          Work.
                         </h2>
                       </div>
                     </div>
@@ -20395,14 +20273,14 @@
                     <div class="about__actions" aria-label="Founder links">
                       <a target="_blank" rel="noopener noreferrer"
                         class="about__button about__button--outline"
-                        href="https://calendly.com/saakshi_jadhav/discovery-call"
+                        href="https://topmate.io/saakshi_jadhav?utm_source=public_profile&utm_campaign=saakshi_jadhav"
                       >
                         <span>Book a discovery call</span>
                         <span class="about__arrow" aria-hidden="true">→</span>
                       </a>
                       <a
                         class="about__button about__button--solid"
-                        href="https://www.linkedin.com/company/brandhive-socials/"
+                        href="https://www.linkedin.com/in/saakshijadhav/"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -21112,7 +20990,7 @@
                             data-reset="button"
                             href="https://calendly.com/saakshi_jadhav/discovery-call"
                             target="_blank"
-                            rel="noopener"
+                            rel="noopener noreferrer"
                             style="
                               background-color: var(
                                 --token-88d5059b-bc5d-4e0a-ad79-b21e9a2c4948,
@@ -40525,8 +40403,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-1ik74v framer-9085i4"
                               data-framer-name="Desktop"
-                              href="./"
-                              data-framer-page-link-current="true"
+                              href="#about"
                             >
                               <div
                                 class="framer-mdcx06"
@@ -40569,7 +40446,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Home
+                                  About
                                 </p>
                               </div>
                             </a>
@@ -40582,8 +40459,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-la8boq framer-9085i4"
                               data-framer-name="Phone"
-                              href="./"
-                              data-framer-page-link-current="true"
+                              href="#about"
                             >
                               <div
                                 class="framer-1pcds7y"
@@ -40610,7 +40486,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Home
+                                  About
                                 </p>
                               </div>
                             </a>
@@ -40625,7 +40501,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-1ik74v framer-9085i4"
                               data-framer-name="Desktop"
-                              href="./Socials"
+                              href="#projects"
                             >
                               <div
                                 class="framer-mdcx06"
@@ -40668,7 +40544,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Socials
+                                  Work
                                 </p>
                               </div>
                             </a>
@@ -40681,7 +40557,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-la8boq framer-9085i4"
                               data-framer-name="Phone"
-                              href="./Socials"
+                              href="#projects"
                             >
                               <div
                                 class="framer-1pcds7y"
@@ -40708,7 +40584,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Socials
+                                  Work
                                 </p>
                               </div>
                             </a>
@@ -40723,7 +40599,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-1ik74v framer-9085i4"
                               data-framer-name="Desktop"
-                              href="./projects"
+                              href="#services"
                             >
                               <div
                                 class="framer-mdcx06"
@@ -40766,7 +40642,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Projects
+                                  Services
                                 </p>
                               </div>
                             </a>
@@ -40779,7 +40655,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-la8boq framer-9085i4"
                               data-framer-name="Phone"
-                              href="./projects"
+                              href="#services"
                             >
                               <div
                                 class="framer-1pcds7y"
@@ -40806,7 +40682,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Projects
+                                  Services
                                 </p>
                               </div>
                             </a>
@@ -40821,7 +40697,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-1ik74v framer-9085i4"
                               data-framer-name="Desktop"
-                              href="./blog"
+                              href="#packages"
                             >
                               <div
                                 class="framer-mdcx06"
@@ -40864,7 +40740,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Blog
+                                  Packages
                                 </p>
                               </div>
                             </a>
@@ -40877,7 +40753,7 @@ Pricing.
                             <a
                               class="framer-hsU2i framer-RKppn framer-1ik74v framer-v-la8boq framer-9085i4"
                               data-framer-name="Phone"
-                              href="./blog"
+                              href="#packages"
                             >
                               <div
                                 class="framer-1pcds7y"
@@ -40904,7 +40780,7 @@ Pricing.
                                     );
                                   "
                                 >
-                                  Blog
+                                  Packages
                                 </p>
                               </div>
                             </a>
@@ -41997,7 +41873,7 @@ Pricing.
     <script type="importmap">
       {
         "imports": {
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs": "./js/framer-site/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs?v=39",
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs": "./js/framer-site/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs?v=40",
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/script_main.DTD0JGLL.mjs": "./js/framer-site/script_main.DTD0JGLL.mjs",
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/q5ePSxRPK.BJyjX5Uz.mjs": "./js/framer-site/q5ePSxRPK.BJyjX5Uz.mjs",
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/qBz_H6jdv.DmhDF5f6.mjs": "./js/framer-site/qBz_H6jdv.DmhDF5f6.mjs",

@@ -23,44 +23,38 @@
   var FOOTER_INSTAGRAM_URL = "https://www.instagram.com/brandhivesocials/";
   var FOOTER_LINKEDIN_URL =
     "https://www.linkedin.com/company/brandhive-socials/";
-  var HERO_LEAD = "No generic branding. No empty content strategies.";
-  var HERO_DETAIL =
-    "Just LinkedIn profiles, content, and positioning that help founders, CXOs, and business leaders attract qualified leads and build lasting authority.";
-  var HERO_SERVICES = [
-    "LinkedIn Personal Branding",
-    "LinkedIn Company Branding",
-    "LinkedIn Influencer Marketing",
-    "Lead Generation, Corporate",
-    "School LinkedIn Seminars",
-  ];
+  var TOPMATE_URL =
+    "https://topmate.io/saakshi_jadhav?utm_source=public_profile&utm_campaign=saakshi_jadhav";
+  var CALENDLY_URL = "https://calendly.com/saakshi_jadhav/discovery-call";
+  var LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/saakshijadhav/";
   var FAQ_ITEMS = [
     {
       q: "Who is this service for?",
-      a: "Founders, CXOs, and B2B leaders who want LinkedIn to drive authority and qualified leads - not vanity metrics. Whether you need The Foundation, The Immersion, Lead Generation, Refined, or Company Page Branding, we match the package to where you are and where you want to go.",
+      a: "If you're a high-impact entrepreneur/ leader ready to step into the spotlight on LinkedIn and finally get the recognition your work deserves, this is absolutely for you! We're laser-focused on one thing: turning entrepreneurs/ leaders like you into the go-to authority in your space.",
     },
     {
       q: "Will my posts actually sound like me?",
-      a: "Yes. Every package that includes content starts with a discovery questionnaire and voice capture session - your tone, stories, and point of view stay intact.",
+      a: "Yes, absolutely! We learn your voice through a discovery questionnaire before writing anything.",
     },
     {
       q: "How long before I see results?",
-      a: "Most clients see stronger impressions, profile traction, and inbound conversations by month three - when strategy, content, and outreach have time to compound.",
+      a: "Viral posts, real momentum, inbound messages, and booked calls are usually happening by the third month!",
     },
     {
       q: "Do I need to be active online myself?",
-      a: "No. We handle writing, publishing, design, and outreach based on your package. You stay as visible or as private as you prefer.",
+      a: "Not at all! We handle the writing, the strategy, and the outreach, you stay exactly as visible or as private as you want to be.",
     },
     {
       q: "Who all will be working on my account?",
-      a: "A dedicated team: strategist, ghostwriter, social media manager, graphic designer, and - for lead-gen packages - a lead generation specialist.",
+      a: "A powerhouse team, just for you! A ghostwriter, a social media manager, a graphic designer, a lead generation specialist, and a strategist.",
     },
     {
       q: "What's the minimum time commitment?",
-      a: "Three months minimum. That's the runway a LinkedIn brand needs - enough time to build strategy, publish consistently, and let outreach compound.",
+      a: "Three months! That's the runway a personal brand actually needs, enough time to build the strategy properly, get the content running, and let the outreach start compounding.",
     },
     {
       q: "Is Sales Navigator included, or do I pay extra?",
-      a: "Included in The Immersion and Lead Generation, Refined. Your Sales Navigator Advanced subscription is bundled - nothing extra on top.",
+      a: "Included! Your Sales Navigator subscription comes fully bundled into the package for our lead generation services. Nothing extra will be charged.",
     },
   ];
   var SERVICE_CARDS = [
@@ -140,44 +134,138 @@
       image: "assets/images/service-linkedin-influencer-marketing.jpg",
     },
   ];
-  var PROJECT_SUBTITLE =
-    "Selected LinkedIn success stories across personal branding, company positioning, lead generation, workshops, and influencer campaigns.";
   var PROJECT_CARDS = [
     {
       href: "#",
       title: "Personal Branding.",
-      year: "2026",
+      industry: "Founders & CXOs",
+      scope: ["Profile", "Content", "Positioning"],
+      timeline: "8–12 weeks",
       image: "assets/images/project-linkedin-personal-branding.jpg",
+      description:
+        "A full LinkedIn personal brand build for founders and CXOs — profile architecture, positioning, voice, and a content system that turns visibility into inbound conversations.",
+      challengesLead:
+        "Most founder profiles look busy but say little. The real gaps usually include:",
+      challenges: [
+        "Unclear positioning and weak first impression",
+        "Inconsistent voice across posts and profile",
+        "No system to turn visibility into conversations",
+      ],
+      approach:
+        "We rebuild the profile, lock a sharp narrative, and install a content cadence that compounds authority without sounding generic.",
+      finalThoughts:
+        "The outcome is a LinkedIn presence that feels considered, credible, and ready to open the right doors — not just another polished page.",
+      liveUrl: TOPMATE_URL,
     },
     {
       href: "#",
       title: "Company Branding.",
-      year: "2026",
+      industry: "B2B Brands",
+      scope: ["Page", "Messaging", "Presence"],
+      timeline: "6–10 weeks",
       image: "assets/images/project-linkedin-company-branding.jpg",
+      description:
+        "Company page strategy that matches the brand’s market stance — visual system, messaging, and page experience designed to attract the right buyers and talent.",
+      challengesLead:
+        "Company pages often underperform because they treat LinkedIn like a brochure. Common issues:",
+      challenges: [
+        "Generic messaging that fails to attract buyers",
+        "Weak visual identity across the page",
+        "No clear content rhythm for the brand",
+      ],
+      approach:
+        "We align page identity, audience messaging, and a presence plan so the company reads as intentional to customers and talent alike.",
+      finalThoughts:
+        "A strong company page becomes a quiet growth asset — consistent, on-brand, and built to earn trust before the first call.",
+      liveUrl: TOPMATE_URL,
     },
     {
       href: "#",
       title: "Lead Generation.",
-      year: "2026",
+      industry: "B2B Pipeline",
+      scope: ["Outreach", "ICP", "Funnel"],
+      timeline: "8–12 weeks",
       image: "assets/images/project-linkedin-lead-generation.jpg",
+      description:
+        "Targeted LinkedIn outreach and funnel design for B2B teams — ICP clarity, Sales Navigator workflows, and messaging that starts real business conversations.",
+      challengesLead:
+        "Spray-and-pray outreach burns lists and trust. Typical friction points:",
+      challenges: [
+        "Fuzzy ICP and noisy prospect lists",
+        "Messages that feel templated and cold",
+        "No clear path from reply to qualified conversation",
+      ],
+      approach:
+        "We tighten ICP, build Sales Navigator workflows, and write sequences designed to earn replies — then hand off conversations that matter.",
+      finalThoughts:
+        "Lead gen works when outreach feels human and specific. The goal is qualified pipeline, not vanity activity.",
+      liveUrl: TOPMATE_URL,
     },
     {
       href: "#",
       title: "Workshops & Seminars.",
-      year: "2026",
+      industry: "Institutions & Teams",
+      scope: ["Training", "Branding", "Networking"],
+      timeline: "2–6 weeks",
       image: "assets/images/project-linkedin-workshops.jpg",
+      description:
+        "Interactive LinkedIn workshops for institutions and teams — practical sessions on profiles, personal branding, and networking that students and professionals can apply immediately.",
+      challengesLead:
+        "One-off lectures rarely change behavior. Sessions fall short when:",
+      challenges: [
+        "Content stays theoretical with no hands-on work",
+        "Profiles and networking habits never get rebuilt",
+        "Formats ignore institutional constraints",
+      ],
+      approach:
+        "We run practical labs — profile rewrites, positioning drills, and networking exercises — formatted for campuses and teams.",
+      finalThoughts:
+        "Participants leave with a clearer LinkedIn system they can use the same week, not a slide deck they forget.",
+      liveUrl: TOPMATE_URL,
     },
     {
       href: "#",
       title: "Influencer Marketing.",
-      year: "2026",
+      industry: "Creator Partnerships",
+      scope: ["Matching", "Campaigns", "Reach"],
+      timeline: "6–10 weeks",
       image: "assets/images/project-linkedin-influencer-marketing.jpg",
+      description:
+        "Creator partnerships on LinkedIn that amplify credibility — matching brands with the right voices, shaping authentic campaigns, and reaching decision-makers with intent.",
+      challengesLead:
+        "Creator spend wastes budget when fit is wrong. Recurring problems:",
+      challenges: [
+        "Mismatched creators and weak brand alignment",
+        "Campaigns that feel promotional, not credible",
+        "Reach without relevance to decision-makers",
+      ],
+      approach:
+        "We match brands with the right LinkedIn voices, shape authentic campaign narratives, and prioritize reach that carries intent.",
+      finalThoughts:
+        "Influencer work on LinkedIn should feel like earned authority — partnerships that travel further because they are believable.",
+      liveUrl: TOPMATE_URL,
     },
     {
       href: "#",
       title: "Integrated LinkedIn Growth.",
-      year: "2026",
+      industry: "Full-funnel Growth",
+      scope: ["Brand", "Content", "Outreach"],
+      timeline: "12–16 weeks",
       image: "assets/images/project-linkedin-growth-campaign.jpg",
+      description:
+        "An end-to-end LinkedIn growth engagement — branding, content, outreach, and measurement working together so presence compounds into authority and qualified demand.",
+      challengesLead:
+        "Siloed LinkedIn work rarely compounds. Growth stalls when:",
+      challenges: [
+        "Brand, content, and outreach run as separate threads",
+        "No shared narrative across the funnel",
+        "Activity is measured without business outcomes",
+      ],
+      approach:
+        "We run brand, content, and outreach as one system — so every post, profile touch, and message reinforces the same growth plan.",
+      finalThoughts:
+        "Integrated growth turns LinkedIn from a channel into an operating system for authority and demand.",
+      liveUrl: TOPMATE_URL,
     },
   ];
   var WHY_CHOOSE = {
@@ -192,6 +280,14 @@
       "We've delivered 50+ LinkedIn branding, lead-gen, workshop, and influencer programs that create real business conversations.",
     card2Title: "Client satisfaction rate",
     image: "assets/images/service-linkedin-personal-branding.jpg",
+  };
+  var HERO_COPY = {
+    quote:
+      '"People do not buy goods and services. They buy relations, stories and magic."',
+    body1:
+      "That is what we build. Brandhive Socials exists for a narrow kind of client, one whose name should carry as much weight as their work. We do not run generic content mills.",
+    body2:
+      "We build a single, considered presence: the profile, the language, the network, and the quiet momentum that turns a LinkedIn page into a business asset.",
   };
 
   function normalizeCopyright(value) {
@@ -288,6 +384,133 @@
         if (/Lauren Thompson/i.test(el.textContent || "")) {
           el.textContent = "Saakshi Jadhav";
         }
+      });
+  }
+
+  function fitHeroBrandWidth(brand) {
+    if (!brand) return;
+    var company = brand.parentElement;
+    if (!company) return;
+    var words = brand.querySelectorAll(".bh-hero-brand__word");
+    if (!words.length) return;
+
+    var available = company.clientWidth;
+    if (available < 40) return;
+
+    // Measure against the longest line ("BrandHive") so both words share one size.
+    var probe = words[0];
+    var lo = 28;
+    var hi = Math.max(lo + 1, Math.floor(available / 4.15));
+    var best = lo;
+
+    // Binary search the largest size that still fits the left column width.
+    for (var i = 0; i < 16; i++) {
+      var mid = Math.floor((lo + hi) / 2);
+      probe.style.setProperty("font-size", mid + "px", "important");
+      if (probe.scrollWidth <= available + 0.5) {
+        best = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+
+    words.forEach(function (word) {
+      word.style.setProperty("font-size", best + "px", "important");
+    });
+  }
+
+  function ensureHeroBrandFit(brand) {
+    if (!brand) return;
+    var runFit = function () {
+      requestAnimationFrame(function () {
+        fitHeroBrandWidth(brand);
+      });
+    };
+
+    if (brand.dataset.bhFitBound === "1") {
+      runFit();
+      return;
+    }
+    brand.dataset.bhFitBound = "1";
+    runFit();
+
+    if (typeof ResizeObserver !== "undefined") {
+      var ro = new ResizeObserver(function () {
+        fitHeroBrandWidth(brand);
+      });
+      ro.observe(brand.parentElement || brand);
+    } else {
+      window.addEventListener("resize", function () {
+        fitHeroBrandWidth(brand);
+      });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(runFit).catch(function () {});
+    }
+  }
+
+  function fixHeroCustomCopy() {
+    document
+      .querySelectorAll('section[data-framer-name="Hero"] .framer-1kxwov3')
+      .forEach(function (content) {
+        // Kill Framer title/socials so they can't reappear after hydration.
+        content
+          .querySelectorAll(
+            '.framer-1spzsp8 [data-framer-name="Title"], .framer-1spzsp8 [data-framer-name="Socials"], .framer-1spzsp8 .framer-al5dzj, .framer-1spzsp8 .framer-gxz29i',
+          )
+          .forEach(function (el) {
+            if (el.closest && el.closest(".bh-hero-brand")) return;
+            el.style.setProperty("display", "none", "important");
+            el.style.setProperty("visibility", "hidden", "important");
+            el.style.setProperty("opacity", "0", "important");
+          });
+
+        var company = content.querySelector(".framer-1spzsp8");
+        if (company) {
+          var brand = company.querySelector(".bh-hero-brand");
+          if (!brand) {
+            brand = document.createElement("div");
+            brand.className = "bh-hero-brand";
+            brand.setAttribute("aria-label", "BrandHive Socials");
+            company.insertBefore(brand, company.firstChild);
+          }
+
+          if (!brand.querySelector(".bh-hero-brand__word")) {
+            brand.innerHTML =
+              '<p class="bh-hero-brand__word">BrandHive</p>' +
+              '<p class="bh-hero-brand__word">Socials</p>';
+          }
+          ensureHeroBrandFit(brand);
+        }
+
+        // Supporting copy lives in the right column (Bottom), above the card.
+        var bottom = content.querySelector(".framer-hsxobt");
+        if (!bottom) return;
+
+        // Keep a single copy block as the first child of the right column.
+        content.querySelectorAll(".bh-hero-copy").forEach(function (stale) {
+          if (stale.parentElement !== bottom) stale.remove();
+        });
+
+        var copy = bottom.querySelector(".bh-hero-copy");
+        if (!copy) {
+          copy = document.createElement("div");
+          copy.className = "bh-hero-copy";
+          copy.innerHTML =
+            '<p class="bh-hero-copy__quote"></p>' +
+            '<p class="bh-hero-copy__body"></p>' +
+            '<p class="bh-hero-copy__body"></p>';
+          bottom.insertBefore(copy, bottom.firstChild);
+        } else if (copy !== bottom.firstElementChild) {
+          bottom.insertBefore(copy, bottom.firstChild);
+        }
+
+        var parts = copy.querySelectorAll("p");
+        if (parts[0]) parts[0].textContent = HERO_COPY.quote;
+        if (parts[1]) parts[1].textContent = HERO_COPY.body1;
+        if (parts[2]) parts[2].textContent = HERO_COPY.body2;
       });
   }
 
@@ -512,55 +735,6 @@
       });
   }
 
-  function fixHeroCopy() {
-    document.querySelectorAll(".framer-1h9hge5 h1").forEach(function (heading) {
-      var desired = HERO_LEAD + " " + HERO_DETAIL;
-      if (heading.textContent.replace(/\s+/g, " ").trim() === desired) return;
-
-      heading.textContent = HERO_LEAD + " ";
-      var detail = document.createElement("span");
-      detail.className = "framer-text";
-      detail.style.setProperty(
-        "--framer-text-color",
-        "rgba(255, 255, 255, 0.7)",
-      );
-      detail.textContent = HERO_DETAIL;
-      heading.appendChild(detail);
-    });
-  }
-
-  function fixHeroServices() {
-    document
-      .querySelectorAll('.framer-o59pbo[data-framer-name="Services"]')
-      .forEach(function (list) {
-        var items = list.querySelectorAll(
-          ':scope > [data-framer-name="1"], :scope > [data-framer-name="2"], :scope > [data-framer-name="3"], :scope > [data-framer-name="4"], :scope > [data-framer-name="5"]',
-        );
-        // Ensure a 5th row exists after hydration.
-        if (items.length < 5) {
-          var template = list.querySelector(
-            ':scope > [data-framer-name="4"]',
-          );
-          if (template) {
-            var fifth = template.cloneNode(true);
-            fifth.setAttribute("data-framer-name", "5");
-            fifth.classList.add("framer-bh-svc5");
-            list.appendChild(fifth);
-          }
-        }
-        items = list.querySelectorAll(":scope > [data-framer-name]");
-        HERO_SERVICES.forEach(function (label, index) {
-          var row = items[index];
-          if (!row) return;
-          var textEl = row.querySelector(".framer-text, p");
-          if (!textEl) return;
-          if (textEl.textContent.trim() !== label) textEl.textContent = label;
-          textEl.style.setProperty("--framer-text-alignment", "left");
-          textEl.style.textAlign = "left";
-        });
-      });
-  }
-
   function fixFaq() {
     var section = document.querySelector('section[data-framer-name="FAQ"]');
     if (!section) return;
@@ -708,49 +882,307 @@
       el.remove();
     });
 
-    // Services bottom CTA: Get started → Enquire
+    // Services bottom CTA: Get started → Enquire, always Topmate.
     section.querySelectorAll("p, span, a").forEach(function (el) {
       if (el.childElementCount) return;
       if (el.textContent.trim() === "Get started") el.textContent = "Enquire";
     });
+
+    section
+      .querySelectorAll(
+        '.framer-r9wof4-container a[href], a.framer-JO4Ez[data-reset="button"]',
+      )
+      .forEach(function (a) {
+        var plain = normalizeCtaLabel(a.textContent);
+        if (
+          plain.indexOf("enquire") === -1 &&
+          plain.indexOf("get started") === -1
+        ) {
+          return;
+        }
+        if (a.getAttribute("href") !== TOPMATE_URL) {
+          a.setAttribute("href", TOPMATE_URL);
+        }
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+        a.setAttribute("data-bh-services-enquire", "true");
+      });
   }
 
-  function neutralizeProjectLink(link) {
-    if (!link || link.tagName !== "A") return;
-    if (link.getAttribute("href") !== "#") {
-      link.setAttribute("href", "#");
+  function formatScope(scope) {
+    if (Array.isArray(scope)) {
+      return (
+        "/ " +
+        scope
+          .map(function (s) {
+            return String(s || "").trim();
+          })
+          .filter(Boolean)
+          .join(" / ")
+      );
     }
+    var raw = String(scope || "").trim();
+    if (!raw) return "—";
+    if (raw.indexOf("/") !== -1) return raw;
+    return (
+      "/ " +
+      raw
+        .split(",")
+        .map(function (s) {
+          return s.trim();
+        })
+        .filter(Boolean)
+        .join(" / ")
+    );
+  }
+
+  function ensureProjectModal() {
+    var existing = document.getElementById("bh-project-modal");
+    if (existing && existing.querySelector(".bh-project-modal__stack")) {
+      return existing;
+    }
+    if (existing) existing.remove();
+
+    var modal = document.createElement("div");
+    modal.id = "bh-project-modal";
+    modal.className = "bh-project-modal";
+    modal.setAttribute("aria-hidden", "true");
+    modal.innerHTML =
+      '<div class="bh-project-modal__backdrop" data-bh-project-close="true"></div>' +
+      '<div class="bh-project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="bh-project-modal-title">' +
+      '<button type="button" class="bh-project-modal__close" data-bh-project-close="true" aria-label="Close project details">' +
+      '<span aria-hidden="true">&times;</span>' +
+      "</button>" +
+      '<div class="bh-project-modal__body">' +
+      '<div class="bh-project-modal__stack">' +
+      // 1. Full-width title
+      '<h3 class="bh-project-modal__title" id="bh-project-modal-title"></h3>' +
+      // 2. Introduction row: label left, text right
+      '<div class="bh-project-modal__split">' +
+      '<div class="bh-project-modal__section-label">' +
+      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
+      "<span>Introduction</span>" +
+      "</div>" +
+      '<p class="bh-project-modal__intro-text"></p>' +
+      "</div>" +
+      // 3. Meta table full width
+      '<div class="bh-project-modal__table" role="list">' +
+      '<div class="bh-project-modal__row" role="listitem">' +
+      '<span class="bh-project-modal__row-label">Industry</span>' +
+      '<span class="bh-project-modal__row-value bh-project-modal__industry"></span>' +
+      "</div>" +
+      '<div class="bh-project-modal__row" role="listitem">' +
+      '<span class="bh-project-modal__row-label">Scope of work</span>' +
+      '<span class="bh-project-modal__row-value bh-project-modal__scope"></span>' +
+      "</div>" +
+      '<div class="bh-project-modal__row" role="listitem">' +
+      '<span class="bh-project-modal__row-label">Timeline</span>' +
+      '<span class="bh-project-modal__row-value bh-project-modal__timeline"></span>' +
+      "</div>" +
+      "</div>" +
+      // 4. Two-up gallery
+      '<div class="bh-project-modal__gallery">' +
+      '<div class="bh-project-modal__gallery-item">' +
+      '<img class="bh-project-modal__image bh-project-modal__image--a" src="" alt="" />' +
+      "</div>" +
+      '<div class="bh-project-modal__gallery-item">' +
+      '<img class="bh-project-modal__image bh-project-modal__image--b" src="" alt="" />' +
+      "</div>" +
+      "</div>" +
+      // 5. Challenges: label left, content right
+      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
+      '<div class="bh-project-modal__section-label">' +
+      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
+      "<span>Challenges</span>" +
+      "</div>" +
+      '<div class="bh-project-modal__split-content">' +
+      '<p class="bh-project-modal__challenges-lead"></p>' +
+      '<p class="bh-project-modal__approach-body"></p>' +
+      '<a class="bh-project-modal__live" href="#" target="_blank" rel="noopener noreferrer">' +
+      "<span>Live Project</span>" +
+      '<span class="bh-project-modal__live-dot" aria-hidden="true"></span>' +
+      "</a>" +
+      "</div>" +
+      "</div>" +
+      // 6. Final thoughts
+      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
+      '<div class="bh-project-modal__section-label">' +
+      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
+      "<span>Final thoughts</span>" +
+      "</div>" +
+      '<div class="bh-project-modal__split-content">' +
+      '<p class="bh-project-modal__final"></p>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>";
+
+    document.body.appendChild(modal);
+
+    modal.addEventListener("click", function (event) {
+      var t = event.target;
+      if (t && t.closest && t.closest("[data-bh-project-close]")) {
+        closeProjectModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) {
+        closeProjectModal();
+      }
+    });
+
+    var body = modal.querySelector(".bh-project-modal__body");
+    if (body && !body.__bhScrollBound) {
+      body.__bhScrollBound = true;
+      var hideTimer = null;
+      body.addEventListener(
+        "scroll",
+        function () {
+          body.classList.add("is-scrolling");
+          if (hideTimer) window.clearTimeout(hideTimer);
+          hideTimer = window.setTimeout(function () {
+            body.classList.remove("is-scrolling");
+          }, 850);
+        },
+        { passive: true },
+      );
+    }
+
+    return modal;
+  }
+
+  function closeProjectModal() {
+    var modal = document.getElementById("bh-project-modal");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("bh-project-modal-open");
+    var body = modal.querySelector(".bh-project-modal__body");
+    if (body) {
+      body.classList.remove("is-scrolling");
+      body.scrollTop = 0;
+    }
+  }
+
+  function openProjectModal(project) {
+    if (!project) return;
+    var modal = ensureProjectModal();
+    var imgA = modal.querySelector(".bh-project-modal__image--a");
+    var imgB = modal.querySelector(".bh-project-modal__image--b");
+    var industry = modal.querySelector(".bh-project-modal__industry");
+    var scope = modal.querySelector(".bh-project-modal__scope");
+    var timeline = modal.querySelector(".bh-project-modal__timeline");
+    var title = modal.querySelector(".bh-project-modal__title");
+    var intro = modal.querySelector(".bh-project-modal__intro-text");
+    var challengesLead = modal.querySelector(".bh-project-modal__challenges-lead");
+    var approachBody = modal.querySelector(".bh-project-modal__approach-body");
+    var finalEl = modal.querySelector(".bh-project-modal__final");
+    var live = modal.querySelector(".bh-project-modal__live");
+    var body = modal.querySelector(".bh-project-modal__body");
+
+    var cleanTitle = project.title || "";
+    var alt = cleanTitle.replace(/\.$/, "");
+    var src = project.image || "";
+    var srcB = project.image2 || src;
+    if (imgA) {
+      imgA.src = src;
+      imgA.alt = alt;
+    }
+    if (imgB) {
+      imgB.src = srcB;
+      imgB.alt = alt;
+    }
+    if (title) title.textContent = cleanTitle;
+    if (industry) industry.textContent = project.industry || project.focus || "—";
+    if (scope) scope.textContent = formatScope(project.scope);
+    if (timeline) timeline.textContent = project.timeline || "—";
+    if (intro) intro.textContent = project.description || "";
+    if (challengesLead) {
+      challengesLead.textContent = project.challengesLead || "";
+      challengesLead.hidden = !project.challengesLead;
+    }
+    if (approachBody) {
+      approachBody.textContent = project.approach || "";
+      approachBody.hidden = !project.approach;
+    }
+    if (finalEl) {
+      finalEl.textContent = project.finalThoughts || "";
+      finalEl.hidden = !project.finalThoughts;
+    }
+    if (live) {
+      var liveUrl = project.liveUrl || project.href || TOPMATE_URL;
+      live.setAttribute("href", liveUrl);
+      if (/^https?:\/\//i.test(liveUrl)) {
+        live.setAttribute("target", "_blank");
+        live.setAttribute("rel", "noopener noreferrer");
+      } else {
+        live.removeAttribute("target");
+        live.removeAttribute("rel");
+      }
+    }
+    if (body) {
+      body.scrollTop = 0;
+      body.classList.remove("is-scrolling");
+    }
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("bh-project-modal-open");
+    void modal.offsetWidth;
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        modal.classList.add("is-open");
+      });
+    });
+
+    var closeBtn = modal.querySelector(".bh-project-modal__close");
+    if (closeBtn) {
+      window.setTimeout(function () {
+        closeBtn.focus();
+      }, 120);
+    }
+  }
+
+  function findProjectForCard(link) {
+    if (!link) return null;
+    if (link.__bhProjectData) return link.__bhProjectData;
+
+    var section = link.closest('section[data-framer-name="Projects"]');
+    if (!section) return PROJECT_CARDS[0] || null;
+
+    var links = getProjectCardLinks(section);
+    var index = links.indexOf(link);
+    if (index < 0) {
+      // Framer may wrap/replace nodes; match by current title text.
+      var nameEl = link.querySelector('[data-framer-name="Project name"] p');
+      var name = nameEl ? (nameEl.textContent || "").trim() : "";
+      for (var i = 0; i < PROJECT_CARDS.length; i++) {
+        if (PROJECT_CARDS[i].title === name) return PROJECT_CARDS[i];
+      }
+      return PROJECT_CARDS[0] || null;
+    }
+    return PROJECT_CARDS[index % PROJECT_CARDS.length];
+  }
+
+  function bindProjectCard(link, project) {
+    if (!link || link.tagName !== "A") return;
+    link.setAttribute("href", "#");
     link.removeAttribute("target");
     link.removeAttribute("rel");
-    if (!link.__bhProjectClickBound) {
-      link.__bhProjectClickBound = true;
-      link.addEventListener(
-        "click",
-        function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-        },
-        true,
-      );
-      link.addEventListener(
-        "auxclick",
-        function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-        },
-        true,
-      );
-      link.addEventListener(
-        "keydown",
-        function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            event.stopPropagation();
-          }
-        },
-        true,
-      );
-    }
+    link.setAttribute("role", "button");
+    link.setAttribute(
+      "aria-label",
+      "View details for " +
+        ((project && project.title) || "project").replace(/\.$/, ""),
+    );
+    link.__bhProjectData = project;
+    link.setAttribute(
+      "data-bh-project-index",
+      String(PROJECT_CARDS.indexOf(project)),
+    );
   }
 
   function getProjectCardLinks(section) {
@@ -770,43 +1202,40 @@
   }
 
   function fixProjects() {
-    var section = document.querySelector('section[data-framer-name="Projects"]');
-    if (!section) return;
+    document
+      .querySelectorAll('section[data-framer-name="Projects"]')
+      .forEach(function (section) {
+        // Heading: Projects. → Work.
+        section
+          .querySelectorAll('[data-framer-name="Heading"] h2')
+          .forEach(function (h2) {
+            var t = (h2.textContent || "").trim();
+            if (/^Projects\.?$/i.test(t) || /Projects/i.test(t)) {
+              h2.textContent = "Work.";
+            }
+          });
 
-    var desc = section.querySelector('[data-framer-name="Description"] p');
-    if (desc) desc.textContent = PROJECT_SUBTITLE;
+        var cardLinks = getProjectCardLinks(section);
+        cardLinks.forEach(function (link, index) {
+          var project = PROJECT_CARDS[index % PROJECT_CARDS.length];
+          if (!project) return;
 
-    var cardLinks = getProjectCardLinks(section);
+          bindProjectCard(link, project);
 
-    cardLinks.forEach(function (link, index) {
-      var project = PROJECT_CARDS[index % PROJECT_CARDS.length];
-      if (!project) return;
+          var name = link.querySelector('[data-framer-name="Project name"] p');
+          if (name) name.textContent = project.title;
 
-      neutralizeProjectLink(link);
-
-      var name = link.querySelector('[data-framer-name="Project name"] p');
-      if (name) name.textContent = project.title;
-
-      var yearEl = link.querySelector(".framer-9ocb8t");
-      if (!yearEl) {
-        var yearWrap = link.querySelector('[data-framer-name="Year"]');
-        if (yearWrap) {
-          var ps = yearWrap.querySelectorAll("p");
-          if (ps.length) yearEl = ps[ps.length - 1];
-        }
-      }
-      if (yearEl && /^\d{4}$/.test(yearEl.textContent.trim())) {
-        yearEl.textContent = project.year;
-      }
-
-      link
-        .querySelectorAll('[data-framer-name="Image"] img')
-        .forEach(function (img) {
-          img.setAttribute("src", project.image);
-          img.removeAttribute("srcset");
-          img.alt = project.title.replace(/\.$/, "");
+          link
+            .querySelectorAll('[data-framer-name="Image"] img')
+            .forEach(function (img) {
+              img.setAttribute("src", project.image);
+              img.removeAttribute("srcset");
+              img.alt = project.title.replace(/\.$/, "");
+            });
         });
-    });
+      });
+
+    ensureProjectModal();
   }
 
   function fixAdvantages() {
@@ -845,27 +1274,10 @@
       }
     });
 
-    // Supporting paragraph under Items
-    section.querySelectorAll(".framer-1xbqwt4 p, .framer-k82g9i p").forEach(
-      function (p) {
-        if (!/No fluff|LinkedIn results/i.test(p.textContent)) return;
-        var strong = p.querySelector("span");
-        if (strong) {
-          strong.textContent = WHY_CHOOSE.bodyStrong;
-          // Clear and rebuild rest as text after the span
-          var after = "";
-          p.childNodes.forEach(function (n) {
-            if (n === strong) return;
-            if (n.nodeType === 3) after += n.nodeValue;
-          });
-          // Remove trailing text nodes then append new rest
-          Array.prototype.slice.call(p.childNodes).forEach(function (n) {
-            if (n !== strong) p.removeChild(n);
-          });
-          p.appendChild(document.createTextNode(WHY_CHOOSE.bodyRest));
-        } else {
-          p.textContent = WHY_CHOOSE.bodyStrong + WHY_CHOOSE.bodyRest;
-        }
+    // Supporting paragraph under Items — removed from layout
+    section.querySelectorAll(".framer-1xbqwt4, .framer-k82g9i").forEach(
+      function (el) {
+        el.style.setProperty("display", "none", "important");
       },
     );
 
@@ -976,15 +1388,26 @@
   }
 
   function dismissStuckPreloader() {
+    if (window.__bhPreloaderDone) return;
+    var owned = document.getElementById("bh-preloader");
+    if (owned) {
+      owned.classList.add("bh-preloader-exit");
+      owned.style.pointerEvents = "none";
+      window.__bhPreloaderDone = true;
+      document.documentElement.classList.add("bh-preloader-done");
+      setTimeout(function () {
+        if (owned.parentNode) owned.parentNode.removeChild(owned);
+      }, 400);
+      return;
+    }
+
     var overlay =
       document.querySelector(".framer-1lgjvo2-container") ||
+      document.querySelector(".framer-1b4e3p4") ||
       document.querySelector('[data-framer-appear-id="1b4e3p4"]');
     if (!overlay) return;
 
-    var shell = overlay.closest
-      ? overlay.closest('[style*="z-index"], .framer-1lgjvo2-container')
-      : null;
-    // Walk up a few parents to find the fixed full-screen shell.
+    var shell = null;
     var node = overlay;
     for (var i = 0; i < 6 && node; i++) {
       try {
@@ -1010,10 +1433,6 @@
     }, 400);
   }
 
-  var TOPMATE_URL =
-    "https://topmate.io/saakshi_jadhav?utm_source=public_profile&utm_campaign=saakshi_jadhav";
-  var CALENDLY_URL = "https://calendly.com/saakshi_jadhav/discovery-call";
-
   function normalizeCtaLabel(text) {
     return String(text || "")
       .replace(/[\u2018\u2019\u02BC']/g, "")
@@ -1032,11 +1451,14 @@
     if (plain.indexOf("get in touch") !== -1) {
       return CALENDLY_URL;
     }
+    if (plain.indexOf("book a call") !== -1) {
+      return CALENDLY_URL;
+    }
     var rules = [
       ["lets talk", TOPMATE_URL],
       ["enquire", TOPMATE_URL],
+      ["get started", TOPMATE_URL],
       ["book a 1:1 with saakshi", TOPMATE_URL],
-      ["book a call", CALENDLY_URL],
     ];
     for (var i = 0; i < rules.length; i++) {
       var label = rules[i][0];
@@ -1060,21 +1482,38 @@
       if (plain.indexOf("hire us") !== -1 || plain.indexOf("join us") !== -1) {
         return;
       }
-      var url = urlForCtaLabel(plain);
-      if (!url) {
-        if (
-          a.classList.contains("strategy-call__button") ||
-          a.classList.contains("bh-pkg__cta") ||
-          a.classList.contains("framer-vAymd")
-        ) {
-          url = TOPMATE_URL;
-        } else if (a.classList.contains("cta-banner__button")) {
-          url = CALENDLY_URL;
-        } else if (
-          a.classList.contains("about__button--outline") ||
-          /discovery/i.test(plain)
-        ) {
-          url = CALENDLY_URL;
+
+      var url = null;
+      // Services Enquire must always go to Topmate (Framer can restore a stale href).
+      if (
+        a.closest('section[data-framer-name="Services"]') &&
+        (plain.indexOf("enquire") !== -1 ||
+          plain.indexOf("get started") !== -1 ||
+          a.getAttribute("data-bh-services-enquire") === "true" ||
+          a.closest(".framer-r9wof4-container"))
+      ) {
+        url = TOPMATE_URL;
+      } else if (a.classList.contains("about__button--outline")) {
+        url = TOPMATE_URL;
+      } else if (a.classList.contains("about__button--solid")) {
+        url = LINKEDIN_PROFILE_URL;
+      } else if (
+        a.closest('section[data-framer-name="Testimonials"]') &&
+        plain.indexOf("book a call") !== -1
+      ) {
+        url = CALENDLY_URL;
+      } else {
+        url = urlForCtaLabel(plain);
+        if (!url) {
+          if (
+            a.classList.contains("strategy-call__button") ||
+            a.classList.contains("bh-pkg__cta") ||
+            a.classList.contains("framer-vAymd")
+          ) {
+            url = TOPMATE_URL;
+          } else if (a.classList.contains("cta-banner__button")) {
+            url = CALENDLY_URL;
+          }
         }
       }
       if (!url) return;
@@ -1089,6 +1528,147 @@
     });
   }
 
+  /**
+   * Landing-only site: rewrite leftover Framer multi-page links to in-page
+   * anchors, and neutralize dead legal/blog routes.
+   */
+  function stripOtherPageLinks() {
+    document
+      .querySelectorAll('section[data-framer-name="Blog"]')
+      .forEach(function (section) {
+        section.style.setProperty("display", "none", "important");
+      });
+
+    document
+      .querySelectorAll(
+        'footer [data-framer-name="Legal"], [data-framer-name="Terms and Privacy Policy"]',
+      )
+      .forEach(function (el) {
+        el.style.setProperty("display", "none", "important");
+      });
+
+    var mapExact = {
+      "./Socials": "#about",
+      "./socials": "#about",
+      "./projects": "#projects",
+      "./Projects": "#projects",
+      "./blog": "#services",
+      "./Blog": "#services",
+      "./contact": "#packages",
+      "./Contact": "#packages",
+    };
+
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (isInsidePreloader(a)) return;
+      var href = (a.getAttribute("href") || "").trim();
+      if (!href) return;
+
+      // Keep home, hash, mailto, tel, and external absolute URLs.
+      if (
+        href === "./" ||
+        href === "/" ||
+        href.charAt(0) === "#" ||
+        /^mailto:/i.test(href) ||
+        /^tel:/i.test(href) ||
+        /^https?:\/\//i.test(href)
+      ) {
+        return;
+      }
+
+      if (mapExact[href]) {
+        a.setAttribute("href", mapExact[href]);
+        a.removeAttribute("data-framer-page-link-current");
+        a.removeAttribute("target");
+        return;
+      }
+
+      // Nested Framer routes that no longer exist as pages.
+      if (
+        /^\.\/(blog|projects|Socials|socials|contact|Contact|legal)(\/|$)/i.test(
+          href,
+        ) ||
+        /^\/(blog|projects|Socials|socials|contact|Contact|legal)(\/|$)/i.test(
+          href,
+        )
+      ) {
+        a.setAttribute("href", "#");
+        a.removeAttribute("target");
+        a.removeAttribute("rel");
+        a.removeAttribute("data-framer-page-link-current");
+        if (!a.__bhDeadPageBound) {
+          a.__bhDeadPageBound = true;
+          a.addEventListener(
+            "click",
+            function (event) {
+              event.preventDefault();
+              event.stopPropagation();
+            },
+            true,
+          );
+        }
+      }
+    });
+  }
+
+  function fixFooterNavigation() {
+    var FOOTER_NAV = [
+      { label: "About", href: "#about" },
+      { label: "Work", href: "#projects" },
+      { label: "Services", href: "#services" },
+      { label: "Packages", href: "#packages" },
+    ];
+
+    document
+      .querySelectorAll(
+        'footer .framer-1gzggrh[data-framer-name="Links"]',
+      )
+      .forEach(function (linksRoot) {
+        var containers = linksRoot.querySelectorAll(
+          ":scope > [class*='-container']",
+        );
+        Array.prototype.forEach.call(containers, function (container, index) {
+          var item = FOOTER_NAV[index];
+          if (!item) return;
+
+          container.querySelectorAll("a[href]").forEach(function (a) {
+            a.setAttribute("href", item.href);
+            a.removeAttribute("data-framer-page-link-current");
+            a.removeAttribute("target");
+            a.querySelectorAll(".framer-text, p").forEach(function (el) {
+              var t = (el.textContent || "").trim();
+              if (
+                /^(Home|Socials|About|Projects|Work|Blog|Services|Packages|Contact)$/i.test(
+                  t,
+                )
+              ) {
+                el.textContent = item.label;
+              }
+            });
+
+            if (!a.__bhFooterNavBound) {
+              a.__bhFooterNavBound = true;
+              a.addEventListener(
+                "click",
+                function (event) {
+                  var href = a.getAttribute("href") || "";
+                  if (href.charAt(0) !== "#") return;
+                  var target = document.getElementById(href.slice(1));
+                  if (!target) return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  target.scrollIntoView({ behavior: "smooth", block: "start" });
+                  try {
+                    history.replaceState(null, "", href);
+                  } catch (e) {}
+                },
+                true,
+              );
+            }
+          });
+        });
+      });
+  }
+
   function applyAll() {
     if (!document.body) return;
     walk(document.body);
@@ -1099,14 +1679,15 @@
     fixFooterCopyright();
     fixFooterLogo();
     fixFooterContactAndSocial();
-    fixHeroCopy();
-    fixHeroServices();
+    fixHeroCustomCopy();
     fixFounderCard();
     fixFaq();
     fixServiceCards();
     fixProjects();
     fixAdvantages();
     fixCtaLinks();
+    stripOtherPageLinks();
+    fixFooterNavigation();
   }
 
   var scheduled = null;
@@ -1181,29 +1762,54 @@
     });
   }
 
-  // Hard-stop project card navigation even if Framer restores routes.
-  function blockProjectCardNav(event) {
+  // Open project popup on card click (capture so Framer can't navigate away).
+  function onProjectCardActivate(event) {
+    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") {
+      return;
+    }
+
     var link =
       event.target && event.target.closest
         ? event.target.closest(
-            'section[data-framer-name="Projects"] a.framer-p1ypN, section[data-framer-name="Projects"] a[href*="projects/"]',
+            'section[data-framer-name="Projects"] a.framer-p1ypN, section[data-framer-name="Projects"] a[href*="projects/"], section[data-framer-name="Projects"] a[href^="./projects/"]',
           )
         : null;
     if (!link) return;
+
     event.preventDefault();
     event.stopPropagation();
     if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-    neutralizeProjectLink(link);
+
+    var project = findProjectForCard(link);
+    if (!project) {
+      var idx = parseInt(link.getAttribute("data-bh-project-index") || "", 10);
+      if (!isNaN(idx) && PROJECT_CARDS[idx]) project = PROJECT_CARDS[idx];
+    }
+    if (!project) project = PROJECT_CARDS[0];
+    openProjectModal(project);
   }
 
   ["click", "auxclick"].forEach(function (type) {
-    document.addEventListener(type, blockProjectCardNav, true);
+    document.addEventListener(type, onProjectCardActivate, true);
   });
+  document.addEventListener("keydown", onProjectCardActivate, true);
+
+  // Keep Services Enquire pinned to Topmate even if Framer restores href.
   document.addEventListener(
-    "keydown",
+    "click",
     function (event) {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      blockProjectCardNav(event);
+      var link =
+        event.target && event.target.closest
+          ? event.target.closest(
+              'section[data-framer-name="Services"] .framer-r9wof4-container a, section[data-framer-name="Services"] a[data-bh-services-enquire="true"]',
+            )
+          : null;
+      if (!link) return;
+      if (link.getAttribute("href") !== TOPMATE_URL) {
+        link.setAttribute("href", TOPMATE_URL);
+      }
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
     },
     true,
   );
@@ -1231,9 +1837,11 @@
     window.addEventListener("resize", function () {
       fixFooterLogo();
     });
-    // Failsafe if Framer preloader never dismisses.
-    setTimeout(dismissStuckPreloader, 3500);
-    setTimeout(dismissStuckPreloader, 6500);
+    // Failsafe if custom preloader never dismisses.
+    setTimeout(function () {
+      if (window.__bhPreloaderDone) return;
+      dismissStuckPreloader();
+    }, 4500);
   }
 
   if (document.body) start();

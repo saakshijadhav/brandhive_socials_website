@@ -1,7 +1,7 @@
 /**
  * BrandHive Socials - Custom runtime modules
  * Merged deferred scripts. Each module is an isolated IIFE with its own guard.
- * Order: about → testimonials → cta-banner → packages → strategy-call → quote-bridge → why-us → nav
+ * Order: about → testimonials → clients → cta-banner → packages → strategy-call → quote-bridge → why-us → nav
  */
 
 /* --- about.js --- */
@@ -336,6 +336,21 @@
         el.style.display = "none";
       });
 
+    var calendlyUrl =
+      "https://calendly.com/saakshi_jadhav/discovery-call";
+    section.querySelectorAll("a[href]").forEach(function (a) {
+      var label = String(a.textContent || "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+      if (label.indexOf("book a call") === -1) return;
+      if (a.getAttribute("href") !== calendlyUrl) {
+        a.setAttribute("href", calendlyUrl);
+      }
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+
     var host = section.querySelector(".framer-mr0vhf");
     if (!host) return;
 
@@ -423,6 +438,143 @@
         timer = setTimeout(function () {
           scheduling = false;
           applyExtras();
+        }, 200);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+
+/* --- clients-marquee.js --- */
+(function () {
+  "use strict";
+
+  var mutating = false;
+
+  function unhideAppear(root) {
+    var nodes = [root];
+    root.querySelectorAll("*").forEach(function (el) {
+      nodes.push(el);
+    });
+    nodes.forEach(function (el) {
+      el.removeAttribute("data-framer-appear-id");
+      if (!el.style) return;
+      if (el.style.opacity === "0" || el.style.opacity === "0.001") {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+        el.style.willChange = "auto";
+      }
+    });
+  }
+
+  function syncClones(marquee) {
+    var source = marquee.querySelector(".bh-clients-marquee__track-source");
+    var cloneWrap = marquee.querySelector(".bh-clients-marquee__track-clone");
+    if (!source || !cloneWrap) return;
+
+    cloneWrap.innerHTML = "";
+    Array.prototype.forEach.call(source.children, function (child) {
+      var clone = child.cloneNode(true);
+      clone.setAttribute("data-bh-clients-clone", "true");
+      unhideAppear(clone);
+      cloneWrap.appendChild(clone);
+    });
+  }
+
+  function setupMarquee(row) {
+    if (!row) return;
+
+    var existing = row.querySelector(":scope > .bh-clients-marquee");
+    if (existing) {
+      syncClones(existing);
+      row.classList.add("bh-clients-logo-row");
+      return;
+    }
+
+    var items = Array.prototype.filter.call(row.children, function (child) {
+      return !child.classList.contains("bh-clients-marquee");
+    });
+    if (items.length < 2) return;
+
+    var marquee = document.createElement("div");
+    marquee.className = "bh-clients-marquee";
+    marquee.setAttribute("data-bh-clients-marquee", "true");
+    marquee.setAttribute("aria-label", "Client logos");
+
+    var viewport = document.createElement("div");
+    viewport.className = "bh-clients-marquee__viewport";
+
+    var track = document.createElement("div");
+    track.className = "bh-clients-marquee__track";
+
+    var source = document.createElement("div");
+    source.className = "bh-clients-marquee__track-source";
+
+    var cloneWrap = document.createElement("div");
+    cloneWrap.className = "bh-clients-marquee__track-clone";
+    cloneWrap.setAttribute("aria-hidden", "true");
+
+    items.forEach(function (item) {
+      unhideAppear(item);
+      source.appendChild(item);
+    });
+
+    track.appendChild(source);
+    track.appendChild(cloneWrap);
+    viewport.appendChild(track);
+    marquee.appendChild(viewport);
+    row.appendChild(marquee);
+    row.classList.add("bh-clients-logo-row");
+    syncClones(marquee);
+  }
+
+  function apply() {
+    if (mutating) return;
+    mutating = true;
+    try {
+      document
+        .querySelectorAll(
+          '.framer-7u37s9[data-framer-name="Clients"] .framer-1wou3v3[data-framer-name="Logo"]',
+        )
+        .forEach(setupMarquee);
+    } finally {
+      mutating = false;
+    }
+  }
+
+  function init() {
+    apply();
+    [600, 1800, 4000].forEach(function (ms) {
+      setTimeout(apply, ms);
+    });
+
+    if ("MutationObserver" in window && document.body) {
+      var timer = null;
+      var scheduling = false;
+      new MutationObserver(function (mutations) {
+        if (scheduling || mutating) return;
+        var relevant = mutations.some(function (m) {
+          if (
+            m.target &&
+            m.target.closest &&
+            m.target.closest("[data-bh-clients-marquee]")
+          ) {
+            return false;
+          }
+          return true;
+        });
+        if (!relevant) return;
+        scheduling = true;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          scheduling = false;
+          apply();
         }, 200);
       }).observe(document.body, { childList: true, subtree: true });
     }
@@ -925,13 +1077,13 @@
     '<div class="strategy-call__orb"></div>' +
     '<img class="strategy-call__portrait" src="assets/founder-strategy-cutout.png" alt="" loading="lazy" decoding="async" />' +
     '<div class="strategy-call__founder"><small>Founder:</small><strong>Saakshi Jadhav</strong></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--followers"><span><strong>35K+</strong><small>Followers</small></span></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--choice"><span><strong>People\'s</strong><small>Choice</small></span></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--community"><span><strong>Community</strong><small>Care</small></span></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--rating"><span><strong>5/5 Rated</strong><small>On Topmate</small></span></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--top"><span><strong>Top 5%</strong><small>Topmate</small></span></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--bookings"><span><strong>13</strong><small>Bookings</small></span></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--views"><span><strong>243M+</strong><small>Views generated</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--followers"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>35K+</strong><small>Followers</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--choice"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>People\'s</strong><small>Choice</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--community"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>Community</strong><small>Care</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--rating"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>5/5 Rated</strong><small>On Topmate</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--top"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>Top 5%</strong><small>Topmate</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--bookings"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>13</strong><small>Bookings</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--views"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>243M+</strong><small>Views generated</small></span></div>' +
     "</div>" +
     "</div>" +
     "</section>";
@@ -1047,6 +1199,31 @@
     }
   }
 
+  function lockWordSlotWidth(wordEl, inner) {
+    if (!wordEl || !inner) return;
+
+    var probe = document.createElement("span");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText =
+      "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none;";
+    var styles = window.getComputedStyle(inner);
+    probe.style.font = styles.font;
+    probe.style.fontSize = styles.fontSize;
+    probe.style.fontWeight = styles.fontWeight;
+    probe.style.letterSpacing = styles.letterSpacing;
+    probe.style.fontFamily = styles.fontFamily;
+    document.body.appendChild(probe);
+
+    var max = 0;
+    for (var i = 0; i < ROTATING_WORDS.length; i++) {
+      probe.textContent = ROTATING_WORDS[i];
+      max = Math.max(max, probe.offsetWidth);
+    }
+    document.body.removeChild(probe);
+
+    wordEl.style.width = Math.ceil(max) + "px";
+  }
+
   function stopWordRotation() {
     if (wordTimer) {
       window.clearInterval(wordTimer);
@@ -1078,8 +1255,11 @@
     var section = document.getElementById("quote-bridge");
     if (!section) return;
 
+    var wordEl = section.querySelector(".quote-bridge__word");
     var inner = section.querySelector(".quote-bridge__word-inner");
-    if (!inner) return;
+    if (!wordEl || !inner) return;
+
+    lockWordSlotWidth(wordEl, inner);
 
     // Already bound to this live element.
     if (activeInner === inner && wordTimer) return;
@@ -1089,6 +1269,7 @@
     wordIndex = 0;
     inner.textContent = ROTATING_WORDS[0];
     inner.classList.remove("is-exit", "is-enter");
+    lockWordSlotWidth(wordEl, inner);
 
     if (prefersReducedMotion()) return;
 
@@ -1158,6 +1339,30 @@
     [600, 1500, 3000, 6000].forEach(function (ms) {
       setTimeout(ensureSection, ms);
     });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        var section = document.getElementById("quote-bridge");
+        if (!section) return;
+        lockWordSlotWidth(
+          section.querySelector(".quote-bridge__word"),
+          section.querySelector(".quote-bridge__word-inner"),
+        );
+      }, 150);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var section = document.getElementById("quote-bridge");
+        if (!section) return;
+        lockWordSlotWidth(
+          section.querySelector(".quote-bridge__word"),
+          section.querySelector(".quote-bridge__word-inner"),
+        );
+      });
+    }
 
     if ("MutationObserver" in window && document.body) {
       new MutationObserver(function (mutations) {
@@ -1538,8 +1743,8 @@
   var TOP_BY_HREF = {
     "./Socials": { label: "About", href: "#about" },
     "./socials": { label: "About", href: "#about" },
-    "./projects": { label: "Projects", href: "#projects" },
-    "./Projects": { label: "Projects", href: "#projects" },
+    "./projects": { label: "Work", href: "#projects" },
+    "./Projects": { label: "Work", href: "#projects" },
     "./blog": { label: "Services", href: "#services" },
     "./Blog": { label: "Services", href: "#services" },
     "./contact": { label: "Packages", href: "#packages" },
@@ -1549,7 +1754,8 @@
   var TOP_BY_LABEL = {
     Socials: { label: "About", href: "#about" },
     About: { label: "About", href: "#about" },
-    Projects: { label: "Projects", href: "#projects" },
+    Projects: { label: "Work", href: "#projects" },
+    Work: { label: "Work", href: "#projects" },
     Blog: { label: "Services", href: "#services" },
     Services: { label: "Services", href: "#services" },
     Contact: { label: "Packages", href: "#packages" },
@@ -1559,7 +1765,7 @@
   var MENU_ITEMS = [
     { label: "Home", href: "#hero" },
     { label: "Services", href: "#services" },
-    { label: "Projects", href: "#projects" },
+    { label: "Work", href: "#projects" },
     { label: "About", href: "#about" },
     { label: "Packages", href: "#packages" },
   ];
@@ -1592,7 +1798,7 @@
       }
       if (t === label) return;
       if (
-        /^(Home|Socials|About|Projects|Blog|Services|Packages|Contact)$/i.test(t)
+        /^(Home|Socials|About|Projects|Work|Blog|Services|Packages|Contact)$/i.test(t)
       ) {
         el.textContent = label;
       }
@@ -1713,6 +1919,50 @@
             (href.indexOf("#") === 0 ? TOP_BY_LABEL[label] : null);
           if (topTarget) applyTarget(anchor, topTarget);
         });
+
+      // Footer Navigation — same labels as top navbar.
+      var FOOTER_NAV = [
+        { label: "About", href: "#about" },
+        { label: "Work", href: "#projects" },
+        { label: "Services", href: "#services" },
+        { label: "Packages", href: "#packages" },
+      ];
+      document
+        .querySelectorAll(
+          'footer .framer-1gzggrh[data-framer-name="Links"]',
+        )
+        .forEach(function (linksRoot) {
+          var containers = linksRoot.querySelectorAll(
+            ":scope > [class*='-container']",
+          );
+          Array.prototype.forEach.call(containers, function (container, index) {
+            var item = FOOTER_NAV[index];
+            if (!item) return;
+            container.querySelectorAll("a[href]").forEach(function (anchor) {
+              applyTarget(anchor, item);
+            });
+          });
+        });
+
+      // Any leftover multi-page hrefs in header → landing anchors.
+      document.querySelectorAll("header a[href]").forEach(function (anchor) {
+        var href = anchor.getAttribute("href") || "";
+        if (TOP_BY_HREF[href]) {
+          applyTarget(anchor, TOP_BY_HREF[href]);
+          return;
+        }
+        if (/legal\//i.test(href) || /\/blog\//i.test(href)) {
+          anchor.setAttribute("href", "#");
+          anchor.addEventListener(
+            "click",
+            function (event) {
+              event.preventDefault();
+            },
+            true,
+          );
+        }
+      });
+
       patchHamburgerMenus();
       syncMenuState();
     } finally {
