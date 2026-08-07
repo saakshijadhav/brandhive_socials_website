@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Runtime rebrand for page text/metadata.
  * IMPORTANT: Does NOT touch the preloader ([data-framer-appear-id="1b4e3p4"]).
  * Framer's native character appear effect owns that animation.
@@ -143,7 +143,7 @@
       timeline: "8–12 weeks",
       image: "assets/images/project-linkedin-personal-branding.jpg",
       description:
-        "A full LinkedIn personal brand build for founders and CXOs — profile architecture, positioning, voice, and a content system that turns visibility into inbound conversations.",
+        "A full LinkedIn personal brand build for founders and CXOs - profile architecture, positioning, voice, and a content system that turns visibility into inbound conversations.",
       challengesLead:
         "Most founder profiles look busy but say little. The real gaps usually include:",
       challenges: [
@@ -154,7 +154,7 @@
       approach:
         "We rebuild the profile, lock a sharp narrative, and install a content cadence that compounds authority without sounding generic.",
       finalThoughts:
-        "The outcome is a LinkedIn presence that feels considered, credible, and ready to open the right doors — not just another polished page.",
+        "The outcome is a LinkedIn presence that feels considered, credible, and ready to open the right doors - not just another polished page.",
       liveUrl: TOPMATE_URL,
     },
     {
@@ -165,7 +165,7 @@
       timeline: "6–10 weeks",
       image: "assets/images/project-linkedin-company-branding.jpg",
       description:
-        "Company page strategy that matches the brand’s market stance — visual system, messaging, and page experience designed to attract the right buyers and talent.",
+        "Company page strategy that matches the brand’s market stance - visual system, messaging, and page experience designed to attract the right buyers and talent.",
       challengesLead:
         "Company pages often underperform because they treat LinkedIn like a brochure. Common issues:",
       challenges: [
@@ -176,7 +176,7 @@
       approach:
         "We align page identity, audience messaging, and a presence plan so the company reads as intentional to customers and talent alike.",
       finalThoughts:
-        "A strong company page becomes a quiet growth asset — consistent, on-brand, and built to earn trust before the first call.",
+        "A strong company page becomes a quiet growth asset - consistent, on-brand, and built to earn trust before the first call.",
       liveUrl: TOPMATE_URL,
     },
     {
@@ -187,7 +187,7 @@
       timeline: "8–12 weeks",
       image: "assets/images/project-linkedin-lead-generation.jpg",
       description:
-        "Targeted LinkedIn outreach and funnel design for B2B teams — ICP clarity, Sales Navigator workflows, and messaging that starts real business conversations.",
+        "Targeted LinkedIn outreach and funnel design for B2B teams - ICP clarity, Sales Navigator workflows, and messaging that starts real business conversations.",
       challengesLead:
         "Spray-and-pray outreach burns lists and trust. Typical friction points:",
       challenges: [
@@ -196,7 +196,7 @@
         "No clear path from reply to qualified conversation",
       ],
       approach:
-        "We tighten ICP, build Sales Navigator workflows, and write sequences designed to earn replies — then hand off conversations that matter.",
+        "We tighten ICP, build Sales Navigator workflows, and write sequences designed to earn replies - then hand off conversations that matter.",
       finalThoughts:
         "Lead gen works when outreach feels human and specific. The goal is qualified pipeline, not vanity activity.",
       liveUrl: TOPMATE_URL,
@@ -209,7 +209,7 @@
       timeline: "2–6 weeks",
       image: "assets/images/project-linkedin-workshops.jpg",
       description:
-        "Interactive LinkedIn workshops for institutions and teams — practical sessions on profiles, personal branding, and networking that students and professionals can apply immediately.",
+        "Interactive LinkedIn workshops for institutions and teams - practical sessions on profiles, personal branding, and networking that students and professionals can apply immediately.",
       challengesLead:
         "One-off lectures rarely change behavior. Sessions fall short when:",
       challenges: [
@@ -218,7 +218,7 @@
         "Formats ignore institutional constraints",
       ],
       approach:
-        "We run practical labs — profile rewrites, positioning drills, and networking exercises — formatted for campuses and teams.",
+        "We run practical labs - profile rewrites, positioning drills, and networking exercises - formatted for campuses and teams.",
       finalThoughts:
         "Participants leave with a clearer LinkedIn system they can use the same week, not a slide deck they forget.",
       liveUrl: TOPMATE_URL,
@@ -231,7 +231,7 @@
       timeline: "6–10 weeks",
       image: "assets/images/project-linkedin-influencer-marketing.jpg",
       description:
-        "Creator partnerships on LinkedIn that amplify credibility — matching brands with the right voices, shaping authentic campaigns, and reaching decision-makers with intent.",
+        "Creator partnerships on LinkedIn that amplify credibility - matching brands with the right voices, shaping authentic campaigns, and reaching decision-makers with intent.",
       challengesLead:
         "Creator spend wastes budget when fit is wrong. Recurring problems:",
       challenges: [
@@ -242,7 +242,7 @@
       approach:
         "We match brands with the right LinkedIn voices, shape authentic campaign narratives, and prioritize reach that carries intent.",
       finalThoughts:
-        "Influencer work on LinkedIn should feel like earned authority — partnerships that travel further because they are believable.",
+        "Influencer work on LinkedIn should feel like earned authority - partnerships that travel further because they are believable.",
       liveUrl: TOPMATE_URL,
     },
     {
@@ -253,7 +253,7 @@
       timeline: "12–16 weeks",
       image: "assets/images/project-linkedin-growth-campaign.jpg",
       description:
-        "An end-to-end LinkedIn growth engagement — branding, content, outreach, and measurement working together so presence compounds into authority and qualified demand.",
+        "An end-to-end LinkedIn growth engagement - branding, content, outreach, and measurement working together so presence compounds into authority and qualified demand.",
       challengesLead:
         "Siloed LinkedIn work rarely compounds. Growth stalls when:",
       challenges: [
@@ -262,10 +262,75 @@
         "Activity is measured without business outcomes",
       ],
       approach:
-        "We run brand, content, and outreach as one system — so every post, profile touch, and message reinforces the same growth plan.",
+        "We run brand, content, and outreach as one system - so every post, profile touch, and message reinforces the same growth plan.",
       finalThoughts:
         "Integrated growth turns LinkedIn from a channel into an operating system for authority and demand.",
       liveUrl: TOPMATE_URL,
+    },
+  ];
+  var BLOG_POSTS = [
+    {
+      title: "How a strong LinkedIn profile turns visibility into conversations",
+      date: "Mar 12, 2025",
+      category: "Personal Branding",
+      excerpt:
+        "A considered profile is not decoration - it is the first sales conversation you never get to sit in on.",
+      image: "assets/images/project-linkedin-personal-branding.jpg",
+      description:
+        "Most founder and CXO profiles look busy but say little. The people you want to attract decide in seconds whether you are worth a reply.",
+      body: [
+        "We rebuild LinkedIn profiles as positioning systems: headline, about, featured, and experience working together as one narrative - not a resume dump.",
+        "When voice, proof, and offer are aligned, inbound conversations stop feeling random. Visibility starts converting into the right intros.",
+      ],
+      takeaways: [
+        "Lead with a sharp positioning line, not a job title",
+        "Use Featured to prove outcomes, not collect links",
+        "Write About as a story buyers can place themselves in",
+      ],
+      ctaLabel: "Let's talk",
+      ctaUrl: TOPMATE_URL,
+    },
+    {
+      title: "Company pages that earn trust before the first call",
+      date: "Feb 18, 2025",
+      category: "Company Branding",
+      excerpt:
+        "Your company page should feel like a quiet growth asset - consistent, on-brand, and ready before the first meeting.",
+      image: "assets/images/project-linkedin-company-branding.jpg",
+      description:
+        "Too many B2B company pages read like brochures. Buyers and talent scan for signal: who you help, why you exist, and whether the brand feels intentional.",
+      body: [
+        "We treat the company page as a brand surface - visual system, messaging, and a content rhythm that matches how the market should experience you.",
+        "When page identity and audience messaging lock together, the brand earns trust in the scroll long before a discovery call.",
+      ],
+      takeaways: [
+        "Replace generic taglines with buyer-facing clarity",
+        "Keep visual identity consistent across banner, logo, and posts",
+        "Install a content cadence the team can actually sustain",
+      ],
+      ctaLabel: "Let's talk",
+      ctaUrl: TOPMATE_URL,
+    },
+    {
+      title: "Outreach that feels human: building pipeline without the spam",
+      date: "Jan 30, 2025",
+      category: "Lead Generation",
+      excerpt:
+        "Qualified pipeline comes from specific outreach - not volume for its own sake.",
+      image: "assets/images/project-linkedin-lead-generation.jpg",
+      description:
+        "Spray-and-pray sequences burn lists and trust. The teams that win on LinkedIn tighten ICP, write like humans, and design a clear path from reply to conversation.",
+      body: [
+        "We build outreach as a system: ICP clarity, Sales Navigator workflows, and messaging that earns replies because it is relevant - not clever.",
+        "The goal is never vanity activity. It is a quieter, sharper funnel that hands sales the conversations that matter.",
+      ],
+      takeaways: [
+        "Define ICP before you touch a list",
+        "Write sequences that reference real context",
+        "Measure qualified conversations, not send volume",
+      ],
+      ctaLabel: "Let's talk",
+      ctaUrl: TOPMATE_URL,
     },
   ];
   var WHY_CHOOSE = {
@@ -554,7 +619,7 @@
 
     var isPhone = window.innerWidth < 810;
     if (isPhone) {
-      // Plain HTML stack — SVG viewBox font units make BrandHive tiny on phone.
+      // Plain HTML stack - SVG viewBox font units make BrandHive tiny on phone.
       var mark = logo.querySelector(".bh-footer-wordmark");
       if (!mark) {
         mark = document.createElement("div");
@@ -874,8 +939,70 @@
           });
 
         card.dataset.bhServicePatched = service.num;
+
+        // Flatten accordion: no expand/collapse - number + title only
+        card.removeAttribute("tabindex");
+        card.removeAttribute("data-highlight");
+        card.style.cursor = "default";
+        card.style.pointerEvents = "none";
+
+        var numWrap = card.querySelector(':scope > [data-framer-name="1"]');
+        if (numWrap) {
+          numWrap.style.setProperty("display", "flex", "important");
+          numWrap.style.setProperty("opacity", "1", "important");
+          numWrap.style.setProperty("visibility", "visible", "important");
+          var numP = numWrap.querySelector("p");
+          if (numP) numP.textContent = "(" + service.num + ")";
+        }
+
+        var titleNodes = card.querySelectorAll(
+          '[data-framer-name="Service Title"]',
+        );
+        if (titleNodes.length) {
+          Array.prototype.forEach.call(titleNodes, function (title) {
+            title.style.setProperty("display", "block", "important");
+            title.style.setProperty("opacity", "1", "important");
+            title.style.setProperty("visibility", "visible", "important");
+            title.style.setProperty("transform", "none", "important");
+            title.style.setProperty("position", "relative", "important");
+            var p = title.querySelector("p");
+            if (p) p.textContent = service.title;
+          });
+        } else if (!card.querySelector(".bh-service-name")) {
+          var fallback = document.createElement("p");
+          fallback.className = "bh-service-name";
+          fallback.textContent = service.title;
+          card.appendChild(fallback);
+        }
       });
     });
+
+    // Kill accordion click / keyboard toggle on service rows
+    if (!section.dataset.bhServicesFlat) {
+      section.dataset.bhServicesFlat = "1";
+      section.addEventListener(
+        "click",
+        function (e) {
+          var row = e.target && e.target.closest && e.target.closest(".framer-xJaEr");
+          if (!row) return;
+          e.preventDefault();
+          e.stopPropagation();
+        },
+        true,
+      );
+      section.addEventListener(
+        "keydown",
+        function (e) {
+          var row = e.target && e.target.closest && e.target.closest(".framer-xJaEr");
+          if (!row) return;
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true,
+      );
+    }
 
     // Remove legacy injected Enquire CTAs from service cards.
     section.querySelectorAll(".bh-enquire-btn").forEach(function (el) {
@@ -922,7 +1049,7 @@
       );
     }
     var raw = String(scope || "").trim();
-    if (!raw) return "—";
+    if (!raw) return "-";
     if (raw.indexOf("/") !== -1) return raw;
     return (
       "/ " +
@@ -1068,6 +1195,7 @@
 
   function openProjectModal(project) {
     if (!project) return;
+    closeBlogModal();
     var modal = ensureProjectModal();
     var imgA = modal.querySelector(".bh-project-modal__image--a");
     var imgB = modal.querySelector(".bh-project-modal__image--b");
@@ -1095,9 +1223,9 @@
       imgB.alt = alt;
     }
     if (title) title.textContent = cleanTitle;
-    if (industry) industry.textContent = project.industry || project.focus || "—";
+    if (industry) industry.textContent = project.industry || project.focus || "-";
     if (scope) scope.textContent = formatScope(project.scope);
-    if (timeline) timeline.textContent = project.timeline || "—";
+    if (timeline) timeline.textContent = project.timeline || "-";
     if (intro) intro.textContent = project.description || "";
     if (challengesLead) {
       challengesLead.textContent = project.challengesLead || "";
@@ -1238,6 +1366,320 @@
     ensureProjectModal();
   }
 
+  function ensureBlogSection() {
+    var existing = document.getElementById("blog");
+    var faq = document.querySelector('section[data-framer-name="FAQ"]');
+
+    // Keep Framer Blog SSR hidden (do not remove) to avoid hydration mismatches.
+    document
+      .querySelectorAll('section[data-framer-name="Blog"]:not(.bh-blog)')
+      .forEach(function (el) {
+        el.setAttribute("aria-hidden", "true");
+        el.style.setProperty("display", "none", "important");
+        if (el.id === "blog") el.removeAttribute("id");
+      });
+
+    if (existing && !existing.classList.contains("bh-blog")) {
+      existing = null;
+    }
+
+    // Rebuild if an older injected markup is missing the current card layout.
+    if (
+      existing &&
+      existing.classList.contains("bh-blog") &&
+      (!existing.querySelector(".bh-blog__label") ||
+        !existing.querySelector(".bh-blog__title-block") ||
+        !existing.querySelector(".bh-blog__card--feature"))
+    ) {
+      existing.remove();
+      existing = null;
+    }
+
+    if (existing && existing.classList.contains("bh-blog")) {
+      if (faq && faq.parentNode && existing.nextElementSibling !== faq) {
+        faq.parentNode.insertBefore(existing, faq);
+      }
+      return existing;
+    }
+
+    var section = document.createElement("section");
+    section.id = "blog";
+    section.className = "bh-blog";
+    section.setAttribute("data-framer-name", "Blog");
+    section.setAttribute("aria-label", "Blog");
+
+    var cardsHtml = BLOG_POSTS.map(function (post, index) {
+      var num = String(index + 1).padStart(2, "0");
+      var variant = index === 0 ? "bh-blog__card--feature" : "bh-blog__card--side";
+      return (
+        '<button type="button" class="bh-blog__card ' +
+        variant +
+        '" data-bh-blog-index="' +
+        index +
+        '" aria-label="Read article: ' +
+        String(post.title || "").replace(/"/g, "&quot;") +
+        '">' +
+        '<div class="bh-blog__card-media">' +
+        '<img src="' +
+        post.image +
+        '" alt="' +
+        String(post.title || "").replace(/"/g, "&quot;") +
+        '" loading="lazy" />' +
+        "</div>" +
+        '<span class="bh-blog__card-plus" aria-hidden="true"></span>' +
+        '<div class="bh-blog__card-body">' +
+        '<div class="bh-blog__card-meta">' +
+        '<span class="bh-blog__card-index">' +
+        num +
+        "</span>" +
+        '<p class="bh-blog__card-date">' +
+        (post.date || "") +
+        "</p>" +
+        "</div>" +
+        '<h3 class="bh-blog__card-title">' +
+        (post.title || "") +
+        "</h3>" +
+        '<p class="bh-blog__card-excerpt">' +
+        (post.excerpt || "") +
+        "</p>" +
+        "</div>" +
+        "</button>"
+      );
+    }).join("");
+
+    section.innerHTML =
+      '<div class="bh-blog__inner">' +
+      '<div class="bh-blog__top">' +
+      '<div class="bh-blog__label">' +
+      '<span class="bh-blog__label-plus" aria-hidden="true"></span>' +
+      '<p class="bh-blog__label-text">Blog</p>' +
+      "</div>" +
+      '<div class="bh-blog__title-block">' +
+      '<h2 class="bh-blog__heading">Insights.</h2>' +
+      '<p class="bh-blog__desc">Practical notes on personal branding, company pages, and outreach that compounds.</p>' +
+      "</div>" +
+      "</div>" +
+      '<div class="bh-blog__cards">' +
+      cardsHtml +
+      "</div>" +
+      "</div>";
+
+    section.querySelectorAll(".bh-blog__card").forEach(function (card) {
+      var idx = parseInt(card.getAttribute("data-bh-blog-index") || "", 10);
+      card.__bhBlogData = BLOG_POSTS[idx] || null;
+    });
+
+    if (faq && faq.parentNode) {
+      faq.parentNode.insertBefore(section, faq);
+    } else {
+      var main =
+        document.querySelector(".framer-8QVl3") ||
+        document.querySelector("#main") ||
+        document.body;
+      main.appendChild(section);
+    }
+
+    return section;
+  }
+
+  function ensureBlogModal() {
+    var existing = document.getElementById("bh-blog-modal");
+    if (existing && existing.querySelector(".bh-project-modal__stack")) {
+      return existing;
+    }
+    if (existing) existing.remove();
+
+    var modal = document.createElement("div");
+    modal.id = "bh-blog-modal";
+    modal.className = "bh-project-modal";
+    modal.setAttribute("aria-hidden", "true");
+    modal.innerHTML =
+      '<div class="bh-project-modal__backdrop" data-bh-blog-close="true"></div>' +
+      '<div class="bh-project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="bh-blog-modal-title">' +
+      '<button type="button" class="bh-project-modal__close" data-bh-blog-close="true" aria-label="Close article">' +
+      '<span aria-hidden="true">&times;</span>' +
+      "</button>" +
+      '<div class="bh-project-modal__body">' +
+      '<div class="bh-project-modal__stack">' +
+      '<h3 class="bh-project-modal__title" id="bh-blog-modal-title"></h3>' +
+      '<div class="bh-project-modal__table" role="list">' +
+      '<div class="bh-project-modal__row" role="listitem">' +
+      '<span class="bh-project-modal__row-label">Published</span>' +
+      '<span class="bh-project-modal__row-value bh-blog-modal__date"></span>' +
+      "</div>" +
+      '<div class="bh-project-modal__row" role="listitem">' +
+      '<span class="bh-project-modal__row-label">Category</span>' +
+      '<span class="bh-project-modal__row-value bh-blog-modal__category"></span>' +
+      "</div>" +
+      "</div>" +
+      '<div class="bh-project-modal__gallery">' +
+      '<div class="bh-project-modal__gallery-item bh-project-modal__gallery-item--full">' +
+      '<img class="bh-project-modal__image bh-blog-modal__image" src="" alt="" />' +
+      "</div>" +
+      "</div>" +
+      '<div class="bh-project-modal__split">' +
+      '<div class="bh-project-modal__section-label">' +
+      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
+      "<span>Introduction</span>" +
+      "</div>" +
+      '<p class="bh-project-modal__intro-text bh-blog-modal__intro"></p>' +
+      "</div>" +
+      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
+      '<div class="bh-project-modal__section-label">' +
+      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
+      "<span>Article</span>" +
+      "</div>" +
+      '<div class="bh-project-modal__split-content bh-blog-modal__body-wrap"></div>' +
+      "</div>" +
+      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
+      '<div class="bh-project-modal__section-label">' +
+      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
+      "<span>Key takeaways</span>" +
+      "</div>" +
+      '<div class="bh-project-modal__split-content">' +
+      '<ul class="bh-project-modal__takeaways bh-blog-modal__takeaways"></ul>' +
+      '<a class="bh-project-modal__live bh-blog-modal__cta" href="#" target="_blank" rel="noopener noreferrer">' +
+      "<span>Let's talk</span>" +
+      '<span class="bh-project-modal__live-dot" aria-hidden="true"></span>' +
+      "</a>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>";
+
+    document.body.appendChild(modal);
+
+    modal.addEventListener("click", function (event) {
+      var t = event.target;
+      if (t && t.closest && t.closest("[data-bh-blog-close]")) {
+        closeBlogModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) {
+        closeBlogModal();
+      }
+    });
+
+    var body = modal.querySelector(".bh-project-modal__body");
+    if (body && !body.__bhScrollBound) {
+      body.__bhScrollBound = true;
+      var hideTimer = null;
+      body.addEventListener(
+        "scroll",
+        function () {
+          body.classList.add("is-scrolling");
+          if (hideTimer) window.clearTimeout(hideTimer);
+          hideTimer = window.setTimeout(function () {
+            body.classList.remove("is-scrolling");
+          }, 850);
+        },
+        { passive: true },
+      );
+    }
+
+    return modal;
+  }
+
+  function closeBlogModal() {
+    var modal = document.getElementById("bh-blog-modal");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("bh-project-modal-open");
+    var body = modal.querySelector(".bh-project-modal__body");
+    if (body) {
+      body.classList.remove("is-scrolling");
+      body.scrollTop = 0;
+    }
+  }
+
+  function openBlogModal(post) {
+    if (!post) return;
+    closeProjectModal();
+    var modal = ensureBlogModal();
+    var title = modal.querySelector("#bh-blog-modal-title");
+    var date = modal.querySelector(".bh-blog-modal__date");
+    var category = modal.querySelector(".bh-blog-modal__category");
+    var img = modal.querySelector(".bh-blog-modal__image");
+    var intro = modal.querySelector(".bh-blog-modal__intro");
+    var bodyWrap = modal.querySelector(".bh-blog-modal__body-wrap");
+    var takeaways = modal.querySelector(".bh-blog-modal__takeaways");
+    var cta = modal.querySelector(".bh-blog-modal__cta");
+    var body = modal.querySelector(".bh-project-modal__body");
+
+    if (title) title.textContent = post.title || "";
+    if (date) date.textContent = post.date || "-";
+    if (category) category.textContent = post.category || "-";
+    if (img) {
+      img.src = post.image || "";
+      img.alt = post.title || "";
+    }
+    if (intro) intro.textContent = post.description || "";
+    if (bodyWrap) {
+      bodyWrap.innerHTML = "";
+      (post.body || []).forEach(function (para) {
+        var p = document.createElement("p");
+        p.className = "bh-project-modal__body-copy";
+        p.textContent = para;
+        bodyWrap.appendChild(p);
+      });
+    }
+    if (takeaways) {
+      takeaways.innerHTML = "";
+      (post.takeaways || []).forEach(function (item) {
+        var li = document.createElement("li");
+        li.textContent = item;
+        takeaways.appendChild(li);
+      });
+    }
+    if (cta) {
+      var ctaUrl = post.ctaUrl || TOPMATE_URL;
+      var label = cta.querySelector("span:not(.bh-project-modal__live-dot)");
+      if (label) label.textContent = post.ctaLabel || "Let's talk";
+      cta.setAttribute("href", ctaUrl);
+      cta.setAttribute("target", "_blank");
+      cta.setAttribute("rel", "noopener noreferrer");
+    }
+    if (body) {
+      body.scrollTop = 0;
+      body.classList.remove("is-scrolling");
+    }
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("bh-project-modal-open");
+    void modal.offsetWidth;
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        modal.classList.add("is-open");
+      });
+    });
+
+    var closeBtn = modal.querySelector(".bh-project-modal__close");
+    if (closeBtn) {
+      window.setTimeout(function () {
+        closeBtn.focus();
+      }, 120);
+    }
+  }
+
+  function findBlogForCard(card) {
+    if (!card) return null;
+    if (card.__bhBlogData) return card.__bhBlogData;
+    var idx = parseInt(card.getAttribute("data-bh-blog-index") || "", 10);
+    if (!isNaN(idx) && BLOG_POSTS[idx]) return BLOG_POSTS[idx];
+    return BLOG_POSTS[0] || null;
+  }
+
+  function fixBlog() {
+    ensureBlogSection();
+    ensureBlogModal();
+  }
+
   function fixAdvantages() {
     var section = document.querySelector(
       'section[data-framer-name="Advantages"]',
@@ -1274,7 +1716,7 @@
       }
     });
 
-    // Supporting paragraph under Items — removed from layout
+    // Supporting paragraph under Items - removed from layout
     section.querySelectorAll(".framer-1xbqwt4, .framer-k82g9i").forEach(
       function (el) {
         el.style.setProperty("display", "none", "important");
@@ -1534,12 +1976,6 @@
    */
   function stripOtherPageLinks() {
     document
-      .querySelectorAll('section[data-framer-name="Blog"]')
-      .forEach(function (section) {
-        section.style.setProperty("display", "none", "important");
-      });
-
-    document
       .querySelectorAll(
         'footer [data-framer-name="Legal"], [data-framer-name="Terms and Privacy Policy"]',
       )
@@ -1552,8 +1988,8 @@
       "./socials": "#about",
       "./projects": "#projects",
       "./Projects": "#projects",
-      "./blog": "#services",
-      "./Blog": "#services",
+      "./blog": "#blog",
+      "./Blog": "#blog",
       "./contact": "#packages",
       "./Contact": "#packages",
     };
@@ -1612,9 +2048,11 @@
 
   function fixFooterNavigation() {
     var FOOTER_NAV = [
+      { label: "Home", href: "#hero" },
       { label: "About", href: "#about" },
-      { label: "Work", href: "#projects" },
       { label: "Services", href: "#services" },
+      { label: "Work", href: "#projects" },
+      { label: "Blog", href: "#blog" },
       { label: "Packages", href: "#packages" },
     ];
 
@@ -1623,10 +2061,20 @@
         'footer .framer-1gzggrh[data-framer-name="Links"]',
       )
       .forEach(function (linksRoot) {
-        var containers = linksRoot.querySelectorAll(
-          ":scope > [class*='-container']",
+        var containers = Array.prototype.slice.call(
+          linksRoot.querySelectorAll(":scope > [class*='-container']"),
         );
-        Array.prototype.forEach.call(containers, function (container, index) {
+        while (containers.length < FOOTER_NAV.length) {
+          var source = containers[containers.length - 1];
+          if (!source) break;
+          var clone = source.cloneNode(true);
+          clone.setAttribute("data-bh-nav-clone", "1");
+          linksRoot.appendChild(clone);
+          containers = Array.prototype.slice.call(
+            linksRoot.querySelectorAll(":scope > [class*='-container']"),
+          );
+        }
+        containers.slice(0, FOOTER_NAV.length).forEach(function (container, index) {
           var item = FOOTER_NAV[index];
           if (!item) return;
 
@@ -1684,6 +2132,7 @@
     fixFaq();
     fixServiceCards();
     fixProjects();
+    fixBlog();
     fixAdvantages();
     fixCtaLinks();
     stripOtherPageLinks();
@@ -1789,10 +2238,34 @@
     openProjectModal(project);
   }
 
+  function onBlogCardActivate(event) {
+    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") {
+      return;
+    }
+
+    var card =
+      event.target && event.target.closest
+        ? event.target.closest(
+            "#blog .bh-blog__card, section.bh-blog .bh-blog__card, [data-bh-blog-index].bh-blog__card",
+          )
+        : null;
+    if (!card) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+
+    var post = findBlogForCard(card);
+    if (!post) post = BLOG_POSTS[0];
+    openBlogModal(post);
+  }
+
   ["click", "auxclick"].forEach(function (type) {
     document.addEventListener(type, onProjectCardActivate, true);
+    document.addEventListener(type, onBlogCardActivate, true);
   });
   document.addEventListener("keydown", onProjectCardActivate, true);
+  document.addEventListener("keydown", onBlogCardActivate, true);
 
   // Keep Services Enquire pinned to Topmate even if Framer restores href.
   document.addEventListener(
@@ -1815,28 +2288,48 @@
   );
 
   function start() {
-    applyAll();
-    observe();
-    var titleEl = document.querySelector("title");
-    if (titleEl) {
-      new MutationObserver(fixTitle).observe(titleEl, {
-        childList: true,
-        characterData: true,
-        subtree: true,
+    var booted = false;
+    function boot() {
+      if (booted) return;
+      booted = true;
+      applyAll();
+      observe();
+      var titleEl = document.querySelector("title");
+      if (titleEl) {
+        new MutationObserver(fixTitle).observe(titleEl, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+      }
+      // Light follow-ups after hydration.
+      [2000, 5000].forEach(function (delay) {
+        setTimeout(applyAll, delay);
       });
-    }
-    // Light follow-ups after hydration - avoid hammering during preloader.
-    [2000, 5000].forEach(function (delay) {
-      setTimeout(applyAll, delay);
-    });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          fixFooterLogo();
+        });
+      }
+      window.addEventListener("resize", function () {
         fixFooterLogo();
       });
     }
-    window.addEventListener("resize", function () {
-      fixFooterLogo();
-    });
+
+    // Defer DOM patches until after Framer hydration to avoid React #418/#423.
+    function scheduleBoot() {
+      requestAnimationFrame(function () {
+        setTimeout(boot, 150);
+      });
+    }
+    if (document.readyState === "complete") {
+      scheduleBoot();
+    } else {
+      window.addEventListener("load", scheduleBoot);
+    }
+    // Failsafe boot if load is delayed.
+    setTimeout(boot, 2800);
+
     // Failsafe if custom preloader never dismisses.
     setTimeout(function () {
       if (window.__bhPreloaderDone) return;

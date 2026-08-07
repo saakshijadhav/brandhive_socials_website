@@ -1,7 +1,6 @@
 /**
- * BrandHive Socials preloader — smooth letter-by-letter (no sticky ease).
- * Keeps Framer structure (rise + stagger) but uses ease-out so letters
- * don't pause then snap.
+ * BrandHive Socials — single preloader.
+ * Letters reveal one-by-one at a constant interval (no second / Framer loader).
  */
 (function () {
   "use strict";
@@ -12,23 +11,23 @@
   document.documentElement.classList.add("bh-preloader-playing");
 
   var TEXT = "BrandHive Socials";
-  var START_DELAY = 0.18;
-  var CHAR_DELAY = 0.055;
-  var CHAR_DURATION = 0.55;
-  var CONTAINER_DURATION = 2.0;
-  var HOLD_MS = 320;
-  var EXIT_MS = 550;
-  var DISMISS_MS =
-    Math.round(
-      Math.max(
-        CONTAINER_DURATION,
-        START_DELAY + (TEXT.length - 1) * CHAR_DELAY + CHAR_DURATION
-      ) * 1000
-    ) + HOLD_MS;
+  /** Delay before first letter */
+  var START_DELAY = 0.12;
+  /** Constant gap between each letter start (steady cadence) */
+  var CHAR_STAGGER = 0.085;
+  /** Quick settle so each glyph reads as fully on before the next */
+  var CHAR_DURATION = 0.16;
+  var HOLD_MS = 420;
+  var EXIT_MS = 500;
+  var TOTAL_MS = Math.round(
+    (START_DELAY + (TEXT.length - 1) * CHAR_STAGGER + CHAR_DURATION) * 1000
+  );
+  var DISMISS_MS = TOTAL_MS + HOLD_MS;
 
   var started = false;
   var done = false;
   var overlayEl = null;
+  var hidePoll = null;
 
   function ensureStyles() {
     if (document.getElementById("bh-preloader-anim")) return;
@@ -36,35 +35,46 @@
       "#bh-preloader{",
       "position:fixed;inset:0;z-index:100000;pointer-events:all;",
       "background:#0a0a0a;opacity:1;",
-      "transition:opacity .55s ease;",
+      "transition:opacity .5s ease;",
       "-webkit-font-smoothing:antialiased}",
       "#bh-preloader.bh-preloader-exit{opacity:0;pointer-events:none}",
       "#bh-preloader .bh-preloader__stage{",
-      "position:absolute;inset:0;overflow:hidden}",
+      "position:absolute;inset:0;overflow:hidden;",
+      "display:flex;align-items:center;justify-content:center}",
       "#bh-preloader .bh-preloader__text{",
-      "position:absolute;top:50%;left:50%;z-index:1;margin:0;white-space:pre;",
-      "opacity:0;",
-      "transform:translate(-50%,-50%) translateY(640px);",
-      "animation:bh-preloader-rise " +
-        CONTAINER_DURATION +
-        "s cubic-bezier(.56,.22,.05,.99) forwards}",
+      "position:relative;z-index:1;margin:0;",
+      "width:min(92vw,1100px);text-align:center}",
+      /* Match About headline: Playfair Display italic */
       "#bh-preloader .bh-preloader__label{",
-      "margin:0;font-family:Inter,system-ui,sans-serif;",
-      "font-size:38px;font-weight:600;letter-spacing:-.04em;line-height:110%;",
-      "color:#fff;white-space:pre}",
-      "#bh-preloader .bh-preloader-line{display:inline-block;white-space:pre}",
-      /* Idle state before WAAPI / CSS play */
+      "margin:0;",
+      "font-family:\"Playfair Display\",Georgia,\"Times New Roman\",serif;",
+      "font-style:italic;",
+      "font-weight:400;",
+      "font-size:clamp(2.4rem,9.5vw,6rem);",
+      "letter-spacing:.01em;",
+      "line-height:1.05;",
+      "color:#fff;",
+      "text-align:center;",
+      "white-space:nowrap}",
+      "#bh-preloader .bh-preloader-line{display:inline-block;white-space:nowrap}",
       "#bh-preloader .bh-preloader-char{",
       "display:inline-block;",
       "opacity:0;",
-      "transform:translateY(120px);",
+      "transform:translateY(0.35em);",
       "will-change:transform,opacity}",
-      "@keyframes bh-preloader-rise{",
-      "to{opacity:1;transform:translate(-50%,-50%) translateY(0)}}",
+      "@media (max-width:809.98px){",
+      "#bh-preloader .bh-preloader__label{",
+      "font-size:clamp(2rem,11vw,3.6rem);",
+      "white-space:normal;",
+      "line-height:1.08}",
+      "#bh-preloader .bh-preloader-line{white-space:normal}}",
+      "@media (max-width:479.98px){",
+      "#bh-preloader .bh-preloader__label{",
+      "font-size:clamp(1.85rem,10.5vw,2.75rem);",
+      "max-width:92vw}}",
       "@media (prefers-reduced-motion:reduce){",
-      "#bh-preloader .bh-preloader__text,#bh-preloader .bh-preloader-char{",
-      "opacity:1!important;transform:translate(-50%,-50%) translateY(0)!important;",
-      "animation:none!important}}",
+      "#bh-preloader .bh-preloader-char{",
+      "opacity:1!important;transform:none!important}}",
     ].join("");
 
     var style = document.createElement("style");
@@ -75,10 +85,12 @@
 
   function hideFramerLoader() {
     var nodes = document.querySelectorAll(
-      ".framer-143iyx0-container, .framer-1lgjvo2-container"
+      ".framer-143iyx0-container, .framer-1lgjvo2-container, .bh-preloader-text"
     );
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].style.setProperty("display", "none", "important");
+      nodes[i].style.setProperty("visibility", "hidden", "important");
+      nodes[i].style.setProperty("opacity", "0", "important");
       nodes[i].style.setProperty("pointer-events", "none", "important");
     }
   }
@@ -103,21 +115,24 @@
       var el = chars[i];
       if (reduce) {
         el.style.opacity = "1";
-        el.style.transform = "translateY(0)";
+        el.style.transform = "none";
         continue;
       }
 
-      // WAAPI: continuous ease-out — no sticky cubic-bezier pause.
+      var delayMs = (START_DELAY + i * CHAR_STAGGER) * 1000;
+      var durationMs = CHAR_DURATION * 1000;
+
+      // Linear opacity + short rise = constant one-by-one cadence
       if (el.animate) {
         el.animate(
           [
-            { opacity: 0, transform: "translateY(120px)" },
-            { opacity: 1, transform: "translateY(0px)" },
+            { opacity: 0, transform: "translateY(0.35em)" },
+            { opacity: 1, transform: "translateY(0)" },
           ],
           {
-            duration: CHAR_DURATION * 1000,
-            delay: (START_DELAY + i * CHAR_DELAY) * 1000,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: durationMs,
+            delay: delayMs,
+            easing: "linear",
             fill: "forwards",
           }
         );
@@ -125,12 +140,12 @@
         el.style.transition =
           "opacity " +
           CHAR_DURATION +
-          "s cubic-bezier(0.22, 1, 0.36, 1) " +
-          (START_DELAY + i * CHAR_DELAY) +
+          "s linear " +
+          (START_DELAY + i * CHAR_STAGGER) +
           "s, transform " +
           CHAR_DURATION +
-          "s cubic-bezier(0.22, 1, 0.36, 1) " +
-          (START_DELAY + i * CHAR_DELAY) +
+          "s linear " +
+          (START_DELAY + i * CHAR_STAGGER) +
           "s";
         void el.offsetWidth;
         el.style.opacity = "1";
@@ -143,6 +158,10 @@
     if (done) return;
     done = true;
     window.__bhPreloaderDone = true;
+    if (hidePoll) {
+      window.clearInterval(hidePoll);
+      hidePoll = null;
+    }
     document.documentElement.classList.remove("bh-preloader-playing");
     document.documentElement.classList.add("bh-preloader-done");
     hideFramerLoader();
@@ -160,6 +179,14 @@
   function start() {
     if (started || done) return;
     if (!document.body) return;
+
+    // Never mount a second overlay
+    var existing = document.getElementById("bh-preloader");
+    if (existing) {
+      started = true;
+      overlayEl = existing;
+      return;
+    }
 
     started = true;
     ensureStyles();
@@ -200,10 +227,21 @@
 
   waitForBody();
 
+  // Suppress Framer's built-in loader if it hydrates later (one overlay only)
+  hidePoll = window.setInterval(function () {
+    if (done) {
+      window.clearInterval(hidePoll);
+      hidePoll = null;
+      return;
+    }
+    hideFramerLoader();
+  }, 200);
+
   window.addEventListener("load", function () {
     if (!started) start();
+    hideFramerLoader();
     window.setTimeout(function () {
       if (!done) dismiss();
-    }, DISMISS_MS + 1200);
+    }, DISMISS_MS + 800);
   });
 })();

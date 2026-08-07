@@ -4,6 +4,41 @@
  * Order: about → testimonials → clients → cta-banner → packages → strategy-call → quote-bridge → why-us → nav
  */
 
+/* Shared: run after Framer/React hydration to avoid console #418/#423 mismatches. */
+(function () {
+  "use strict";
+  if (window.__bhAfterHydration) return;
+  var queue = [];
+  var flushed = false;
+  function flush() {
+    if (flushed) return;
+    flushed = true;
+    var fns = queue.splice(0, queue.length);
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        for (var i = 0; i < fns.length; i++) {
+          try {
+            fns[i]();
+          } catch (e) {}
+        }
+      }, 220);
+    });
+  }
+  window.__bhAfterHydration = function (fn) {
+    if (typeof fn !== "function") return;
+    if (flushed) {
+      setTimeout(fn, 0);
+      return;
+    }
+    queue.push(fn);
+  };
+  if (document.readyState === "complete") flush();
+  else {
+    window.addEventListener("load", flush);
+    setTimeout(flush, 3200);
+  }
+})();
+
 /* --- about.js --- */
 (function () {
   "use strict";
@@ -11,6 +46,12 @@
   var sectionTemplate = null;
   var observedSections = new WeakSet();
   var viewObserver = null;
+
+  // Capture SSR markup immediately — Framer phone/tablet hydration can drop #about.
+  (function captureAboutEarly() {
+    var existing = document.getElementById("about");
+    if (existing) sectionTemplate = existing.cloneNode(true);
+  })();
 
   function revealOnScroll(section) {
     if (!section || observedSections.has(section)) return;
@@ -48,6 +89,8 @@
     return (
       document.querySelector('section[data-framer-name="Testimonials"]') ||
       document.querySelector("section.framer-dvu3oi") ||
+      document.querySelector('section[data-framer-name="Services"]') ||
+      document.getElementById("services") ||
       null
     );
   }
@@ -58,13 +101,14 @@
 
     // Hide any leftover Showreel clones Framer may rehydrate.
     document
-      .querySelectorAll('section.framer-1dgpip1:not(#about)')
+      .querySelectorAll("section.framer-1dgpip1:not(#about)")
       .forEach(function (el) {
         el.style.display = "none";
       });
 
     if (!section && sectionTemplate && anchor && anchor.parentNode) {
       section = sectionTemplate.cloneNode(true);
+      section.id = "about";
       anchor.parentNode.insertBefore(section, anchor);
     }
 
@@ -73,10 +117,11 @@
 
   function initAboutSection() {
     var section = document.getElementById("about");
-    if (!section) return;
+    if (section && !sectionTemplate) {
+      sectionTemplate = section.cloneNode(true);
+    }
 
-    sectionTemplate = section.cloneNode(true);
-    revealOnScroll(section);
+    ensureAboutSection();
 
     if ("MutationObserver" in window && document.body) {
       new MutationObserver(ensureAboutSection).observe(document.body, {
@@ -86,11 +131,7 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAboutSection);
-  } else {
-    initAboutSection();
-  }
+  window.__bhAfterHydration(initAboutSection);
 })();
 
 
@@ -443,11 +484,7 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__bhAfterHydration(init);
 })();
 
 
@@ -457,21 +494,29 @@
 
   var mutating = false;
 
-  function unhideAppear(root) {
-    var nodes = [root];
-    root.querySelectorAll("*").forEach(function (el) {
-      nodes.push(el);
-    });
-    nodes.forEach(function (el) {
-      el.removeAttribute("data-framer-appear-id");
-      if (!el.style) return;
-      if (el.style.opacity === "0" || el.style.opacity === "0.001") {
-        el.style.opacity = "1";
-        el.style.transform = "none";
-        el.style.willChange = "auto";
-      }
-    });
-  }
+  /** Only these client logos — replaces Framer placeholders */
+  var CLIENT_LOGOS = [
+    {
+      src: "assets/icons/clients/portl.png",
+      alt: "PORTL",
+    },
+    {
+      src: "assets/icons/clients/fire-boltt.png",
+      alt: "Fire-Boltt",
+    },
+    {
+      src: "assets/icons/clients/inde-wild.png",
+      alt: "indē wild",
+    },
+    {
+      src: "assets/icons/clients/weaving-vibes.png",
+      alt: "Weaving Vibes",
+    },
+    {
+      src: "assets/icons/clients/bolt.png",
+      alt: "Client",
+    },
+  ];
 
   function syncClones(marquee) {
     var source = marquee.querySelector(".bh-clients-marquee__track-source");
@@ -482,8 +527,30 @@
     Array.prototype.forEach.call(source.children, function (child) {
       var clone = child.cloneNode(true);
       clone.setAttribute("data-bh-clients-clone", "true");
-      unhideAppear(clone);
       cloneWrap.appendChild(clone);
+    });
+  }
+
+  function buildLogoCard(logo) {
+    var card = document.createElement("div");
+    card.className = "bh-client-logo-card";
+    card.setAttribute("data-bh-client-logo", "true");
+
+    var img = document.createElement("img");
+    img.src = logo.src;
+    img.alt = logo.alt;
+    img.decoding = "async";
+    img.loading = "lazy";
+    img.className = "bh-client-logo-card__img";
+
+    card.appendChild(img);
+    return card;
+  }
+
+  function fillSource(source) {
+    source.innerHTML = "";
+    CLIENT_LOGOS.forEach(function (logo) {
+      source.appendChild(buildLogoCard(logo));
     });
   }
 
@@ -492,15 +559,19 @@
 
     var existing = row.querySelector(":scope > .bh-clients-marquee");
     if (existing) {
+      var source = existing.querySelector(".bh-clients-marquee__track-source");
+      if (source && !source.querySelector("[data-bh-client-logo]")) {
+        fillSource(source);
+      }
       syncClones(existing);
       row.classList.add("bh-clients-logo-row");
       return;
     }
 
-    var items = Array.prototype.filter.call(row.children, function (child) {
-      return !child.classList.contains("bh-clients-marquee");
-    });
-    if (items.length < 2) return;
+    // Drop Framer placeholder logos — keep only our set
+    while (row.firstChild) {
+      row.removeChild(row.firstChild);
+    }
 
     var marquee = document.createElement("div");
     marquee.className = "bh-clients-marquee";
@@ -515,15 +586,11 @@
 
     var source = document.createElement("div");
     source.className = "bh-clients-marquee__track-source";
+    fillSource(source);
 
     var cloneWrap = document.createElement("div");
     cloneWrap.className = "bh-clients-marquee__track-clone";
     cloneWrap.setAttribute("aria-hidden", "true");
-
-    items.forEach(function (item) {
-      unhideAppear(item);
-      source.appendChild(item);
-    });
 
     track.appendChild(source);
     track.appendChild(cloneWrap);
@@ -580,11 +647,7 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__bhAfterHydration(init);
 })();
 
 
@@ -691,11 +754,7 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__bhAfterHydration(init);
 })();
 
 
@@ -1151,11 +1210,7 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__bhAfterHydration(init);
 })();
 
 
@@ -1383,11 +1438,7 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__bhAfterHydration(init);
 })();
 
 
@@ -1403,7 +1454,6 @@
   if (window.__brandhiveWhyUsLoaded) return;
   window.__brandhiveWhyUsLoaded = true;
 
-  var MOBILE_MQ = "(max-width: 809.98px)";
   var REDUCE_MQ = "(prefers-reduced-motion: reduce)";
 
   var markup =
@@ -1495,6 +1545,7 @@
       // Reset animation state when content is replaced.
       counterDone = [false, false, false, false];
       midRevealed = false;
+      statShown = [false, false, false, false];
       requestTick();
     } finally {
       mutating = false;
@@ -1526,10 +1577,6 @@
     var total = rect.height + vh;
     var traveled = vh - rect.top;
     return clamp(traveled / total, 0, 1);
-  }
-
-  function isMobile() {
-    return window.matchMedia(MOBILE_MQ).matches;
   }
 
   function prefersReduced() {
@@ -1642,7 +1689,7 @@
   function updateZoom() {
     var bg = q(".why-us__bg");
     var zoomTrigger = q("[data-why-zoom]");
-    if (!bg || !zoomTrigger || isMobile()) return;
+    if (!bg || !zoomTrigger) return;
     var p = triggerProgress(zoomTrigger);
     var scale = 10 - 9 * easeOutCubic(p);
     bg.style.transform = "scale(" + scale + ")";
@@ -1650,7 +1697,6 @@
   }
 
   function updateStatsFromTriggers() {
-    if (isMobile()) return;
     for (var i = 1; i <= 4; i++) {
       var el = q('[data-why-trigger="' + i + '"]');
       if (el && triggerProgress(el) > 0.35) showStat(i - 1);
@@ -1674,7 +1720,7 @@
   function onScroll() {
     if (!document.getElementById("why-us")) return;
 
-    if (prefersReduced() || isMobile()) {
+    if (prefersReduced()) {
       setStatic();
       return;
     }
@@ -1720,11 +1766,7 @@
     requestTick();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__bhAfterHydration(init);
 })();
 
 
@@ -1739,34 +1781,21 @@
   if (window.__brandhiveNavLoaded) return;
   window.__brandhiveNavLoaded = true;
 
-  // Top bar only: About, Services, Projects, Packages
-  var TOP_BY_HREF = {
-    "./Socials": { label: "About", href: "#about" },
-    "./socials": { label: "About", href: "#about" },
-    "./projects": { label: "Work", href: "#projects" },
-    "./Projects": { label: "Work", href: "#projects" },
-    "./blog": { label: "Services", href: "#services" },
-    "./Blog": { label: "Services", href: "#services" },
-    "./contact": { label: "Packages", href: "#packages" },
-    "./Contact": { label: "Packages", href: "#packages" },
-  };
-
-  var TOP_BY_LABEL = {
-    Socials: { label: "About", href: "#about" },
-    About: { label: "About", href: "#about" },
-    Projects: { label: "Work", href: "#projects" },
-    Work: { label: "Work", href: "#projects" },
-    Blog: { label: "Services", href: "#services" },
-    Services: { label: "Services", href: "#services" },
-    Contact: { label: "Packages", href: "#packages" },
-    Packages: { label: "Packages", href: "#packages" },
-  };
-
-  var MENU_ITEMS = [
+  var NAV_ITEMS = [
     { label: "Home", href: "#hero" },
+    { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Work", href: "#projects" },
+    { label: "Blog", href: "#blog" },
+    { label: "Packages", href: "#packages" },
+  ];
+
+  /* Main top bar only — logo covers Home */
+  var TOP_NAV_ITEMS = [
     { label: "About", href: "#about" },
+    { label: "Services", href: "#services" },
+    { label: "Work", href: "#projects" },
+    { label: "Blog", href: "#blog" },
     { label: "Packages", href: "#packages" },
   ];
 
@@ -1786,6 +1815,14 @@
       var el = document.querySelector(pair[0]);
       if (el && !el.id) el.id = pair[1];
     });
+    // Only the custom injected blog owns #blog (never the hidden Framer SSR node).
+    document
+      .querySelectorAll('section[data-framer-name="Blog"]:not(.bh-blog)[id="blog"]')
+      .forEach(function (el) {
+        el.removeAttribute("id");
+      });
+    var blog = document.querySelector("section.bh-blog");
+    if (blog && blog.id !== "blog") blog.id = "blog";
   }
 
   function setLinkText(anchor, label) {
@@ -1798,7 +1835,9 @@
       }
       if (t === label) return;
       if (
-        /^(Home|Socials|About|Projects|Work|Blog|Services|Packages|Contact)$/i.test(t)
+        /^(Home|Socials|About|Projects|Work|Blog|Services|Packages|Contact)$/i.test(
+          t,
+        )
       ) {
         el.textContent = label;
       }
@@ -1853,24 +1892,167 @@
     }, 40);
   }
 
-  function isTopNavLink(anchor) {
-    return !!(
-      anchor.closest('nav[data-framer-name="Top"]') &&
-      !anchor.closest('nav[data-framer-name="Navigation"]') &&
-      !anchor.closest('[data-framer-name="Body"]') &&
-      !anchor.closest('[data-framer-name="Bottom"]')
-    );
+  function normalizeClone(node) {
+    if (!node) return node;
+    node.querySelectorAll("[data-framer-appear-id]").forEach(function (el) {
+      el.removeAttribute("data-framer-appear-id");
+    });
+    node.removeAttribute("data-framer-appear-id");
+    if (node.style) {
+      node.style.opacity = "1";
+      node.style.transform = "none";
+      node.style.willChange = "auto";
+      node.style.display = "";
+    }
+    node.querySelectorAll("[style]").forEach(function (el) {
+      if (el.style && (el.style.opacity === "0" || el.style.opacity === "0.001")) {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+        el.style.willChange = "auto";
+      }
+    });
+    return node;
+  }
+
+  function ensureChildCount(parent, getItems, count) {
+    if (!parent) return [];
+    var items = getItems(parent);
+    while (items.length < count) {
+      var source = items[items.length - 1];
+      if (!source) break;
+      var clone = normalizeClone(source.cloneNode(true));
+      clone.setAttribute("data-bh-nav-clone", "1");
+      parent.appendChild(clone);
+      items = getItems(parent);
+    }
+    if (items.length > count) {
+      items.slice(count).forEach(function (extra) {
+        if (extra.getAttribute("data-bh-nav-clone") === "1") {
+          extra.remove();
+        } else {
+          extra.style.display = "none";
+          extra.setAttribute("data-bh-nav-extra", "1");
+        }
+      });
+      items = getItems(parent).filter(function (el) {
+        return el.getAttribute("data-bh-nav-extra") !== "1";
+      });
+    }
+    return items.slice(0, count);
+  }
+
+  function getTopNavSlots(top) {
+    return Array.prototype.filter.call(top.children, function (el) {
+      if (el.getAttribute("data-bh-nav-extra") === "1") return false;
+      if (el.getAttribute("data-framer-name") === "Button container") return false;
+      if (
+        el.tagName === "A" &&
+        el.getAttribute("data-framer-name") === "Link"
+      ) {
+        return false;
+      }
+      var anchor = el.tagName === "A" ? el : el.querySelector("a[href]");
+      if (!anchor) return false;
+      if (anchor.querySelector && anchor.querySelector(".framer-uNobG")) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function ensureTopNavSlots(top) {
+    if (!top) return [];
+    var button = top.querySelector('[data-framer-name="Button container"]');
+    var items = getTopNavSlots(top);
+    while (items.length < TOP_NAV_ITEMS.length) {
+      var source = items[items.length - 1];
+      if (!source) break;
+      var clone = normalizeClone(source.cloneNode(true));
+      clone.setAttribute("data-bh-nav-clone", "1");
+      clone.classList.add("bh-top-nav-slot");
+      if (button) top.insertBefore(clone, button);
+      else top.appendChild(clone);
+      items = getTopNavSlots(top);
+    }
+    if (items.length > TOP_NAV_ITEMS.length) {
+      items.slice(TOP_NAV_ITEMS.length).forEach(function (extra) {
+        if (extra.getAttribute("data-bh-nav-clone") === "1") {
+          extra.remove();
+        } else {
+          extra.style.display = "none";
+          extra.setAttribute("data-bh-nav-extra", "1");
+          extra.classList.add("bh-top-nav-slot");
+        }
+      });
+      items = getTopNavSlots(top).filter(function (el) {
+        return el.getAttribute("data-bh-nav-extra") !== "1";
+      });
+    }
+    items.forEach(function (slot) {
+      slot.classList.add("bh-top-nav-slot");
+    });
+    return items.slice(0, TOP_NAV_ITEMS.length);
+  }
+
+  function patchTopNav() {
+    document
+      .querySelectorAll('nav[data-framer-name="Top"]')
+      .forEach(function (top) {
+        var slots = ensureTopNavSlots(top);
+        slots.forEach(function (slot, index) {
+          var item = TOP_NAV_ITEMS[index];
+          if (!item) return;
+          var anchor =
+            slot.tagName === "A" ? slot : slot.querySelector("a[href]");
+          if (anchor) applyTarget(anchor, item);
+        });
+      });
   }
 
   function patchHamburgerMenus() {
     document
       .querySelectorAll('nav[data-framer-name="Navigation"]')
       .forEach(function (nav) {
-        var anchors = nav.querySelectorAll(
-          ':scope > [data-framer-name="Item container"] a[href]',
+        var items = ensureChildCount(
+          nav,
+          function (parent) {
+            return Array.prototype.slice.call(
+              parent.querySelectorAll(
+                ':scope > [data-framer-name="Item container"]',
+              ),
+            );
+          },
+          NAV_ITEMS.length,
         );
-        Array.prototype.forEach.call(anchors, function (anchor, index) {
-          if (MENU_ITEMS[index]) applyTarget(anchor, MENU_ITEMS[index]);
+        items.forEach(function (itemEl, index) {
+          var item = NAV_ITEMS[index];
+          if (!item) return;
+          itemEl.querySelectorAll("a[href]").forEach(function (anchor) {
+            applyTarget(anchor, item);
+          });
+        });
+      });
+  }
+
+  function patchFooterNav() {
+    document
+      .querySelectorAll('footer .framer-1gzggrh[data-framer-name="Links"]')
+      .forEach(function (linksRoot) {
+        var containers = ensureChildCount(
+          linksRoot,
+          function (parent) {
+            return Array.prototype.slice.call(
+              parent.querySelectorAll(":scope > [class*='-container']"),
+            );
+          },
+          NAV_ITEMS.length,
+        );
+        containers.forEach(function (container, index) {
+          var item = NAV_ITEMS[index];
+          if (!item) return;
+          container.querySelectorAll("a[href]").forEach(function (anchor) {
+            applyTarget(anchor, item);
+          });
         });
       });
   }
@@ -1899,71 +2081,9 @@
     mutating = true;
     try {
       ensureSectionIds();
-
-      document
-        .querySelectorAll('nav[data-framer-name="Top"] a[href]')
-        .forEach(function (anchor) {
-          // Never touch hamburger overlay / body links
-          if (!isTopNavLink(anchor)) return;
-          // Skip brand logo link
-          if (anchor.getAttribute("data-framer-name") === "Link") return;
-          if (anchor.querySelector && anchor.querySelector(".framer-uNobG"))
-            return;
-
-          var href = anchor.getAttribute("href") || "";
-          var labelEl = anchor.querySelector(".framer-text, p");
-          var label = labelEl ? (labelEl.textContent || "").trim() : "";
-          var topTarget =
-            TOP_BY_HREF[href] ||
-            TOP_BY_LABEL[label] ||
-            (href.indexOf("#") === 0 ? TOP_BY_LABEL[label] : null);
-          if (topTarget) applyTarget(anchor, topTarget);
-        });
-
-      // Footer Navigation — same labels as top navbar.
-      var FOOTER_NAV = [
-        { label: "About", href: "#about" },
-        { label: "Work", href: "#projects" },
-        { label: "Services", href: "#services" },
-        { label: "Packages", href: "#packages" },
-      ];
-      document
-        .querySelectorAll(
-          'footer .framer-1gzggrh[data-framer-name="Links"]',
-        )
-        .forEach(function (linksRoot) {
-          var containers = linksRoot.querySelectorAll(
-            ":scope > [class*='-container']",
-          );
-          Array.prototype.forEach.call(containers, function (container, index) {
-            var item = FOOTER_NAV[index];
-            if (!item) return;
-            container.querySelectorAll("a[href]").forEach(function (anchor) {
-              applyTarget(anchor, item);
-            });
-          });
-        });
-
-      // Any leftover multi-page hrefs in header → landing anchors.
-      document.querySelectorAll("header a[href]").forEach(function (anchor) {
-        var href = anchor.getAttribute("href") || "";
-        if (TOP_BY_HREF[href]) {
-          applyTarget(anchor, TOP_BY_HREF[href]);
-          return;
-        }
-        if (/legal\//i.test(href) || /\/blog\//i.test(href)) {
-          anchor.setAttribute("href", "#");
-          anchor.addEventListener(
-            "click",
-            function (event) {
-              event.preventDefault();
-            },
-            true,
-          );
-        }
-      });
-
+      patchTopNav();
       patchHamburgerMenus();
+      patchFooterNav();
       syncMenuState();
     } finally {
       mutating = false;
@@ -1979,10 +2099,26 @@
   }
 
   function init() {
-    patchNav();
-    [600, 1600, 3500].forEach(function (ms) {
-      window.setTimeout(patchNav, ms);
-    });
+    function boot() {
+      patchNav();
+      [800, 2200, 4500].forEach(function (ms) {
+        window.setTimeout(patchNav, ms);
+      });
+    }
+
+    // Avoid mutating header during Framer hydration / appear animations.
+    if (document.readyState === "complete") {
+      requestAnimationFrame(function () {
+        setTimeout(boot, 180);
+      });
+    } else {
+      window.addEventListener("load", function () {
+        requestAnimationFrame(function () {
+          setTimeout(boot, 180);
+        });
+      });
+      setTimeout(boot, 2800);
+    }
 
     if ("MutationObserver" in window && document.body) {
       new MutationObserver(function () {
@@ -1991,18 +2127,13 @@
       }).observe(document.body, {
         childList: true,
         subtree: true,
-        characterData: true,
         attributes: true,
-        attributeFilter: ["class", "style"],
+        attributeFilter: ["href"],
       });
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__bhAfterHydration(init);
 })();
 
 

@@ -4,6 +4,69 @@
     <meta charset="utf-8" />
     <title>BrandHive Socials - Web Design, Branding &amp; Digital Growth</title>
     <script src="js/title-lock.js?v=1"></script>
+    <script>
+      /* Quiet Framer recoverable hydration warnings (#418/#423) in DevTools. */
+      (function () {
+        function isNoise(value) {
+          var msg =
+            value && typeof value === "object" && value.message
+              ? String(value.message)
+              : String(value || "");
+          return (
+            /Minified React error #(418|423)\b/.test(msg) ||
+            /Caught a recoverable error\. The site is still functional/i.test(
+              msg
+            ) ||
+            /server\/client mismatches/i.test(msg) ||
+            /import map rule for specifier .+ was removed/i.test(msg)
+          );
+        }
+        function argsAreNoise(args) {
+          for (var i = 0; i < args.length; i++) {
+            if (isNoise(args[i])) return true;
+          }
+          return false;
+        }
+        function wrap(method) {
+          var orig = console[method];
+          if (typeof orig !== "function") return;
+          console[method] = function () {
+            if (argsAreNoise(arguments)) return;
+            return orig.apply(console, arguments);
+          };
+        }
+        wrap("warn");
+        wrap("error");
+        wrap("info");
+        window.addEventListener(
+          "error",
+          function (event) {
+            if (!isNoise(event && event.message) && !isNoise(event && event.error))
+              return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          },
+          true,
+        );
+        window.addEventListener(
+          "unhandledrejection",
+          function (event) {
+            if (!isNoise(event && event.reason)) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          },
+          true,
+        );
+        var prevOnError = window.onerror;
+        window.onerror = function (message, source, lineno, colno, error) {
+          if (isNoise(message) || isNoise(error)) return true;
+          if (typeof prevOnError === "function") {
+            return prevOnError(message, source, lineno, colno, error);
+          }
+          return false;
+        };
+      })();
+    </script>
     <script src="js/editor-bar-preload.js"></script>
     <style id="bh-preloader-critical">
       .framer-143iyx0-container,
@@ -34,11 +97,53 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
     />
-    <script src="js/preloader-letters.js?v=11"></script>
+    <script src="js/preloader-letters.js?v=13"></script>
     <!-- Runtime rebrand: keep BrandHive Socials after Framer hydration -->
-    <script src="js/rebrand-patch.js?v=82"></script>
+    <script src="js/rebrand-patch.js?v=96"></script>
+
+        <!-- Patched Framer modules: native character preloader uses BrandHive Socials -->
+    <script type="importmap">
+      {
+        "imports": {
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs": "./js/framer-site/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs?v=40",
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/script_main.DTD0JGLL.mjs": "./js/framer-site/script_main.DTD0JGLL.mjs",
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/q5ePSxRPK.BJyjX5Uz.mjs": "./js/framer-site/q5ePSxRPK.BJyjX5Uz.mjs",
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/qBz_H6jdv.DmhDF5f6.mjs": "./js/framer-site/qBz_H6jdv.DmhDF5f6.mjs",
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/TWOB0A5WT.DKLG5T7W.mjs": "./js/framer-site/TWOB0A5WT.DKLG5T7W.mjs",
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/shared-lib.CqaxVRiH.mjs": "./js/framer-site/shared-lib.CqaxVRiH.mjs",
+          "./js/framer-site/rolldown-runtime.OA-FSkXT.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/rolldown-runtime.OA-FSkXT.mjs",
+          "./js/framer-site/react.CrbhUdQN.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/react.CrbhUdQN.mjs",
+          "./js/framer-site/motion.Db0VPlZv.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/motion.Db0VPlZv.mjs",
+          "./js/framer-site/framer.Q3Oz5cUb.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/framer.Q3Oz5cUb.mjs",
+          "./js/framer-site/BvyOYDKED.BQmeekLd.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/BvyOYDKED.BQmeekLd.mjs",
+          "./js/framer-site/ypR5VEWEl.DMw75o0w.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/ypR5VEWEl.DMw75o0w.mjs",
+          "./js/framer-site/HLpRTFhim.k8Syn8Ho.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/HLpRTFhim.k8Syn8Ho.mjs",
+          "./js/framer-site/pAxoS1kOX.wemX8PLA.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/pAxoS1kOX.wemX8PLA.mjs",
+          "./js/framer-site/dtX3pmnQt.DusDBMsV.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/dtX3pmnQt.DusDBMsV.mjs",
+          "./js/framer-site/fDRzSjw63.C2Xss0le.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/fDRzSjw63.C2Xss0le.mjs",
+          "./js/framer-site/nCQNaN8LD.DAAbXoTk.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/nCQNaN8LD.DAAbXoTk.mjs",
+          "./js/framer-site/gd6AWaps9.DY99cHWF.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/gd6AWaps9.DY99cHWF.mjs",
+          "./js/framer-site/zgy6bak25.ypT-BOuL.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/zgy6bak25.ypT-BOuL.mjs",
+          "./js/framer-site/EmFjpEG2aV2jaxwOyqeZ22mDaleXarkQB7t-XSM1vtY.DzSJaiJV.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/EmFjpEG2aV2jaxwOyqeZ22mDaleXarkQB7t-XSM1vtY.DzSJaiJV.mjs",
+          "./js/framer-site/1S-zp9XAhgeYmLBI-lYvBChUHf4h4vSRrGRPEQMsBBE.CCnQQpAe.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/1S-zp9XAhgeYmLBI-lYvBChUHf4h4vSRrGRPEQMsBBE.CCnQQpAe.mjs",
+          "./js/framer-site/wFF3rgcnTfh0XcF9v44mNqlO8senkaaplQXXuX8xOdo.2OrmqnRo.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/wFF3rgcnTfh0XcF9v44mNqlO8senkaaplQXXuX8xOdo.2OrmqnRo.mjs",
+          "./js/framer-site/pBJoRKxfhACdNyLJXBchwAQeSauKDdo4FyJvomjJm5Q.CQPCUthM.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/pBJoRKxfhACdNyLJXBchwAQeSauKDdo4FyJvomjJm5Q.CQPCUthM.mjs",
+          "./js/framer-site/_CgTBwpQqMHLcJBWT8YIyKSxtby_hxeDIXIkSd2RFL0.BMUAbHYA.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/_CgTBwpQqMHLcJBWT8YIyKSxtby_hxeDIXIkSd2RFL0.BMUAbHYA.mjs",
+          "./js/framer-site/5EUcWA9Pldp-FoCCK8txJPGVNtKsD0wHJS4FU0BcMec.Ca2e9MG1.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/5EUcWA9Pldp-FoCCK8txJPGVNtKsD0wHJS4FU0BcMec.Ca2e9MG1.mjs",
+          "./js/framer-site/8pIz3s_-uCXsroS_nhWwG1wBtjJ9h9Pizfj9CUOQmIw.CZTx220O.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/8pIz3s_-uCXsroS_nhWwG1wBtjJ9h9Pizfj9CUOQmIw.CZTx220O.mjs",
+          "./js/framer-site/w9faPzWAvyvsuwee-7rYiSl74_ZuT4Q-g1mhAfLZlcc.yChpH1qj.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/w9faPzWAvyvsuwee-7rYiSl74_ZuT4Q-g1mhAfLZlcc.yChpH1qj.mjs",
+          "./js/framer-site/1Gwc1K1hxDaQZTVoyP0qiJEFvK8cW8EzatN8WuLlHOE.CCzWGMOK.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/1Gwc1K1hxDaQZTVoyP0qiJEFvK8cW8EzatN8WuLlHOE.CCzWGMOK.mjs",
+          "./js/framer-site/4QOzpMvpL3YjO24yKQDC6-RR30xb3Qn56CFWk84Gr5Y.e2ANvCGX.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/4QOzpMvpL3YjO24yKQDC6-RR30xb3Qn56CFWk84Gr5Y.e2ANvCGX.mjs",
+          "./js/framer-site/hjEjZDGiYqt24N1C2lCA5gaZ-z5jh998wAwshMJLhM0.kD80SB2y.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/hjEjZDGiYqt24N1C2lCA5gaZ-z5jh998wAwshMJLhM0.kD80SB2y.mjs",
+          "./js/framer-site/ZRf90yeHaAiAwvZZyc1ckUR13mZ3phv-bo1vukVDJnk.xzoCnYKt.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/ZRf90yeHaAiAwvZZyc1ckUR13mZ3phv-bo1vukVDJnk.xzoCnYKt.mjs",
+          "./js/framer-site/qNTzVcuJS.-HVZmpEc.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/qNTzVcuJS.-HVZmpEc.mjs",
+          "./js/framer-site/PX9hIOIVM.COcV8jaq.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/PX9hIOIVM.COcV8jaq.mjs"
+        }
+      }
+    </script>
+
     <!-- Start of headStart -->
 
     <!-- End of headStart -->
@@ -116,8 +221,8 @@
     <link rel="canonical" href="https://brandhivesocials.com/" />
     <meta property="og:url" content="https://brandhivesocials.com/" />
     <link rel="stylesheet" href="css/framer-components.css" />
-    <link rel="stylesheet" href="css/brandhive.css?v=62" />
-    <script src="js/brandhive.js?v=14" defer></script>
+    <link rel="stylesheet" href="css/brandhive.css?v=99" />
+    <script src="js/brandhive.js?v=27" defer></script>
     <!-- Start of headEnd -->
 
     <!-- End of headEnd -->
@@ -20232,46 +20337,55 @@
 
                 <div class="about__layout">
                   <div class="about__copy">
-                    <img
-                      class="about__small-image"
-                      src="assets/founder-small.png"
-                      width="218"
-                      height="136"
-                      alt="Saakshi Jadhav, founder of Brand Hive Socials, at her desk"
-                      loading="lazy"
-                      decoding="async"
-                    />
-
                     <p class="about__eyebrow">
                       <span class="about__eyebrow-line about__eyebrow-line--name"
-                        >Hi, I'm Saakshi Jadhav</span
+                        >Hi, I’m Saakshi Jadhav</span
                       >
                       <span
                         class="about__eyebrow-line about__eyebrow-line--role"
-                        >Founder &amp; LinkedIn Growth Strategist · Brand Hive
+                        >Founder and Head Content Strategist at Brandhive
                         Socials</span
                       >
                     </p>
 
                     <div class="about__body">
                       <p>
-                        I started
-                        <span class="about__em">Brand Hive Socials</span> because
-                        I saw a pattern I couldn't ignore. Brilliant
-                        entrepreneurs and high-impact leaders were building
-                        remarkable businesses and solving real problems, yet
-                        their online presence rarely reflected their expertise.
-                        The issue wasn't talent - it was the absence of the
-                        right system, so I set out to build one.
+                        I started Brandhive Socials because I believed in
+                        something deeply and couldn’t stop thinking about it.
+                        Entrepreneurs and high-impact leaders who were genuinely
+                        brilliant, building things that mattered and solving real
+                        problems, had zero presence online. Nada!
                       </p>
                       <p>
-                        That system turned visibility into opportunity - helping
-                        founders convert attention into inbound growth and
-                        measurable business results. Today, we don't create
-                        noise or generic content. We build authentic
-                        <span class="about__em">LinkedIn brands</span> across
-                        our service packages, ensuring your presence earns the
-                        recognition your work has always deserved.
+                        I’d sit in rooms with people running seven and eight
+                        figure businesses, people who could talk for hours about
+                        their industry, their product, their vision, and then
+                        I’d search for them on LinkedIn and find nothing. That
+                        gap never made sense to me. The best builders were the
+                        worst marketers of themselves, and the market was
+                        rewarding presence over substance. I didn’t think that
+                        was a talent problem. I thought it was a systems
+                        problem, and systems can be fixed.
+                      </p>
+                      <p>So I built one.</p>
+                      <p>
+                        It worked faster than I expected! Impressions turned
+                        into inbound. Inbound turned into revenue. And the
+                        founders who’d spent years being the smartest person in
+                        a room nobody was watching started being the person the
+                        room came looking for.
+                      </p>
+                      <p>
+                        That’s still the whole idea. We don’t do noise, and we
+                        don’t do generic content calendars dressed up as
+                        strategy. We take someone who’s already exceptional at
+                        what they do and build the presence that matches it, so
+                        the internet finally reflects what the room already
+                        knew.
+                      </p>
+                      <p>
+                        If that’s the gap you’re standing in right now, I’d
+                        like to help you close it.
                       </p>
                     </div>
 
@@ -41802,7 +41916,7 @@ Pricing.
     <link
       rel="modulepreload"
       fetchpriority="low"
-      href="./js/framer-site/q5ePSxRPK.BJyjX5Uz.mjs"
+      href="https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/q5ePSxRPK.BJyjX5Uz.mjs"
     />
     <link
       rel="modulepreload"
@@ -41857,7 +41971,7 @@ Pricing.
     <link
       rel="modulepreload"
       fetchpriority="low"
-      href="./js/framer-site/shared-lib.CqaxVRiH.mjs"
+      href="https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/shared-lib.CqaxVRiH.mjs"
     />
     <link
       rel="modulepreload"
@@ -41874,46 +41988,6 @@ Pricing.
       fetchpriority="low"
       href="https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/ZwY2WTzsN.XaV3Qsvw.mjs"
     />
-    <!-- Patched Framer modules: native character preloader uses BrandHive Socials -->
-    <script type="importmap">
-      {
-        "imports": {
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs": "./js/framer-site/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs?v=40",
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/script_main.DTD0JGLL.mjs": "./js/framer-site/script_main.DTD0JGLL.mjs",
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/q5ePSxRPK.BJyjX5Uz.mjs": "./js/framer-site/q5ePSxRPK.BJyjX5Uz.mjs",
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/qBz_H6jdv.DmhDF5f6.mjs": "./js/framer-site/qBz_H6jdv.DmhDF5f6.mjs",
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/TWOB0A5WT.DKLG5T7W.mjs": "./js/framer-site/TWOB0A5WT.DKLG5T7W.mjs",
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/shared-lib.CqaxVRiH.mjs": "./js/framer-site/shared-lib.CqaxVRiH.mjs",
-          "./js/framer-site/rolldown-runtime.OA-FSkXT.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/rolldown-runtime.OA-FSkXT.mjs",
-          "./js/framer-site/react.CrbhUdQN.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/react.CrbhUdQN.mjs",
-          "./js/framer-site/motion.Db0VPlZv.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/motion.Db0VPlZv.mjs",
-          "./js/framer-site/framer.Q3Oz5cUb.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/framer.Q3Oz5cUb.mjs",
-          "./js/framer-site/BvyOYDKED.BQmeekLd.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/BvyOYDKED.BQmeekLd.mjs",
-          "./js/framer-site/ypR5VEWEl.DMw75o0w.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/ypR5VEWEl.DMw75o0w.mjs",
-          "./js/framer-site/HLpRTFhim.k8Syn8Ho.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/HLpRTFhim.k8Syn8Ho.mjs",
-          "./js/framer-site/pAxoS1kOX.wemX8PLA.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/pAxoS1kOX.wemX8PLA.mjs",
-          "./js/framer-site/dtX3pmnQt.DusDBMsV.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/dtX3pmnQt.DusDBMsV.mjs",
-          "./js/framer-site/fDRzSjw63.C2Xss0le.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/fDRzSjw63.C2Xss0le.mjs",
-          "./js/framer-site/nCQNaN8LD.DAAbXoTk.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/nCQNaN8LD.DAAbXoTk.mjs",
-          "./js/framer-site/gd6AWaps9.DY99cHWF.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/gd6AWaps9.DY99cHWF.mjs",
-          "./js/framer-site/zgy6bak25.ypT-BOuL.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/zgy6bak25.ypT-BOuL.mjs",
-          "./js/framer-site/EmFjpEG2aV2jaxwOyqeZ22mDaleXarkQB7t-XSM1vtY.DzSJaiJV.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/EmFjpEG2aV2jaxwOyqeZ22mDaleXarkQB7t-XSM1vtY.DzSJaiJV.mjs",
-          "./js/framer-site/1S-zp9XAhgeYmLBI-lYvBChUHf4h4vSRrGRPEQMsBBE.CCnQQpAe.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/1S-zp9XAhgeYmLBI-lYvBChUHf4h4vSRrGRPEQMsBBE.CCnQQpAe.mjs",
-          "./js/framer-site/wFF3rgcnTfh0XcF9v44mNqlO8senkaaplQXXuX8xOdo.2OrmqnRo.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/wFF3rgcnTfh0XcF9v44mNqlO8senkaaplQXXuX8xOdo.2OrmqnRo.mjs",
-          "./js/framer-site/pBJoRKxfhACdNyLJXBchwAQeSauKDdo4FyJvomjJm5Q.CQPCUthM.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/pBJoRKxfhACdNyLJXBchwAQeSauKDdo4FyJvomjJm5Q.CQPCUthM.mjs",
-          "./js/framer-site/_CgTBwpQqMHLcJBWT8YIyKSxtby_hxeDIXIkSd2RFL0.BMUAbHYA.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/_CgTBwpQqMHLcJBWT8YIyKSxtby_hxeDIXIkSd2RFL0.BMUAbHYA.mjs",
-          "./js/framer-site/5EUcWA9Pldp-FoCCK8txJPGVNtKsD0wHJS4FU0BcMec.Ca2e9MG1.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/5EUcWA9Pldp-FoCCK8txJPGVNtKsD0wHJS4FU0BcMec.Ca2e9MG1.mjs",
-          "./js/framer-site/8pIz3s_-uCXsroS_nhWwG1wBtjJ9h9Pizfj9CUOQmIw.CZTx220O.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/8pIz3s_-uCXsroS_nhWwG1wBtjJ9h9Pizfj9CUOQmIw.CZTx220O.mjs",
-          "./js/framer-site/w9faPzWAvyvsuwee-7rYiSl74_ZuT4Q-g1mhAfLZlcc.yChpH1qj.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/w9faPzWAvyvsuwee-7rYiSl74_ZuT4Q-g1mhAfLZlcc.yChpH1qj.mjs",
-          "./js/framer-site/1Gwc1K1hxDaQZTVoyP0qiJEFvK8cW8EzatN8WuLlHOE.CCzWGMOK.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/1Gwc1K1hxDaQZTVoyP0qiJEFvK8cW8EzatN8WuLlHOE.CCzWGMOK.mjs",
-          "./js/framer-site/4QOzpMvpL3YjO24yKQDC6-RR30xb3Qn56CFWk84Gr5Y.e2ANvCGX.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/4QOzpMvpL3YjO24yKQDC6-RR30xb3Qn56CFWk84Gr5Y.e2ANvCGX.mjs",
-          "./js/framer-site/hjEjZDGiYqt24N1C2lCA5gaZ-z5jh998wAwshMJLhM0.kD80SB2y.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/hjEjZDGiYqt24N1C2lCA5gaZ-z5jh998wAwshMJLhM0.kD80SB2y.mjs",
-          "./js/framer-site/ZRf90yeHaAiAwvZZyc1ckUR13mZ3phv-bo1vukVDJnk.xzoCnYKt.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/ZRf90yeHaAiAwvZZyc1ckUR13mZ3phv-bo1vukVDJnk.xzoCnYKt.mjs",
-          "./js/framer-site/qNTzVcuJS.-HVZmpEc.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/qNTzVcuJS.-HVZmpEc.mjs",
-          "./js/framer-site/PX9hIOIVM.COcV8jaq.mjs": "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/PX9hIOIVM.COcV8jaq.mjs"
-        }
-      }
-    </script>
     <script
       type="module"
       async
