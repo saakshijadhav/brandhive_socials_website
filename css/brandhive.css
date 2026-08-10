@@ -609,10 +609,9 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
   section[data-framer-name="Hero"] .bh-hero-copy {
     width: 68%;
     max-width: 68%;
-    margin-top: 8px;
+    margin: 8px auto 0 0; /* kill desktop margin-left:auto — pin to left wall */
     align-self: flex-start;
-    text-align: justify;
-    text-justify: inter-word;
+    text-align: left;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__quote {
@@ -621,8 +620,7 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
     font-style: italic;
     font-weight: 400;
     line-height: 1.4;
-    text-align: justify;
-    text-justify: inter-word;
+    text-align: left;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__body {
@@ -632,8 +630,7 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
     margin-top: 12px;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.62);
-    text-align: justify;
-    text-justify: inter-word;
+    text-align: left;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
