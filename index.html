@@ -93,15 +93,20 @@
         justify-content: center;
         background: #0a0a0a;
       }
+      /* Hide default Framer CDN hero video until our hero-bg src is set. */
+      section[data-framer-name="Hero"] video:not([src*="hero-bg.mp4"]) {
+        opacity: 0 !important;
+      }
     </style>
+    <link rel="preload" as="video" href="assets/videos/hero-bg.mp4?v=2" type="video/mp4" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;600&family=Lato:wght@400&family=Playfair+Display:ital,wght@0,400;1,500&display=swap"
     />
-    <script src="js/preloader-letters.js?v=13"></script>
+    <script src="js/preloader-letters.js?v=14"></script>
     <!-- Runtime rebrand: keep BrandHive Socials after Framer hydration -->
-    <script src="js/rebrand-patch.js?v=96"></script>
+    <script src="js/rebrand-patch.js?v=114"></script>
 
         <!-- Patched Framer modules: native character preloader uses BrandHive Socials -->
     <script type="importmap">
@@ -109,7 +114,7 @@
         "imports": {
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs": "./js/framer-site/nWRTOzKlrKuUOAxlf_eEtSSqdb6u60t5yp3duIObAkE.C3PD6JnU.mjs?v=40",
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/script_main.DTD0JGLL.mjs": "./js/framer-site/script_main.DTD0JGLL.mjs",
-          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/q5ePSxRPK.BJyjX5Uz.mjs": "./js/framer-site/q5ePSxRPK.BJyjX5Uz.mjs",
+          "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/q5ePSxRPK.BJyjX5Uz.mjs": "./js/framer-site/q5ePSxRPK.BJyjX5Uz.mjs?v=2",
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/qBz_H6jdv.DmhDF5f6.mjs": "./js/framer-site/qBz_H6jdv.DmhDF5f6.mjs",
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/TWOB0A5WT.DKLG5T7W.mjs": "./js/framer-site/TWOB0A5WT.DKLG5T7W.mjs",
           "https://framerusercontent.com/sites/DkGkUUDlmo8su2cKyvlva/shared-lib.CqaxVRiH.mjs": "./js/framer-site/shared-lib.CqaxVRiH.mjs",
@@ -214,15 +219,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Lato:wght@400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
       rel="stylesheet"
     />
     <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://brandhivesocials.com/" />
     <meta property="og:url" content="https://brandhivesocials.com/" />
     <link rel="stylesheet" href="css/framer-components.css" />
-    <link rel="stylesheet" href="css/brandhive.css?v=99" />
-    <script src="js/brandhive.js?v=27" defer></script>
+    <link rel="stylesheet" href="css/brandhive.css?v=133" />
+    <script src="js/brandhive.js?v=36" defer></script>
     <!-- Start of headEnd -->
 
     <!-- End of headEnd -->
@@ -331,7 +336,7 @@
                   <a
                     class="framer-tlV8P framer-7g0p1o framer-v-7g0p1o framer-1ljdjoh"
                     data-framer-name="Default"
-                    href="./Socials"
+                    href="#about"
                   >
                     <div
                       class="framer-xu6ifz"
@@ -358,7 +363,7 @@
                           );
                         "
                       >
-                        Socials
+                        About
                       </p>
                     </div>
                     <div
@@ -399,7 +404,7 @@
                   <a
                     class="framer-tlV8P framer-7g0p1o framer-v-7g0p1o framer-1ljdjoh"
                     data-framer-name="Default"
-                    href="./projects"
+                    href="#services"
                   >
                     <div
                       class="framer-xu6ifz"
@@ -426,7 +431,7 @@
                           );
                         "
                       >
-                        Projects
+                        Services
                       </p>
                     </div>
                     <div
@@ -456,7 +461,7 @@
                           );
                         "
                       >
-                        27
+                        
                       </p>
                     </div>
                   </a>
@@ -469,7 +474,7 @@
                   <a
                     class="framer-tlV8P framer-7g0p1o framer-v-7g0p1o framer-1ljdjoh"
                     data-framer-name="Default"
-                    href="./blog"
+                    href="#projects"
                   >
                     <div
                       class="framer-xu6ifz"
@@ -496,7 +501,7 @@
                           );
                         "
                       >
-                        Blog
+                        Work
                       </p>
                     </div>
                   </a>
@@ -536,7 +541,7 @@
                           );
                         "
                       >
-                        Contact
+                        Packages
                       </p>
                     </div>
                   </a>
@@ -602,8 +607,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-14ac7s4 framer-1435c2t"
                         data-framer-name="Desktop"
                         data-highlight="true"
-                        href="./"
-                        data-framer-page-link-current="true"
+                        href="#hero"
                         tabindex="0"
                       >
                         <div
@@ -699,7 +703,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-14ac7s4 framer-1435c2t"
                         data-framer-name="Desktop"
                         data-highlight="true"
-                        href="./Socials"
+                        href="#about"
                         tabindex="0"
                       >
                         <div
@@ -735,7 +739,7 @@
                               );
                             "
                           >
-                            Socials
+                            About
                           </p>
                         </div>
                         <div
@@ -771,7 +775,7 @@
                               );
                             "
                           >
-                            Socials
+                            About
                           </p>
                         </div>
                       </a>
@@ -795,7 +799,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-14ac7s4 framer-1435c2t"
                         data-framer-name="Desktop"
                         data-highlight="true"
-                        href="./projects"
+                        href="#services"
                         tabindex="0"
                       >
                         <div
@@ -831,7 +835,7 @@
                               );
                             "
                           >
-                            Projects
+                            Services
                           </p>
                         </div>
                         <div
@@ -867,7 +871,7 @@
                               );
                             "
                           >
-                            Projects
+                            Services
                           </p>
                         </div>
                       </a>
@@ -891,7 +895,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-14ac7s4 framer-1435c2t"
                         data-framer-name="Desktop"
                         data-highlight="true"
-                        href="./blog"
+                        href="#projects"
                         tabindex="0"
                       >
                         <div
@@ -927,7 +931,7 @@
                               );
                             "
                           >
-                            Blog
+                            Work
                           </p>
                         </div>
                         <div
@@ -963,7 +967,7 @@
                               );
                             "
                           >
-                            Blog
+                            Work
                           </p>
                         </div>
                       </a>
@@ -1023,7 +1027,7 @@
                               );
                             "
                           >
-                            Contact
+                            Packages
                           </p>
                         </div>
                         <div
@@ -1059,7 +1063,7 @@
                               );
                             "
                           >
-                            Contact
+                            Packages
                           </p>
                         </div>
                       </a>
@@ -1405,8 +1409,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1cjh3ku framer-1435c2t"
                         data-framer-name="Tablet"
                         data-highlight="true"
-                        href="./"
-                        data-framer-page-link-current="true"
+                        href="#hero"
                         tabindex="0"
                       >
                         <div
@@ -1466,7 +1469,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1cjh3ku framer-1435c2t"
                         data-framer-name="Tablet"
                         data-highlight="true"
-                        href="./Socials"
+                        href="#about"
                         tabindex="0"
                       >
                         <div
@@ -1502,7 +1505,7 @@
                               );
                             "
                           >
-                            Socials
+                            About
                           </p>
                         </div>
                       </a>
@@ -1526,7 +1529,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1cjh3ku framer-1435c2t"
                         data-framer-name="Tablet"
                         data-highlight="true"
-                        href="./projects"
+                        href="#services"
                         tabindex="0"
                       >
                         <div
@@ -1562,7 +1565,7 @@
                               );
                             "
                           >
-                            Projects
+                            Services
                           </p>
                         </div>
                       </a>
@@ -1586,7 +1589,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1cjh3ku framer-1435c2t"
                         data-framer-name="Tablet"
                         data-highlight="true"
-                        href="./blog"
+                        href="#projects"
                         tabindex="0"
                       >
                         <div
@@ -1622,7 +1625,7 @@
                               );
                             "
                           >
-                            Blog
+                            Work
                           </p>
                         </div>
                       </a>
@@ -1682,7 +1685,7 @@
                               );
                             "
                           >
-                            Contact
+                            Packages
                           </p>
                         </div>
                       </a>
@@ -2024,8 +2027,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1h77cpm framer-1435c2t"
                         data-framer-name="Phone"
                         data-highlight="true"
-                        href="./"
-                        data-framer-page-link-current="true"
+                        href="#hero"
                         tabindex="0"
                       >
                         <div
@@ -2085,7 +2087,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1h77cpm framer-1435c2t"
                         data-framer-name="Phone"
                         data-highlight="true"
-                        href="./Socials"
+                        href="#about"
                         tabindex="0"
                       >
                         <div
@@ -2121,7 +2123,7 @@
                               );
                             "
                           >
-                            Socials
+                            About
                           </p>
                         </div>
                       </a>
@@ -2145,7 +2147,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1h77cpm framer-1435c2t"
                         data-framer-name="Phone"
                         data-highlight="true"
-                        href="./projects"
+                        href="#services"
                         tabindex="0"
                       >
                         <div
@@ -2181,7 +2183,7 @@
                               );
                             "
                           >
-                            Projects
+                            Services
                           </p>
                         </div>
                       </a>
@@ -2205,7 +2207,7 @@
                         class="framer-IFf4n framer-14ac7s4 framer-v-1h77cpm framer-1435c2t"
                         data-framer-name="Phone"
                         data-highlight="true"
-                        href="./blog"
+                        href="#projects"
                         tabindex="0"
                       >
                         <div
@@ -2241,7 +2243,7 @@
                               );
                             "
                           >
-                            Blog
+                            Work
                           </p>
                         </div>
                       </a>
@@ -2301,7 +2303,7 @@
                               );
                             "
                           >
-                            Contact
+                            Packages
                           </p>
                         </div>
                       </a>
@@ -3435,9 +3437,9 @@
                               "
                             >
                               <!--$--><video
-                                src="assets/videos/G0NwzP4bivPvK55b3ubxNslUs.mp4"
+                                src="assets/videos/hero-bg.mp4?v=2"
                                 loop
-                                preload="none"
+                                preload="auto"
                                 poster="assets/images/ZJ6HLYoAxMXsbBJCnggXHSRug.jpg"
                                 muted
                                 playsinline
@@ -4192,9 +4194,9 @@
                             "
                           >
                             <!--$--><video
-                              src="assets/videos/G0NwzP4bivPvK55b3ubxNslUs.mp4"
+                              src="assets/videos/hero-bg.mp4?v=2"
                               loop
-                              preload="none"
+                              preload="auto"
                               poster="assets/images/ZJ6HLYoAxMXsbBJCnggXHSRug.jpg"
                               muted
                               playsinline
@@ -8453,9 +8455,9 @@
                                 height="932"
                                 sizes="(min-width: 1200px) calc(max((min(100vw - 72px, 1520px) - 12px) / 4, 50px) + 2px), (max-width: 809.98px) calc(min(100vw - 40px, 1520px) + 2px), (min-width: 810px) and (max-width: 1199.98px) calc(calc(max(min(100vw - 60px, 1520px) / 6, 50px) * 2) + 2px)"
                                 srcset="
-                                  assets/images/service-linkedin-personal-branding.jpg 566w
+                                  assets/images/saakshi-jadhav.png 566w
                                 "
-                                src="assets/images/service-linkedin-personal-branding.jpg"
+                                src="assets/images/saakshi-jadhav.png"
                                 alt="Close-up portrait of a person wearing a gray insulated hooded jacket with the hood up, showing their face framed by the hood against a light background."
                                 class="bh-media-cover"
                               />
@@ -8717,9 +8719,9 @@
                                 height="932"
                                 sizes="(min-width: 1200px) calc(max((min(100vw - 72px, 1520px) - 12px) / 4, 50px) + 2px), (max-width: 809.98px) calc(min(100vw - 40px, 1520px) + 2px), (min-width: 810px) and (max-width: 1199.98px) calc(calc(max(min(100vw - 60px, 1520px) / 6, 50px) * 2) + 2px)"
                                 srcset="
-                                  assets/images/service-linkedin-personal-branding.jpg 566w
+                                  assets/images/saakshi-jadhav.png 566w
                                 "
-                                src="assets/images/service-linkedin-personal-branding.jpg"
+                                src="assets/images/saakshi-jadhav.png"
                                 alt="Close-up portrait of a person wearing a gray insulated hooded jacket with the hood up, showing their face framed by the hood against a light background."
                                 class="bh-media-cover"
                               />
@@ -8979,9 +8981,9 @@
                                 height="932"
                                 sizes="(min-width: 1200px) calc(max((min(100vw - 72px, 1520px) - 12px) / 4, 50px) + 2px), (max-width: 809.98px) calc(min(100vw - 40px, 1520px) + 2px), (min-width: 810px) and (max-width: 1199.98px) calc(calc(max(min(100vw - 60px, 1520px) / 6, 50px) * 2) + 2px)"
                                 srcset="
-                                  assets/images/service-linkedin-personal-branding.jpg 566w
+                                  assets/images/saakshi-jadhav.png 566w
                                 "
-                                src="assets/images/service-linkedin-personal-branding.jpg"
+                                src="assets/images/saakshi-jadhav.png"
                                 alt="Close-up portrait of a person wearing a gray insulated hooded jacket with the hood up, showing their face framed by the hood against a light background."
                                 class="bh-media-cover"
                               />
@@ -20435,7 +20437,7 @@
                   <div class="about__visual">
                     <img
                       class="about__large-image"
-                      src="assets/founder-large.png"
+                      src="assets/founder-large.png?v=2"
                       alt="Saakshi Jadhav, founder and LinkedIn growth strategist at Brand Hive Socials"
                       loading="lazy"
                       decoding="async"
@@ -25195,7 +25197,7 @@
                   <div class="strategy-call__orb"></div>
                   <img
                     class="strategy-call__portrait"
-                    src="assets/founder-strategy-cutout.png"
+                    src="assets/founder-strategy-cutout.png?v=2"
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -34276,7 +34278,7 @@ Pricing.
                         <a
                           class="framer-AqS0B framer-v99erx framer-v-v99erx framer-1kscyap"
                           data-framer-name="Desktop"
-                          href="./blog"
+                          href="#packages"
                           style="
                             background-color: var(
                               --token-88d5059b-bc5d-4e0a-ad79-b21e9a2c4948,
@@ -34402,7 +34404,7 @@ Pricing.
                         <a
                           class="framer-AqS0B framer-v99erx framer-v-r0936f framer-1kscyap"
                           data-framer-name="Phone"
-                          href="./blog"
+                          href="#packages"
                           style="
                             background-color: var(
                               --token-88d5059b-bc5d-4e0a-ad79-b21e9a2c4948,
@@ -41592,7 +41594,7 @@ Pricing.
                     class="framer-text framer-styles-preset-txwsq6"
                     data-styles-preset="fDRzSjw63"
                   >
-                    © 2026 BrandHive Socials. All rights reserved.
+                    Â© 2026 BrandHive Socials. All rights reserved.
                   </p>
                 </div>
               </div>

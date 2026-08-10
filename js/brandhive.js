@@ -516,6 +516,10 @@
       src: "assets/icons/clients/bolt.png",
       alt: "Client",
     },
+    {
+      src: "assets/icons/clients/tagmango.png",
+      alt: "Tagmango",
+    },
   ];
 
   function syncClones(marquee) {
@@ -791,7 +795,6 @@
         "Monthly content calendar (6-12 posts)",
         "Infographics, carousels & static creatives",
         "300+ connection requests every month",
-        "Paid amplification for guaranteed engagement",
       ],
     },
     {
@@ -886,7 +889,7 @@
   function buildMarkup() {
     var cards = PACKAGES.map(buildCard).join("");
     return (
-      '<div id="bh-packages" class="bh-packages bh-packages--panel" data-bh-packages="true" data-bh-version="9">' +
+      '<div id="bh-packages" class="bh-packages bh-packages--panel bh-packages--prepare" data-bh-packages="true" data-bh-version="10">' +
       '<header class="bh-packages__header">' +
       '<p class="bh-packages__label">' +
       '<span class="bh-packages__label-icon" aria-hidden="true"></span>' +
@@ -928,24 +931,30 @@
   function reveal(el) {
     if (!el || viewObserved.has(el)) return;
     viewObserved.add(el);
+    function show() {
+      el.classList.add("in-view");
+      el.classList.remove("bh-packages--prepare");
+    }
     if (
       !("IntersectionObserver" in window) ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      el.classList.add("in-view");
+      show();
       return;
     }
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("in-view");
+          show();
           io.unobserve(entry.target);
         });
       },
       { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
     io.observe(el);
+    // Safety: never leave packages permanently hidden if IO never fires.
+    setTimeout(show, 4000);
   }
 
   function bindSlider(root) {
@@ -1026,7 +1035,7 @@
       existing.querySelector("[data-bh-pkg]") &&
       existing.querySelector(".bh-packages__title-strong") &&
       existing.querySelector(".bh-pkg__cta") &&
-      existing.getAttribute("data-bh-version") === "9"
+      existing.getAttribute("data-bh-version") === "10"
     ) {
       bindSlider(existing);
       reveal(existing);
@@ -1128,13 +1137,13 @@
     '<div class="strategy-call__shell">' +
     '<div class="strategy-call__content">' +
     '<p class="strategy-call__label"><span class="strategy-call__label-icon" aria-hidden="true"></span>Strategy call</p>' +
-    '<h2 id="strategy-call-title" class="strategy-call__heading">Looking for a one-time <span class="strategy-call__heading-emphasis">Strategy Call</span> instead?</h2>' +
+    '<h2 id="strategy-call-title" class="strategy-call__heading">Looking for a one\u2011time <span class="strategy-call__heading-emphasis">Strategy Call</span> instead?</h2>' +
     '<p class="strategy-call__copy">Get focused, practical guidance for your LinkedIn positioning, content and growth strategy-built around your goals.</p>' +
     '<a class="strategy-call__button" href="https://topmate.io/saakshi_jadhav?utm_source=public_profile&utm_campaign=saakshi_jadhav" target="_blank" rel="noopener noreferrer">Book a 1:1 with Saakshi<span class="strategy-call__button-dot" aria-hidden="true"></span></a>' +
     "</div>" +
     '<div class="strategy-call__visual" aria-hidden="true">' +
     '<div class="strategy-call__orb"></div>' +
-    '<img class="strategy-call__portrait" src="assets/founder-strategy-cutout.png" alt="" loading="lazy" decoding="async" />' +
+    '<img class="strategy-call__portrait" src="assets/founder-strategy-cutout.png?v=2" alt="" loading="lazy" decoding="async" />' +
     '<div class="strategy-call__founder"><small>Founder:</small><strong>Saakshi Jadhav</strong></div>' +
     '<div class="strategy-call__metric strategy-call__metric--followers"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>35K+</strong><small>Followers</small></span></div>' +
     '<div class="strategy-call__metric strategy-call__metric--choice"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>People\'s</strong><small>Choice</small></span></div>' +
@@ -1691,9 +1700,14 @@
     var zoomTrigger = q("[data-why-zoom]");
     if (!bg || !zoomTrigger) return;
     var p = triggerProgress(zoomTrigger);
-    var scale = 10 - 9 * easeOutCubic(p);
+    var mobile =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 809.98px)").matches;
+    // Same zoom language as desktop; slightly softer start on mobile for smaller screens.
+    var maxScale = mobile ? 7 : 10;
+    var scale = maxScale - (maxScale - 1) * easeOutCubic(p);
     bg.style.transform = "scale(" + scale + ")";
-    if (p > 0.15) revealMiddle();
+    if (p > 0.12) revealMiddle();
   }
 
   function updateStatsFromTriggers() {
@@ -1786,7 +1800,6 @@
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Work", href: "#projects" },
-    { label: "Blog", href: "#blog" },
     { label: "Packages", href: "#packages" },
   ];
 
@@ -1795,7 +1808,6 @@
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Work", href: "#projects" },
-    { label: "Blog", href: "#blog" },
     { label: "Packages", href: "#packages" },
   ];
 
@@ -1815,14 +1827,6 @@
       var el = document.querySelector(pair[0]);
       if (el && !el.id) el.id = pair[1];
     });
-    // Only the custom injected blog owns #blog (never the hidden Framer SSR node).
-    document
-      .querySelectorAll('section[data-framer-name="Blog"]:not(.bh-blog)[id="blog"]')
-      .forEach(function (el) {
-        el.removeAttribute("id");
-      });
-    var blog = document.querySelector("section.bh-blog");
-    if (blog && blog.id !== "blog") blog.id = "blog";
   }
 
   function setLinkText(anchor, label) {

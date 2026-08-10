@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Runtime rebrand for page text/metadata.
  * IMPORTANT: Does NOT touch the preloader ([data-framer-appear-id="1b4e3p4"]).
  * Framer's native character appear effect owns that animation.
@@ -71,7 +71,6 @@
         "Thought Leadership",
         "Audience Growth",
       ],
-      image: "assets/images/service-linkedin-personal-branding.jpg",
     },
     {
       num: "002",
@@ -86,7 +85,6 @@
         "Content Marketing",
         "Brand Strategy",
       ],
-      image: "assets/images/service-linkedin-company-branding.jpg",
     },
     {
       num: "003",
@@ -101,7 +99,6 @@
         "Sales Funnel",
         "Business Growth",
       ],
-      image: "assets/images/service-linkedin-lead-generation.jpg",
     },
     {
       num: "004",
@@ -116,7 +113,6 @@
         "Institutions",
         "Professional Growth",
       ],
-      image: "assets/images/service-linkedin-workshops.jpg",
     },
     {
       num: "005",
@@ -131,208 +127,46 @@
         "Audience Reach",
         "Thought Leadership",
       ],
-      image: "assets/images/service-linkedin-influencer-marketing.jpg",
     },
   ];
   var PROJECT_CARDS = [
     {
-      href: "#",
-      title: "Personal Branding.",
-      industry: "Founders & CXOs",
-      scope: ["Profile", "Content", "Positioning"],
-      timeline: "8–12 weeks",
-      image: "assets/images/project-linkedin-personal-branding.jpg",
+      name: "Oleg E.H. Büller",
+      tags: ["Founder Storytelling", "Brand Building"],
       description:
-        "A full LinkedIn personal brand build for founders and CXOs - profile architecture, positioning, voice, and a content system that turns visibility into inbound conversations.",
-      challengesLead:
-        "Most founder profiles look busy but say little. The real gaps usually include:",
-      challenges: [
-        "Unclear positioning and weak first impression",
-        "Inconsistent voice across posts and profile",
-        "No system to turn visibility into conversations",
-      ],
-      approach:
-        "We rebuild the profile, lock a sharp narrative, and install a content cadence that compounds authority without sounding generic.",
-      finalThoughts:
-        "The outcome is a LinkedIn presence that feels considered, credible, and ready to open the right doors - not just another polished page.",
-      liveUrl: TOPMATE_URL,
+        "Turned purpose-led beauty into a community-driven brand through indē wild.",
+      meta: "indē wild · #PostforChange · 6.6K+ followers",
+      image: "assets/images/work/oleg-eh-buller.png",
     },
     {
-      href: "#",
-      title: "Company Branding.",
-      industry: "B2B Brands",
-      scope: ["Page", "Messaging", "Presence"],
-      timeline: "6–10 weeks",
-      image: "assets/images/project-linkedin-company-branding.jpg",
+      name: "Divyanshu Damani",
+      tags: ["Creator Economy", "AI"],
       description:
-        "Company page strategy that matches the brand’s market stance - visual system, messaging, and page experience designed to attract the right buyers and talent.",
-      challengesLead:
-        "Company pages often underperform because they treat LinkedIn like a brochure. Common issues:",
-      challenges: [
-        "Generic messaging that fails to attract buyers",
-        "Weak visual identity across the page",
-        "No clear content rhythm for the brand",
-      ],
-      approach:
-        "We align page identity, audience messaging, and a presence plan so the company reads as intentional to customers and talent alike.",
-      finalThoughts:
-        "A strong company page becomes a quiet growth asset - consistent, on-brand, and built to earn trust before the first call.",
-      liveUrl: TOPMATE_URL,
+        "Built platforms helping creators monetize, grow, and build sustainable businesses.",
+      meta: "TagMango · Y Combinator · $100M+ creator earnings",
+      image: "assets/images/work/divyanshu-damani.png",
     },
     {
-      href: "#",
-      title: "Lead Generation.",
-      industry: "B2B Pipeline",
-      scope: ["Outreach", "ICP", "Funnel"],
-      timeline: "8–12 weeks",
-      image: "assets/images/project-linkedin-lead-generation.jpg",
+      name: "Shripat Jagirdar",
+      tags: ["Sustainability", "Product Innovation"],
       description:
-        "Targeted LinkedIn outreach and funnel design for B2B teams - ICP clarity, Sales Navigator workflows, and messaging that starts real business conversations.",
-      challengesLead:
-        "Spray-and-pray outreach burns lists and trust. Typical friction points:",
-      challenges: [
-        "Fuzzy ICP and noisy prospect lists",
-        "Messages that feel templated and cold",
-        "No clear path from reply to qualified conversation",
-      ],
-      approach:
-        "We tighten ICP, build Sales Navigator workflows, and write sequences designed to earn replies - then hand off conversations that matter.",
-      finalThoughts:
-        "Lead gen works when outreach feels human and specific. The goal is qualified pipeline, not vanity activity.",
-      liveUrl: TOPMATE_URL,
+        "Making sustainable materials more accessible to modern fashion and home brands.",
+      meta: "Weaving Vibes · Eco-Luxury · 11.9K+ followers",
+      image: "assets/images/work/shripat-jagirdar.png",
     },
     {
-      href: "#",
-      title: "Workshops & Seminars.",
-      industry: "Institutions & Teams",
-      scope: ["Training", "Branding", "Networking"],
-      timeline: "2–6 weeks",
-      image: "assets/images/project-linkedin-workshops.jpg",
+      name: "Arnav Kishore",
+      tags: ["Entrepreneurship", "Consumer Tech"],
       description:
-        "Interactive LinkedIn workshops for institutions and teams - practical sessions on profiles, personal branding, and networking that students and professionals can apply immediately.",
-      challengesLead:
-        "One-off lectures rarely change behavior. Sessions fall short when:",
-      challenges: [
-        "Content stays theoretical with no hands-on work",
-        "Profiles and networking habits never get rebuilt",
-        "Formats ignore institutional constraints",
-      ],
-      approach:
-        "We run practical labs - profile rewrites, positioning drills, and networking exercises - formatted for campuses and teams.",
-      finalThoughts:
-        "Participants leave with a clearer LinkedIn system they can use the same week, not a slide deck they forget.",
-      liveUrl: TOPMATE_URL,
-    },
-    {
-      href: "#",
-      title: "Influencer Marketing.",
-      industry: "Creator Partnerships",
-      scope: ["Matching", "Campaigns", "Reach"],
-      timeline: "6–10 weeks",
-      image: "assets/images/project-linkedin-influencer-marketing.jpg",
-      description:
-        "Creator partnerships on LinkedIn that amplify credibility - matching brands with the right voices, shaping authentic campaigns, and reaching decision-makers with intent.",
-      challengesLead:
-        "Creator spend wastes budget when fit is wrong. Recurring problems:",
-      challenges: [
-        "Mismatched creators and weak brand alignment",
-        "Campaigns that feel promotional, not credible",
-        "Reach without relevance to decision-makers",
-      ],
-      approach:
-        "We match brands with the right LinkedIn voices, shape authentic campaign narratives, and prioritize reach that carries intent.",
-      finalThoughts:
-        "Influencer work on LinkedIn should feel like earned authority - partnerships that travel further because they are believable.",
-      liveUrl: TOPMATE_URL,
-    },
-    {
-      href: "#",
-      title: "Integrated LinkedIn Growth.",
-      industry: "Full-funnel Growth",
-      scope: ["Brand", "Content", "Outreach"],
-      timeline: "12–16 weeks",
-      image: "assets/images/project-linkedin-growth-campaign.jpg",
-      description:
-        "An end-to-end LinkedIn growth engagement - branding, content, outreach, and measurement working together so presence compounds into authority and qualified demand.",
-      challengesLead:
-        "Siloed LinkedIn work rarely compounds. Growth stalls when:",
-      challenges: [
-        "Brand, content, and outreach run as separate threads",
-        "No shared narrative across the funnel",
-        "Activity is measured without business outcomes",
-      ],
-      approach:
-        "We run brand, content, and outreach as one system - so every post, profile touch, and message reinforces the same growth plan.",
-      finalThoughts:
-        "Integrated growth turns LinkedIn from a channel into an operating system for authority and demand.",
-      liveUrl: TOPMATE_URL,
+        "Built Fire-Boltt into a major Indian wearable technology and smartwatch brand.",
+      meta: "Fire-Boltt · Forbes 30 Under 30 Asia · 21.7K+ followers",
+      image: "assets/images/work/arnav-kishore.png",
     },
   ];
-  var BLOG_POSTS = [
-    {
-      title: "How a strong LinkedIn profile turns visibility into conversations",
-      date: "Mar 12, 2025",
-      category: "Personal Branding",
-      excerpt:
-        "A considered profile is not decoration - it is the first sales conversation you never get to sit in on.",
-      image: "assets/images/project-linkedin-personal-branding.jpg",
-      description:
-        "Most founder and CXO profiles look busy but say little. The people you want to attract decide in seconds whether you are worth a reply.",
-      body: [
-        "We rebuild LinkedIn profiles as positioning systems: headline, about, featured, and experience working together as one narrative - not a resume dump.",
-        "When voice, proof, and offer are aligned, inbound conversations stop feeling random. Visibility starts converting into the right intros.",
-      ],
-      takeaways: [
-        "Lead with a sharp positioning line, not a job title",
-        "Use Featured to prove outcomes, not collect links",
-        "Write About as a story buyers can place themselves in",
-      ],
-      ctaLabel: "Let's talk",
-      ctaUrl: TOPMATE_URL,
-    },
-    {
-      title: "Company pages that earn trust before the first call",
-      date: "Feb 18, 2025",
-      category: "Company Branding",
-      excerpt:
-        "Your company page should feel like a quiet growth asset - consistent, on-brand, and ready before the first meeting.",
-      image: "assets/images/project-linkedin-company-branding.jpg",
-      description:
-        "Too many B2B company pages read like brochures. Buyers and talent scan for signal: who you help, why you exist, and whether the brand feels intentional.",
-      body: [
-        "We treat the company page as a brand surface - visual system, messaging, and a content rhythm that matches how the market should experience you.",
-        "When page identity and audience messaging lock together, the brand earns trust in the scroll long before a discovery call.",
-      ],
-      takeaways: [
-        "Replace generic taglines with buyer-facing clarity",
-        "Keep visual identity consistent across banner, logo, and posts",
-        "Install a content cadence the team can actually sustain",
-      ],
-      ctaLabel: "Let's talk",
-      ctaUrl: TOPMATE_URL,
-    },
-    {
-      title: "Outreach that feels human: building pipeline without the spam",
-      date: "Jan 30, 2025",
-      category: "Lead Generation",
-      excerpt:
-        "Qualified pipeline comes from specific outreach - not volume for its own sake.",
-      image: "assets/images/project-linkedin-lead-generation.jpg",
-      description:
-        "Spray-and-pray sequences burn lists and trust. The teams that win on LinkedIn tighten ICP, write like humans, and design a clear path from reply to conversation.",
-      body: [
-        "We build outreach as a system: ICP clarity, Sales Navigator workflows, and messaging that earns replies because it is relevant - not clever.",
-        "The goal is never vanity activity. It is a quieter, sharper funnel that hands sales the conversations that matter.",
-      ],
-      takeaways: [
-        "Define ICP before you touch a list",
-        "Write sequences that reference real context",
-        "Measure qualified conversations, not send volume",
-      ],
-      ctaLabel: "Let's talk",
-      ctaUrl: TOPMATE_URL,
-    },
-  ];
+  // Back-compat aliases used by older helpers
+  PROJECT_CARDS.forEach(function (card) {
+    card.title = card.name;
+  });
   var WHY_CHOOSE = {
     headingLead: "Proven LinkedIn results for every engagement,",
     headingMuted: "with a focus on authority and qualified leads.",
@@ -344,11 +178,10 @@
     card1Desc:
       "We've delivered 50+ LinkedIn branding, lead-gen, workshop, and influencer programs that create real business conversations.",
     card2Title: "Client satisfaction rate",
-    image: "assets/images/service-linkedin-personal-branding.jpg",
   };
   var HERO_COPY = {
     quote:
-      '"People do not buy goods and services. They buy relations, stories and magic."',
+      "\u201CPeople do not buy goods and services. They buy relations, stories and magic.\u201D",
     body1:
       "That is what we build. Brandhive Socials exists for a narrow kind of client, one whose name should carry as much weight as their work. We do not run generic content mills.",
     body2:
@@ -466,6 +299,19 @@
     var probe = words[0];
     var lo = 28;
     var hi = Math.max(lo + 1, Math.floor(available / 4.15));
+    var mobile =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 809.98px)").matches;
+    var tablet =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(min-width: 810px) and (max-width: 1199.98px)").matches;
+    if (mobile) {
+      // Compact brand so quote/body stay readable and bg video remains visible.
+      hi = Math.min(hi, Math.floor(available / 7.2), 40);
+    } else if (tablet) {
+      // iPad / tablet: keep brand subordinate to the lightbulb composition.
+      hi = Math.min(hi, Math.floor(available / 8.5), 56);
+    }
     var best = lo;
 
     // Binary search the largest size that still fits the left column width.
@@ -516,7 +362,89 @@
     }
   }
 
+  var HERO_BG_VIDEO = "assets/videos/hero-bg.mp4?v=2";
+
+  function fixHeroBackgroundVideo() {
+    document
+      .querySelectorAll('section[data-framer-name="Hero"] video')
+      .forEach(function (video) {
+        var current = video.getAttribute("src") || "";
+        var needsSwap = current.indexOf("hero-bg.mp4") === -1;
+        if (needsSwap) {
+          // Stop default Framer CDN clip before it can paint a frame.
+          try {
+            video.pause();
+          } catch (e) {}
+          video.removeAttribute("src");
+          video.setAttribute("src", HERO_BG_VIDEO);
+          try {
+            video.load();
+          } catch (e2) {}
+        } else if (current.indexOf("v=2") === -1) {
+          video.setAttribute("src", HERO_BG_VIDEO);
+          try {
+            video.load();
+          } catch (e3) {}
+        }
+        video.setAttribute("muted", "");
+        video.muted = true;
+        video.defaultMuted = true;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.setAttribute("loop", "");
+        video.setAttribute("autoplay", "");
+        video.setAttribute("preload", "auto");
+        video.setAttribute("data-bh-hero-bg", "1");
+        // Drop old colorful poster flash if present.
+        if (video.getAttribute("poster")) {
+          video.removeAttribute("poster");
+        }
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      });
+  }
+
+  function watchHeroBackgroundVideo() {
+    if (document.documentElement.__bhHeroVideoWatch) return;
+    document.documentElement.__bhHeroVideoWatch = true;
+
+    function onMaybeVideoChange(target) {
+      if (!target) return;
+      if (target.tagName === "VIDEO" || (target.closest && target.closest('section[data-framer-name="Hero"]'))) {
+        fixHeroBackgroundVideo();
+      }
+    }
+
+    new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (m.type === "attributes" && m.attributeName === "src") {
+          onMaybeVideoChange(m.target);
+          continue;
+        }
+        if (m.type === "childList" && m.addedNodes && m.addedNodes.length) {
+          for (var j = 0; j < m.addedNodes.length; j++) {
+            var node = m.addedNodes[j];
+            if (!node || node.nodeType !== 1) continue;
+            if (node.tagName === "VIDEO" || (node.querySelector && node.querySelector("video"))) {
+              onMaybeVideoChange(node);
+              break;
+            }
+          }
+        }
+      }
+    }).observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["src"],
+    });
+  }
+
   function fixHeroCustomCopy() {
+    fixHeroBackgroundVideo();
     document
       .querySelectorAll('section[data-framer-name="Hero"] .framer-1kxwov3')
       .forEach(function (content) {
@@ -898,53 +826,22 @@
         var bigTitle = card.querySelector('[data-framer-name="Service Title"] p');
         if (bigTitle) bigTitle.textContent = service.title;
 
-        var chipTexts = card.querySelectorAll(
-          '[data-framer-name="Join Us Button Text"] p',
-        );
-        var items = card.querySelector('[data-framer-name="Items"]');
-        // Clone chips at most once per card to avoid runaway DOM growth.
-        if (
-          items &&
-          chipTexts.length &&
-          chipTexts.length < service.categories.length &&
-          card.dataset.bhChipsExpanded !== "1"
-        ) {
-          var template =
-            chipTexts[0].closest('[class*="-container"]') ||
-            chipTexts[0].parentElement;
-          var guard = 0;
-          while (
-            items.querySelectorAll('[data-framer-name="Join Us Button Text"]')
-              .length < service.categories.length &&
-            guard++ < 8
-          ) {
-            if (!template) break;
-            items.appendChild(template.cloneNode(true));
-          }
-          card.dataset.bhChipsExpanded = "1";
-          chipTexts = card.querySelectorAll(
-            '[data-framer-name="Join Us Button Text"] p',
-          );
-        }
-        service.categories.forEach(function (label, i) {
-          if (chipTexts[i]) chipTexts[i].textContent = label;
-        });
-
+        // Images/categories stay CSS-hidden; stop any latent image downloads.
         card
           .querySelectorAll('[data-framer-name="Images"] img')
           .forEach(function (img) {
-            img.setAttribute("src", service.image);
+            img.removeAttribute("src");
             img.removeAttribute("srcset");
-            img.alt = service.title;
+            img.alt = "";
           });
 
         card.dataset.bhServicePatched = service.num;
 
-        // Flatten accordion: no expand/collapse - number + title only
+        // Flatten accordion: number + title only
         card.removeAttribute("tabindex");
         card.removeAttribute("data-highlight");
-        card.style.cursor = "default";
-        card.style.pointerEvents = "none";
+        card.style.removeProperty("cursor");
+        card.style.removeProperty("pointer-events");
 
         var numWrap = card.querySelector(':scope > [data-framer-name="1"]');
         if (numWrap) {
@@ -977,14 +874,15 @@
       });
     });
 
-    // Kill accordion click / keyboard toggle on service rows
+    // Kill accordion click / keyboard toggle on service rows.
     if (!section.dataset.bhServicesFlat) {
       section.dataset.bhServicesFlat = "1";
       section.addEventListener(
         "click",
         function (e) {
-          var row = e.target && e.target.closest && e.target.closest(".framer-xJaEr");
-          if (!row) return;
+          var row =
+            e.target && e.target.closest && e.target.closest(".framer-xJaEr");
+          if (!row || !section.contains(row)) return;
           e.preventDefault();
           e.stopPropagation();
         },
@@ -993,7 +891,8 @@
       section.addEventListener(
         "keydown",
         function (e) {
-          var row = e.target && e.target.closest && e.target.closest(".framer-xJaEr");
+          var row =
+            e.target && e.target.closest && e.target.closest(".framer-xJaEr");
           if (!row) return;
           if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
             e.preventDefault();
@@ -1036,304 +935,332 @@
       });
   }
 
-  function formatScope(scope) {
-    if (Array.isArray(scope)) {
-      return (
-        "/ " +
-        scope
-          .map(function (s) {
-            return String(s || "").trim();
-          })
-          .filter(Boolean)
-          .join(" / ")
-      );
-    }
-    var raw = String(scope || "").trim();
-    if (!raw) return "-";
-    if (raw.indexOf("/") !== -1) return raw;
+  function escapeWorkHtml(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildWorkCardHtml(card, index) {
+    var tags = (card.tags || [])
+      .map(function (tag) {
+        return (
+          '<span class="bh-work-card__tag">' + escapeWorkHtml(tag) + "</span>"
+        );
+      })
+      .join("");
     return (
-      "/ " +
-      raw
-        .split(",")
-        .map(function (s) {
-          return s.trim();
-        })
-        .filter(Boolean)
-        .join(" / ")
+      '<article class="bh-work-card" data-bh-work-index="' +
+      index +
+      '" data-bh-work-name="' +
+      escapeWorkHtml(card.name) +
+      '" aria-label="' +
+      escapeWorkHtml(card.name) +
+      '">' +
+      '<div class="bh-work-card__media">' +
+      '<img src="' +
+      escapeWorkHtml(card.image) +
+      '" alt="' +
+      escapeWorkHtml(card.name) +
+      '" loading="lazy" decoding="async" />' +
+      "</div>" +
+      '<div class="bh-work-card__body">' +
+      '<div class="bh-work-card__tags">' +
+      tags +
+      "</div>" +
+      '<h3 class="bh-work-card__title">' +
+      '<span class="bh-work-card__name">' +
+      escapeWorkHtml(card.name) +
+      "</span>" +
+      "</h3>" +
+      '<p class="bh-work-card__desc">' +
+      escapeWorkHtml(card.description) +
+      "</p>" +
+      '<p class="bh-work-card__meta">' +
+      escapeWorkHtml(card.meta) +
+      "</p>" +
+      "</div>" +
+      "</article>"
     );
   }
 
-  function ensureProjectModal() {
-    var existing = document.getElementById("bh-project-modal");
-    if (existing && existing.querySelector(".bh-project-modal__stack")) {
-      return existing;
-    }
-    if (existing) existing.remove();
-
-    var modal = document.createElement("div");
-    modal.id = "bh-project-modal";
-    modal.className = "bh-project-modal";
-    modal.setAttribute("aria-hidden", "true");
-    modal.innerHTML =
-      '<div class="bh-project-modal__backdrop" data-bh-project-close="true"></div>' +
-      '<div class="bh-project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="bh-project-modal-title">' +
-      '<button type="button" class="bh-project-modal__close" data-bh-project-close="true" aria-label="Close project details">' +
-      '<span aria-hidden="true">&times;</span>' +
-      "</button>" +
-      '<div class="bh-project-modal__body">' +
-      '<div class="bh-project-modal__stack">' +
-      // 1. Full-width title
-      '<h3 class="bh-project-modal__title" id="bh-project-modal-title"></h3>' +
-      // 2. Introduction row: label left, text right
-      '<div class="bh-project-modal__split">' +
-      '<div class="bh-project-modal__section-label">' +
-      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
-      "<span>Introduction</span>" +
-      "</div>" +
-      '<p class="bh-project-modal__intro-text"></p>' +
-      "</div>" +
-      // 3. Meta table full width
-      '<div class="bh-project-modal__table" role="list">' +
-      '<div class="bh-project-modal__row" role="listitem">' +
-      '<span class="bh-project-modal__row-label">Industry</span>' +
-      '<span class="bh-project-modal__row-value bh-project-modal__industry"></span>' +
-      "</div>" +
-      '<div class="bh-project-modal__row" role="listitem">' +
-      '<span class="bh-project-modal__row-label">Scope of work</span>' +
-      '<span class="bh-project-modal__row-value bh-project-modal__scope"></span>' +
-      "</div>" +
-      '<div class="bh-project-modal__row" role="listitem">' +
-      '<span class="bh-project-modal__row-label">Timeline</span>' +
-      '<span class="bh-project-modal__row-value bh-project-modal__timeline"></span>' +
-      "</div>" +
-      "</div>" +
-      // 4. Two-up gallery
-      '<div class="bh-project-modal__gallery">' +
-      '<div class="bh-project-modal__gallery-item">' +
-      '<img class="bh-project-modal__image bh-project-modal__image--a" src="" alt="" />' +
-      "</div>" +
-      '<div class="bh-project-modal__gallery-item">' +
-      '<img class="bh-project-modal__image bh-project-modal__image--b" src="" alt="" />' +
-      "</div>" +
-      "</div>" +
-      // 5. Challenges: label left, content right
-      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
-      '<div class="bh-project-modal__section-label">' +
-      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
-      "<span>Challenges</span>" +
-      "</div>" +
-      '<div class="bh-project-modal__split-content">' +
-      '<p class="bh-project-modal__challenges-lead"></p>' +
-      '<p class="bh-project-modal__approach-body"></p>' +
-      '<a class="bh-project-modal__live" href="#" target="_blank" rel="noopener noreferrer">' +
-      "<span>Live Project</span>" +
-      '<span class="bh-project-modal__live-dot" aria-hidden="true"></span>' +
-      "</a>" +
-      "</div>" +
-      "</div>" +
-      // 6. Final thoughts
-      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
-      '<div class="bh-project-modal__section-label">' +
-      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
-      "<span>Final thoughts</span>" +
-      "</div>" +
-      '<div class="bh-project-modal__split-content">' +
-      '<p class="bh-project-modal__final"></p>' +
-      "</div>" +
-      "</div>" +
-      "</div>" +
-      "</div>" +
-      "</div>";
-
-    document.body.appendChild(modal);
-
-    modal.addEventListener("click", function (event) {
-      var t = event.target;
-      if (t && t.closest && t.closest("[data-bh-project-close]")) {
-        closeProjectModal();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && modal.classList.contains("is-open")) {
-        closeProjectModal();
-      }
-    });
-
-    var body = modal.querySelector(".bh-project-modal__body");
-    if (body && !body.__bhScrollBound) {
-      body.__bhScrollBound = true;
-      var hideTimer = null;
-      body.addEventListener(
-        "scroll",
-        function () {
-          body.classList.add("is-scrolling");
-          if (hideTimer) window.clearTimeout(hideTimer);
-          hideTimer = window.setTimeout(function () {
-            body.classList.remove("is-scrolling");
-          }, 850);
-        },
-        { passive: true },
-      );
-    }
-
-    return modal;
-  }
-
-  function closeProjectModal() {
-    var modal = document.getElementById("bh-project-modal");
-    if (!modal) return;
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.documentElement.classList.remove("bh-project-modal-open");
-    var body = modal.querySelector(".bh-project-modal__body");
-    if (body) {
-      body.classList.remove("is-scrolling");
-      body.scrollTop = 0;
-    }
-  }
-
-  function openProjectModal(project) {
-    if (!project) return;
-    closeBlogModal();
-    var modal = ensureProjectModal();
-    var imgA = modal.querySelector(".bh-project-modal__image--a");
-    var imgB = modal.querySelector(".bh-project-modal__image--b");
-    var industry = modal.querySelector(".bh-project-modal__industry");
-    var scope = modal.querySelector(".bh-project-modal__scope");
-    var timeline = modal.querySelector(".bh-project-modal__timeline");
-    var title = modal.querySelector(".bh-project-modal__title");
-    var intro = modal.querySelector(".bh-project-modal__intro-text");
-    var challengesLead = modal.querySelector(".bh-project-modal__challenges-lead");
-    var approachBody = modal.querySelector(".bh-project-modal__approach-body");
-    var finalEl = modal.querySelector(".bh-project-modal__final");
-    var live = modal.querySelector(".bh-project-modal__live");
-    var body = modal.querySelector(".bh-project-modal__body");
-
-    var cleanTitle = project.title || "";
-    var alt = cleanTitle.replace(/\.$/, "");
-    var src = project.image || "";
-    var srcB = project.image2 || src;
-    if (imgA) {
-      imgA.src = src;
-      imgA.alt = alt;
-    }
-    if (imgB) {
-      imgB.src = srcB;
-      imgB.alt = alt;
-    }
-    if (title) title.textContent = cleanTitle;
-    if (industry) industry.textContent = project.industry || project.focus || "-";
-    if (scope) scope.textContent = formatScope(project.scope);
-    if (timeline) timeline.textContent = project.timeline || "-";
-    if (intro) intro.textContent = project.description || "";
-    if (challengesLead) {
-      challengesLead.textContent = project.challengesLead || "";
-      challengesLead.hidden = !project.challengesLead;
-    }
-    if (approachBody) {
-      approachBody.textContent = project.approach || "";
-      approachBody.hidden = !project.approach;
-    }
-    if (finalEl) {
-      finalEl.textContent = project.finalThoughts || "";
-      finalEl.hidden = !project.finalThoughts;
-    }
-    if (live) {
-      var liveUrl = project.liveUrl || project.href || TOPMATE_URL;
-      live.setAttribute("href", liveUrl);
-      if (/^https?:\/\//i.test(liveUrl)) {
-        live.setAttribute("target", "_blank");
-        live.setAttribute("rel", "noopener noreferrer");
+  function ensureWorkCursor() {
+    var cursor = document.getElementById("bh-work-cursor");
+    if (cursor) {
+      if (
+        !cursor.querySelector(".bh-work-cursor__plate") ||
+        cursor.querySelector(".bh-work-cursor__kicker") ||
+        cursor.querySelector(".bh-work-cursor__cta")
+      ) {
+        cursor.remove();
+        cursor = null;
       } else {
-        live.removeAttribute("target");
-        live.removeAttribute("rel");
+        return cursor;
       }
     }
-    if (body) {
-      body.scrollTop = 0;
-      body.classList.remove("is-scrolling");
+    cursor = document.createElement("div");
+    cursor.id = "bh-work-cursor";
+    cursor.className = "bh-work-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.innerHTML =
+      '<div class="bh-work-cursor__dot"></div>' +
+      '<div class="bh-work-cursor__plate">' +
+      '<span class="bh-work-cursor__name"></span>' +
+      "</div>";
+    document.body.appendChild(cursor);
+    return cursor;
+  }
+
+  function initWorkCursor() {
+    if (window.__bhWorkCursorBound) return;
+    window.__bhWorkCursorBound = true;
+
+    var cursor = ensureWorkCursor();
+    var dot = cursor.querySelector(".bh-work-cursor__dot");
+    var plate = cursor.querySelector(".bh-work-cursor__plate");
+    var nameEl = cursor.querySelector(".bh-work-cursor__name");
+    var active = false;
+    var pressed = false;
+    var x = 0;
+    var y = 0;
+    var dx = 0;
+    var dy = 0;
+    var px = 0;
+    var py = 0;
+    var raf = 0;
+
+    function tick() {
+      dx += (x - dx) * 0.45;
+      dy += (y - dy) * 0.45;
+      // Plate trails slightly for a refined drag feel.
+      px += (x + 22 - px) * 0.18;
+      py += (y - 18 - py) * 0.18;
+
+      if (dot) {
+        dot.style.transform =
+          "translate3d(" +
+          Math.round(dx) +
+          "px, " +
+          Math.round(dy) +
+          "px, 0) translate(-50%, -50%)" +
+          (pressed ? " scale(0.7)" : "");
+      }
+      if (plate) {
+        plate.style.transform =
+          "translate3d(" +
+          Math.round(px) +
+          "px, " +
+          Math.round(py) +
+          "px, 0)" +
+          (pressed ? " scale(0.96)" : "");
+      }
+      if (active) raf = requestAnimationFrame(tick);
+      else raf = 0;
     }
 
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.documentElement.classList.add("bh-project-modal-open");
-    void modal.offsetWidth;
+    function show(name, clientX, clientY) {
+      if (nameEl) nameEl.textContent = name || "";
+      x = clientX;
+      y = clientY;
+      if (!active) {
+        dx = clientX;
+        dy = clientY;
+        px = clientX + 22;
+        py = clientY - 18;
+      }
+      active = true;
+      document.documentElement.classList.add("bh-work-cursor-on");
+      cursor.classList.add("is-visible");
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
 
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        modal.classList.add("is-open");
+    function hide() {
+      active = false;
+      pressed = false;
+      cursor.classList.remove("is-pressed");
+      document.documentElement.classList.remove("bh-work-cursor-on");
+      cursor.classList.remove("is-visible");
+    }
+
+    document.addEventListener(
+      "pointermove",
+      function (event) {
+        var card =
+          event.target && event.target.closest
+            ? event.target.closest(".bh-work-card")
+            : null;
+        if (!card) {
+          if (active) hide();
+          return;
+        }
+        show(
+          card.getAttribute("data-bh-work-name") || "",
+          event.clientX,
+          event.clientY,
+        );
+      },
+      { passive: true },
+    );
+
+    document.addEventListener(
+      "pointerdown",
+      function (event) {
+        if (!event.target || !event.target.closest) return;
+        if (!event.target.closest(".bh-work-card")) return;
+        pressed = true;
+        cursor.classList.add("is-pressed");
+      },
+      true,
+    );
+
+    document.addEventListener(
+      "pointerup",
+      function () {
+        pressed = false;
+        cursor.classList.remove("is-pressed");
+      },
+      true,
+    );
+
+    document.addEventListener(
+      "pointerleave",
+      function () {
+        hide();
+      },
+      true,
+    );
+
+    window.addEventListener(
+      "blur",
+      function () {
+        hide();
+      },
+      true,
+    );
+
+    if (window.matchMedia) {
+      var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+      var sync = function () {
+        if (!fine.matches) hide();
+        document.documentElement.classList.toggle(
+          "bh-work-cursor-enabled",
+          fine.matches,
+        );
+      };
+      sync();
+      if (fine.addEventListener) fine.addEventListener("change", sync);
+      else if (fine.addListener) fine.addListener(sync);
+    } else {
+      document.documentElement.classList.add("bh-work-cursor-enabled");
+    }
+  }
+
+  function initWorkCardReveal(grid) {
+    if (!grid) return;
+    var cards = grid.querySelectorAll(".bh-work-card");
+    if (!cards.length) return;
+
+    if (
+      !("IntersectionObserver" in window) ||
+      (window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      cards.forEach(function (card) {
+        card.classList.add("is-revealed");
       });
+      return;
+    }
+
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        });
+      },
+      {
+        root: null,
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.18,
+      },
+    );
+
+    cards.forEach(function (card, index) {
+      if (card.classList.contains("is-revealed")) return;
+      card.style.setProperty("--bh-reveal-delay", index * 90 + "ms");
+      io.observe(card);
+    });
+  }
+
+  function ensureWorkGrid(section) {
+    if (!section) return null;
+    var existing = section.querySelector(".bh-work-grid");
+    if (existing) {
+      var cards = existing.querySelectorAll(".bh-work-card");
+      var needsRebuild =
+        cards.length !== PROJECT_CARDS.length ||
+        !!existing.querySelector(".bh-work-card__category") ||
+        !!existing.querySelector("a.bh-work-card");
+      if (!needsRebuild) {
+        initWorkCardReveal(existing);
+        return existing;
+      }
+      existing.remove();
+    }
+
+    var gridHost =
+      section.querySelector(".framer-aeexdy") ||
+      section.querySelector('[data-framer-name="Projects"]') ||
+      section.querySelector(".framer-4olikp") ||
+      section;
+
+    // Hide Framer project cards; keep heading.
+    section.querySelectorAll(".framer-aeexdy").forEach(function (el) {
+      el.setAttribute("aria-hidden", "true");
+      el.style.setProperty("display", "none", "important");
+    });
+    section.querySelectorAll("a.framer-p1ypN").forEach(function (el) {
+      el.setAttribute("aria-hidden", "true");
+      el.style.setProperty("display", "none", "important");
+      el.style.setProperty("pointer-events", "none", "important");
     });
 
-    var closeBtn = modal.querySelector(".bh-project-modal__close");
-    if (closeBtn) {
-      window.setTimeout(function () {
-        closeBtn.focus();
-      }, 120);
+    var grid = document.createElement("div");
+    grid.className = "bh-work-grid";
+    grid.setAttribute("data-bh-work-grid", "true");
+    grid.innerHTML = PROJECT_CARDS.map(buildWorkCardHtml).join("");
+
+    var top = section.querySelector('[data-framer-name="Top"]');
+    if (top && top.parentNode) {
+      if (top.nextSibling) top.parentNode.insertBefore(grid, top.nextSibling);
+      else top.parentNode.appendChild(grid);
+    } else if (gridHost && gridHost.parentNode && gridHost !== section) {
+      gridHost.parentNode.insertBefore(grid, gridHost);
+    } else {
+      section.appendChild(grid);
     }
+
+    initWorkCardReveal(grid);
+    return grid;
   }
 
-  function findProjectForCard(link) {
-    if (!link) return null;
-    if (link.__bhProjectData) return link.__bhProjectData;
-
-    var section = link.closest('section[data-framer-name="Projects"]');
-    if (!section) return PROJECT_CARDS[0] || null;
-
-    var links = getProjectCardLinks(section);
-    var index = links.indexOf(link);
-    if (index < 0) {
-      // Framer may wrap/replace nodes; match by current title text.
-      var nameEl = link.querySelector('[data-framer-name="Project name"] p');
-      var name = nameEl ? (nameEl.textContent || "").trim() : "";
-      for (var i = 0; i < PROJECT_CARDS.length; i++) {
-        if (PROJECT_CARDS[i].title === name) return PROJECT_CARDS[i];
-      }
-      return PROJECT_CARDS[0] || null;
-    }
-    return PROJECT_CARDS[index % PROJECT_CARDS.length];
-  }
-
-  function bindProjectCard(link, project) {
-    if (!link || link.tagName !== "A") return;
-    link.setAttribute("href", "#");
-    link.removeAttribute("target");
-    link.removeAttribute("rel");
-    link.setAttribute("role", "button");
-    link.setAttribute(
-      "aria-label",
-      "View details for " +
-        ((project && project.title) || "project").replace(/\.$/, ""),
-    );
-    link.__bhProjectData = project;
-    link.setAttribute(
-      "data-bh-project-index",
-      String(PROJECT_CARDS.indexOf(project)),
-    );
-  }
-
-  function getProjectCardLinks(section) {
-    var links = Array.prototype.slice.call(
-      section.querySelectorAll(
-        "a.framer-p1ypN, a[href*='/projects/'], a[href^='./projects/']",
-      ),
-    );
-    if (!links.length) {
-      links = Array.prototype.slice
-        .call(section.querySelectorAll("a[href]"))
-        .filter(function (a) {
-          return !!a.querySelector('[data-framer-name="Project name"]');
-        });
-    }
-    return links;
+  function hideFramerBlog() {
+    document
+      .querySelectorAll('section[data-framer-name="Blog"]')
+      .forEach(function (el) {
+        el.setAttribute("aria-hidden", "true");
+        el.style.setProperty("display", "none", "important");
+        if (el.id === "blog") el.removeAttribute("id");
+      });
   }
 
   function fixProjects() {
     document
       .querySelectorAll('section[data-framer-name="Projects"]')
       .forEach(function (section) {
-        // Heading: Projects. → Work.
         section
           .querySelectorAll('[data-framer-name="Heading"] h2')
           .forEach(function (h2) {
@@ -1342,342 +1269,9 @@
               h2.textContent = "Work.";
             }
           });
-
-        var cardLinks = getProjectCardLinks(section);
-        cardLinks.forEach(function (link, index) {
-          var project = PROJECT_CARDS[index % PROJECT_CARDS.length];
-          if (!project) return;
-
-          bindProjectCard(link, project);
-
-          var name = link.querySelector('[data-framer-name="Project name"] p');
-          if (name) name.textContent = project.title;
-
-          link
-            .querySelectorAll('[data-framer-name="Image"] img')
-            .forEach(function (img) {
-              img.setAttribute("src", project.image);
-              img.removeAttribute("srcset");
-              img.alt = project.title.replace(/\.$/, "");
-            });
-        });
+        ensureWorkGrid(section);
       });
-
-    ensureProjectModal();
-  }
-
-  function ensureBlogSection() {
-    var existing = document.getElementById("blog");
-    var faq = document.querySelector('section[data-framer-name="FAQ"]');
-
-    // Keep Framer Blog SSR hidden (do not remove) to avoid hydration mismatches.
-    document
-      .querySelectorAll('section[data-framer-name="Blog"]:not(.bh-blog)')
-      .forEach(function (el) {
-        el.setAttribute("aria-hidden", "true");
-        el.style.setProperty("display", "none", "important");
-        if (el.id === "blog") el.removeAttribute("id");
-      });
-
-    if (existing && !existing.classList.contains("bh-blog")) {
-      existing = null;
-    }
-
-    // Rebuild if an older injected markup is missing the current card layout.
-    if (
-      existing &&
-      existing.classList.contains("bh-blog") &&
-      (!existing.querySelector(".bh-blog__label") ||
-        !existing.querySelector(".bh-blog__title-block") ||
-        !existing.querySelector(".bh-blog__card--feature"))
-    ) {
-      existing.remove();
-      existing = null;
-    }
-
-    if (existing && existing.classList.contains("bh-blog")) {
-      if (faq && faq.parentNode && existing.nextElementSibling !== faq) {
-        faq.parentNode.insertBefore(existing, faq);
-      }
-      return existing;
-    }
-
-    var section = document.createElement("section");
-    section.id = "blog";
-    section.className = "bh-blog";
-    section.setAttribute("data-framer-name", "Blog");
-    section.setAttribute("aria-label", "Blog");
-
-    var cardsHtml = BLOG_POSTS.map(function (post, index) {
-      var num = String(index + 1).padStart(2, "0");
-      var variant = index === 0 ? "bh-blog__card--feature" : "bh-blog__card--side";
-      return (
-        '<button type="button" class="bh-blog__card ' +
-        variant +
-        '" data-bh-blog-index="' +
-        index +
-        '" aria-label="Read article: ' +
-        String(post.title || "").replace(/"/g, "&quot;") +
-        '">' +
-        '<div class="bh-blog__card-media">' +
-        '<img src="' +
-        post.image +
-        '" alt="' +
-        String(post.title || "").replace(/"/g, "&quot;") +
-        '" loading="lazy" />' +
-        "</div>" +
-        '<span class="bh-blog__card-plus" aria-hidden="true"></span>' +
-        '<div class="bh-blog__card-body">' +
-        '<div class="bh-blog__card-meta">' +
-        '<span class="bh-blog__card-index">' +
-        num +
-        "</span>" +
-        '<p class="bh-blog__card-date">' +
-        (post.date || "") +
-        "</p>" +
-        "</div>" +
-        '<h3 class="bh-blog__card-title">' +
-        (post.title || "") +
-        "</h3>" +
-        '<p class="bh-blog__card-excerpt">' +
-        (post.excerpt || "") +
-        "</p>" +
-        "</div>" +
-        "</button>"
-      );
-    }).join("");
-
-    section.innerHTML =
-      '<div class="bh-blog__inner">' +
-      '<div class="bh-blog__top">' +
-      '<div class="bh-blog__label">' +
-      '<span class="bh-blog__label-plus" aria-hidden="true"></span>' +
-      '<p class="bh-blog__label-text">Blog</p>' +
-      "</div>" +
-      '<div class="bh-blog__title-block">' +
-      '<h2 class="bh-blog__heading">Insights.</h2>' +
-      '<p class="bh-blog__desc">Practical notes on personal branding, company pages, and outreach that compounds.</p>' +
-      "</div>" +
-      "</div>" +
-      '<div class="bh-blog__cards">' +
-      cardsHtml +
-      "</div>" +
-      "</div>";
-
-    section.querySelectorAll(".bh-blog__card").forEach(function (card) {
-      var idx = parseInt(card.getAttribute("data-bh-blog-index") || "", 10);
-      card.__bhBlogData = BLOG_POSTS[idx] || null;
-    });
-
-    if (faq && faq.parentNode) {
-      faq.parentNode.insertBefore(section, faq);
-    } else {
-      var main =
-        document.querySelector(".framer-8QVl3") ||
-        document.querySelector("#main") ||
-        document.body;
-      main.appendChild(section);
-    }
-
-    return section;
-  }
-
-  function ensureBlogModal() {
-    var existing = document.getElementById("bh-blog-modal");
-    if (existing && existing.querySelector(".bh-project-modal__stack")) {
-      return existing;
-    }
-    if (existing) existing.remove();
-
-    var modal = document.createElement("div");
-    modal.id = "bh-blog-modal";
-    modal.className = "bh-project-modal";
-    modal.setAttribute("aria-hidden", "true");
-    modal.innerHTML =
-      '<div class="bh-project-modal__backdrop" data-bh-blog-close="true"></div>' +
-      '<div class="bh-project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="bh-blog-modal-title">' +
-      '<button type="button" class="bh-project-modal__close" data-bh-blog-close="true" aria-label="Close article">' +
-      '<span aria-hidden="true">&times;</span>' +
-      "</button>" +
-      '<div class="bh-project-modal__body">' +
-      '<div class="bh-project-modal__stack">' +
-      '<h3 class="bh-project-modal__title" id="bh-blog-modal-title"></h3>' +
-      '<div class="bh-project-modal__table" role="list">' +
-      '<div class="bh-project-modal__row" role="listitem">' +
-      '<span class="bh-project-modal__row-label">Published</span>' +
-      '<span class="bh-project-modal__row-value bh-blog-modal__date"></span>' +
-      "</div>" +
-      '<div class="bh-project-modal__row" role="listitem">' +
-      '<span class="bh-project-modal__row-label">Category</span>' +
-      '<span class="bh-project-modal__row-value bh-blog-modal__category"></span>' +
-      "</div>" +
-      "</div>" +
-      '<div class="bh-project-modal__gallery">' +
-      '<div class="bh-project-modal__gallery-item bh-project-modal__gallery-item--full">' +
-      '<img class="bh-project-modal__image bh-blog-modal__image" src="" alt="" />' +
-      "</div>" +
-      "</div>" +
-      '<div class="bh-project-modal__split">' +
-      '<div class="bh-project-modal__section-label">' +
-      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
-      "<span>Introduction</span>" +
-      "</div>" +
-      '<p class="bh-project-modal__intro-text bh-blog-modal__intro"></p>' +
-      "</div>" +
-      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
-      '<div class="bh-project-modal__section-label">' +
-      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
-      "<span>Article</span>" +
-      "</div>" +
-      '<div class="bh-project-modal__split-content bh-blog-modal__body-wrap"></div>' +
-      "</div>" +
-      '<div class="bh-project-modal__split bh-project-modal__split--block">' +
-      '<div class="bh-project-modal__section-label">' +
-      '<span class="bh-project-modal__plus" aria-hidden="true"></span>' +
-      "<span>Key takeaways</span>" +
-      "</div>" +
-      '<div class="bh-project-modal__split-content">' +
-      '<ul class="bh-project-modal__takeaways bh-blog-modal__takeaways"></ul>' +
-      '<a class="bh-project-modal__live bh-blog-modal__cta" href="#" target="_blank" rel="noopener noreferrer">' +
-      "<span>Let's talk</span>" +
-      '<span class="bh-project-modal__live-dot" aria-hidden="true"></span>' +
-      "</a>" +
-      "</div>" +
-      "</div>" +
-      "</div>" +
-      "</div>" +
-      "</div>";
-
-    document.body.appendChild(modal);
-
-    modal.addEventListener("click", function (event) {
-      var t = event.target;
-      if (t && t.closest && t.closest("[data-bh-blog-close]")) {
-        closeBlogModal();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && modal.classList.contains("is-open")) {
-        closeBlogModal();
-      }
-    });
-
-    var body = modal.querySelector(".bh-project-modal__body");
-    if (body && !body.__bhScrollBound) {
-      body.__bhScrollBound = true;
-      var hideTimer = null;
-      body.addEventListener(
-        "scroll",
-        function () {
-          body.classList.add("is-scrolling");
-          if (hideTimer) window.clearTimeout(hideTimer);
-          hideTimer = window.setTimeout(function () {
-            body.classList.remove("is-scrolling");
-          }, 850);
-        },
-        { passive: true },
-      );
-    }
-
-    return modal;
-  }
-
-  function closeBlogModal() {
-    var modal = document.getElementById("bh-blog-modal");
-    if (!modal) return;
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.documentElement.classList.remove("bh-project-modal-open");
-    var body = modal.querySelector(".bh-project-modal__body");
-    if (body) {
-      body.classList.remove("is-scrolling");
-      body.scrollTop = 0;
-    }
-  }
-
-  function openBlogModal(post) {
-    if (!post) return;
-    closeProjectModal();
-    var modal = ensureBlogModal();
-    var title = modal.querySelector("#bh-blog-modal-title");
-    var date = modal.querySelector(".bh-blog-modal__date");
-    var category = modal.querySelector(".bh-blog-modal__category");
-    var img = modal.querySelector(".bh-blog-modal__image");
-    var intro = modal.querySelector(".bh-blog-modal__intro");
-    var bodyWrap = modal.querySelector(".bh-blog-modal__body-wrap");
-    var takeaways = modal.querySelector(".bh-blog-modal__takeaways");
-    var cta = modal.querySelector(".bh-blog-modal__cta");
-    var body = modal.querySelector(".bh-project-modal__body");
-
-    if (title) title.textContent = post.title || "";
-    if (date) date.textContent = post.date || "-";
-    if (category) category.textContent = post.category || "-";
-    if (img) {
-      img.src = post.image || "";
-      img.alt = post.title || "";
-    }
-    if (intro) intro.textContent = post.description || "";
-    if (bodyWrap) {
-      bodyWrap.innerHTML = "";
-      (post.body || []).forEach(function (para) {
-        var p = document.createElement("p");
-        p.className = "bh-project-modal__body-copy";
-        p.textContent = para;
-        bodyWrap.appendChild(p);
-      });
-    }
-    if (takeaways) {
-      takeaways.innerHTML = "";
-      (post.takeaways || []).forEach(function (item) {
-        var li = document.createElement("li");
-        li.textContent = item;
-        takeaways.appendChild(li);
-      });
-    }
-    if (cta) {
-      var ctaUrl = post.ctaUrl || TOPMATE_URL;
-      var label = cta.querySelector("span:not(.bh-project-modal__live-dot)");
-      if (label) label.textContent = post.ctaLabel || "Let's talk";
-      cta.setAttribute("href", ctaUrl);
-      cta.setAttribute("target", "_blank");
-      cta.setAttribute("rel", "noopener noreferrer");
-    }
-    if (body) {
-      body.scrollTop = 0;
-      body.classList.remove("is-scrolling");
-    }
-
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.documentElement.classList.add("bh-project-modal-open");
-    void modal.offsetWidth;
-
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        modal.classList.add("is-open");
-      });
-    });
-
-    var closeBtn = modal.querySelector(".bh-project-modal__close");
-    if (closeBtn) {
-      window.setTimeout(function () {
-        closeBtn.focus();
-      }, 120);
-    }
-  }
-
-  function findBlogForCard(card) {
-    if (!card) return null;
-    if (card.__bhBlogData) return card.__bhBlogData;
-    var idx = parseInt(card.getAttribute("data-bh-blog-index") || "", 10);
-    if (!isNaN(idx) && BLOG_POSTS[idx]) return BLOG_POSTS[idx];
-    return BLOG_POSTS[0] || null;
-  }
-
-  function fixBlog() {
-    ensureBlogSection();
-    ensureBlogModal();
+    initWorkCursor();
   }
 
   function fixAdvantages() {
@@ -1738,15 +1332,6 @@
         p.textContent = WHY_CHOOSE.card1Desc;
       }
     });
-
-    // CTA card image
-    section
-      .querySelectorAll('.framer-1lfeovs[data-framer-name="Image"] img')
-      .forEach(function (img) {
-        img.setAttribute("src", WHY_CHOOSE.image);
-        img.removeAttribute("srcset");
-        img.alt = "LinkedIn personal branding consultation";
-      });
   }
 
   function isInsidePreloader(node) {
@@ -1972,7 +1557,7 @@
 
   /**
    * Landing-only site: rewrite leftover Framer multi-page links to in-page
-   * anchors, and neutralize dead legal/blog routes.
+   * anchors, and neutralize dead legal routes.
    */
   function stripOtherPageLinks() {
     document
@@ -1988,8 +1573,6 @@
       "./socials": "#about",
       "./projects": "#projects",
       "./Projects": "#projects",
-      "./blog": "#blog",
-      "./Blog": "#blog",
       "./contact": "#packages",
       "./Contact": "#packages",
     };
@@ -2052,7 +1635,6 @@
       { label: "About", href: "#about" },
       { label: "Services", href: "#services" },
       { label: "Work", href: "#projects" },
-      { label: "Blog", href: "#blog" },
       { label: "Packages", href: "#packages" },
     ];
 
@@ -2132,7 +1714,7 @@
     fixFaq();
     fixServiceCards();
     fixProjects();
-    fixBlog();
+    hideFramerBlog();
     fixAdvantages();
     fixCtaLinks();
     stripOtherPageLinks();
@@ -2211,12 +1793,8 @@
     });
   }
 
-  // Open project popup on card click (capture so Framer can't navigate away).
+  // Block leftover Framer project links from navigating.
   function onProjectCardActivate(event) {
-    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-
     var link =
       event.target && event.target.closest
         ? event.target.closest(
@@ -2224,48 +1802,17 @@
           )
         : null;
     if (!link) return;
-
+    // Block leftover Framer project links from navigating.
     event.preventDefault();
     event.stopPropagation();
     if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-
-    var project = findProjectForCard(link);
-    if (!project) {
-      var idx = parseInt(link.getAttribute("data-bh-project-index") || "", 10);
-      if (!isNaN(idx) && PROJECT_CARDS[idx]) project = PROJECT_CARDS[idx];
-    }
-    if (!project) project = PROJECT_CARDS[0];
-    openProjectModal(project);
   }
 
-  function onBlogCardActivate(event) {
-    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-
-    var card =
-      event.target && event.target.closest
-        ? event.target.closest(
-            "#blog .bh-blog__card, section.bh-blog .bh-blog__card, [data-bh-blog-index].bh-blog__card",
-          )
-        : null;
-    if (!card) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-
-    var post = findBlogForCard(card);
-    if (!post) post = BLOG_POSTS[0];
-    openBlogModal(post);
-  }
 
   ["click", "auxclick"].forEach(function (type) {
     document.addEventListener(type, onProjectCardActivate, true);
-    document.addEventListener(type, onBlogCardActivate, true);
   });
   document.addEventListener("keydown", onProjectCardActivate, true);
-  document.addEventListener("keydown", onBlogCardActivate, true);
 
   // Keep Services Enquire pinned to Topmate even if Framer restores href.
   document.addEventListener(
@@ -2288,12 +1835,17 @@
   );
 
   function start() {
+    // Pin hero video immediately so Framer never paints the default CDN clip.
+    fixHeroBackgroundVideo();
+    watchHeroBackgroundVideo();
+
     var booted = false;
     function boot() {
       if (booted) return;
       booted = true;
       applyAll();
       observe();
+      fixHeroBackgroundVideo();
       var titleEl = document.querySelector("title");
       if (titleEl) {
         new MutationObserver(fixTitle).observe(titleEl, {
