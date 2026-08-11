@@ -1848,14 +1848,6 @@
     });
   }
 
-  function isCoarsePointer() {
-    try {
-      return window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-    } catch (e) {
-      return "ontouchstart" in window;
-    }
-  }
-
   function applyTarget(anchor, target) {
     if (!anchor || !target) return;
     var currentHref = anchor.getAttribute("href") || "";
@@ -1863,15 +1855,18 @@
       anchor.setAttribute("href", target.href);
     }
     anchor.removeAttribute("data-framer-page-link-current");
-    // Framer highlight steals the first tap on iPhone (hover, then navigate).
+    // Framer highlight steals the first tap on iOS (hover, then navigate).
     anchor.removeAttribute("data-highlight");
     anchor.style.touchAction = "manipulation";
     setLinkText(anchor, target.label);
-    if (!anchor.dataset.bhNavBound) {
-      anchor.dataset.bhNavBound = "1";
-      anchor.addEventListener("click", onNavClick, true);
-      anchor.addEventListener("pointerup", onNavPointerUp, true);
-    }
+    bindHashNav(anchor);
+  }
+
+  function bindHashNav(anchor) {
+    if (!anchor || anchor.dataset.bhNavBound) return;
+    anchor.dataset.bhNavBound = "1";
+    anchor.addEventListener("click", onNavClick, true);
+    anchor.addEventListener("pointerup", onNavPointerUp, true);
   }
 
   function tapElement(el) {
@@ -1918,12 +1913,19 @@
 
   var navLockUntil = 0;
 
-  function scrollToHash(target, href) {
+  window.__bhGotoHash = function (href, opts) {
+    opts = opts || {};
+    var id = String(href || "").replace(/^#/, "");
+    if (!id) return false;
+    ensureSectionIds();
+    var target = document.getElementById(id);
+    if (!target) return false;
+
     document.documentElement.classList.remove("bh-menu-open");
     document.documentElement.style.removeProperty("overflow");
     document.body.style.removeProperty("overflow");
 
-    var delay = isCoarsePointer() ? 360 : 40;
+    var delay = opts.instant ? 0 : opts.fromMenu ? 360 : 40;
     window.setTimeout(function () {
       document.documentElement.classList.remove("bh-menu-open");
       var header = document.querySelector("header");
@@ -1938,18 +1940,20 @@
         0,
         target.getBoundingClientRect().top + window.pageYOffset - offset,
       );
-      if (isCoarsePointer()) {
-        window.scrollTo(0, y);
-      } else if ("scrollBehavior" in document.documentElement.style) {
-        window.scrollTo({ top: y, behavior: "smooth" });
-      } else {
-        window.scrollTo(0, y);
+      var useSmooth =
+        !opts.instant &&
+        !opts.fromMenu &&
+        "scrollBehavior" in document.documentElement.style;
+      if (useSmooth) window.scrollTo({ top: y, behavior: "smooth" });
+      else window.scrollTo(0, y);
+      if (opts.updateHash !== false) {
+        try {
+          history.replaceState(null, "", "#" + id);
+        } catch (e) {}
       }
-      try {
-        history.replaceState(null, "", href);
-      } catch (e) {}
     }, delay);
-  }
+    return true;
+  };
 
   function onNavPointerUp(event) {
     if (event.pointerType === "mouse") return;
@@ -1961,9 +1965,6 @@
     var anchor = event.currentTarget;
     var href = anchor.getAttribute("href") || "";
     if (href.charAt(0) !== "#") return;
-    var id = href.slice(1);
-    var target = document.getElementById(id);
-    if (!target) return;
 
     var now = Date.now();
     if (now < navLockUntil) {
@@ -1981,10 +1982,30 @@
 
     anchor.classList.remove("hover");
 
-    if (anchor.closest('nav[data-framer-name="Navigation"]')) {
-      closeHamburgerMenu(anchor);
-    }
-    scrollToHash(target, href);
+    var fromMenu = !!anchor.closest('nav[data-framer-name="Navigation"]');
+    if (fromMenu) closeHamburgerMenu(anchor);
+    window.__bhGotoHash(href, { fromMenu: fromMenu });
+  }
+
+  function patchLogoHome() {
+    document
+      .querySelectorAll('header a[data-framer-name="Link"]')
+      .forEach(function (a) {
+        var href = (a.getAttribute("href") || "").trim();
+        if (
+          href === "./" ||
+          href === "/" ||
+          href === "" ||
+          href === "#" ||
+          /index\.html$/i.test(href)
+        ) {
+          a.setAttribute("href", "#hero");
+        }
+        a.removeAttribute("data-framer-page-link-current");
+        a.removeAttribute("data-highlight");
+        a.style.touchAction = "manipulation";
+        bindHashNav(a);
+      });
   }
 
   function normalizeClone(node) {
@@ -2176,6 +2197,7 @@
     mutating = true;
     try {
       ensureSectionIds();
+      patchLogoHome();
       patchTopNav();
       patchHamburgerMenus();
       patchFooterNav();
@@ -2193,13 +2215,42 @@
     }, 200);
   }
 
+  function consumeLandingHash() {
+    var hash = window.location.hash;
+    if (!hash || hash === "#") return;
+    ensureSectionIds();
+    window.__bhGotoHash(hash, { instant: true, updateHash: false });
+  }
+
+  function whenPreloaderDone(fn) {
+    var tries = 0;
+    function tick() {
+      if (
+        window.__bhPreloaderDone ||
+        document.documentElement.classList.contains("bh-preloader-done") ||
+        tries > 80
+      ) {
+        fn();
+        return;
+      }
+      tries += 1;
+      window.setTimeout(tick, 100);
+    }
+    tick();
+  }
+
   function init() {
     function boot() {
       patchNav();
+      whenPreloaderDone(consumeLandingHash);
       [800, 2200, 4500].forEach(function (ms) {
         window.setTimeout(patchNav, ms);
       });
     }
+
+    window.addEventListener("hashchange", function () {
+      consumeLandingHash();
+    });
 
     // Avoid mutating header during Framer hydration / appear animations.
     if (document.readyState === "complete") {

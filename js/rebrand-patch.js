@@ -13,8 +13,12 @@
   window.__brandhiveRebrandPatchLoaded = true;
 
   var BRAND = "BrandHive Socials";
+  var SITE_ORIGIN = "https://brandhivesocials.com";
   var DESIRED_TITLE =
-    "BrandHive Socials - Web Design, Branding & Digital Growth";
+    "BrandHive Socials — LinkedIn Personal Branding for Founders";
+  var META_DESCRIPTION =
+    "BrandHive Socials builds LinkedIn presence for founders and high-impact leaders — the profile, the language, the network, and the momentum that turns a page into a business asset.";
+  var OG_IMAGE = SITE_ORIGIN + "/assets/og/brandhive-socials-og.jpg";
   var FOOTER_COPYRIGHT = "© 2026 BrandHive Socials. All rights reserved.";
   var FOOTER_HIRE_EMAIL = "saakshi@brandhivesocials.com";
   var FOOTER_JOIN_EMAIL = "careers@brandhivesocials.com";
@@ -1307,33 +1311,81 @@
     document.querySelectorAll('a[href*="mailto:"]').forEach(function (a) {
       var href = a.getAttribute("href") || "";
       if (!/fabrica\.com/i.test(href)) return;
-      a.setAttribute("href", href.replace(/fabrica\.com/gi, "brandhive.com"));
+      a.setAttribute(
+        "href",
+        href.replace(/fabrica\.com/gi, "brandhivesocials.com"),
+      );
     });
   }
 
+  function upsertHeadMeta(attr, key, content) {
+    var selector = "meta[" + attr + '="' + key + '"]';
+    var el = document.head.querySelector(selector);
+    if (!el) {
+      el = document.createElement("meta");
+      el.setAttribute(attr, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", content);
+  }
+
   function fixMetaTags() {
-    document
-      .querySelectorAll(
-        'meta[property="og:title"], meta[name="twitter:title"], meta[name="description"], meta[property="og:description"], meta[name="twitter:description"], meta[property="og:site_name"]',
-      )
-      .forEach(function (meta) {
-        var content = meta.getAttribute("content");
-        if (!content) return;
-        var next = rebrandText(content);
-        if (next !== content) meta.setAttribute("content", next);
-      });
+    upsertHeadMeta("name", "description", META_DESCRIPTION);
+    upsertHeadMeta("property", "og:type", "website");
+    upsertHeadMeta("property", "og:site_name", BRAND);
+    upsertHeadMeta("property", "og:title", DESIRED_TITLE);
+    upsertHeadMeta("property", "og:description", META_DESCRIPTION);
+    upsertHeadMeta("property", "og:url", SITE_ORIGIN + "/");
+    upsertHeadMeta("property", "og:image", OG_IMAGE);
+    upsertHeadMeta("property", "og:image:alt", BRAND);
+    upsertHeadMeta("name", "twitter:card", "summary_large_image");
+    upsertHeadMeta("name", "twitter:title", DESIRED_TITLE);
+    upsertHeadMeta("name", "twitter:description", META_DESCRIPTION);
+    upsertHeadMeta("name", "twitter:image", OG_IMAGE);
+
+    var canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", SITE_ORIGIN + "/");
 
     document
-      .querySelectorAll('link[rel="canonical"], meta[property="og:url"]')
-      .forEach(function (el) {
-        var attr = el.tagName === "LINK" ? "href" : "content";
-        var value = el.getAttribute(attr);
-        if (!value || !/fabrica/i.test(value)) return;
-        el.setAttribute(
-          attr,
-          value.replace(/fabrica\.framer\.media/gi, "brandhivesocials.com"),
-        );
+      .querySelectorAll(
+        'meta[property="og:image"], meta[name="twitter:image"]',
+      )
+      .forEach(function (meta) {
+        var content = meta.getAttribute("content") || "";
+        if (/fabrica|meG1yXz9jqwhzC1XCm7WP0Ae9Zc/i.test(content)) {
+          meta.setAttribute("content", OG_IMAGE);
+        }
       });
+  }
+
+  function hardenExternalLinks() {
+    var origin = "";
+    try {
+      origin = window.location.origin;
+    } catch (e) {}
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (isInsidePreloader(a)) return;
+      var href = (a.getAttribute("href") || "").trim();
+      if (!/^https?:\/\//i.test(href)) return;
+      var external = true;
+      try {
+        var parsed = new URL(href, window.location.href);
+        var host = parsed.hostname.replace(/^www\./, "");
+        if (origin && parsed.origin === origin) external = false;
+        if (host === "brandhivesocials.com") external = false;
+      } catch (err) {}
+      if (!external) {
+        a.removeAttribute("target");
+        return;
+      }
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
   }
 
   function fixAttributes(root) {
@@ -1623,19 +1675,14 @@
                   if (!target) return;
                   event.preventDefault();
                   event.stopPropagation();
-                  var coarse = false;
+                  if (window.__bhGotoHash) {
+                    window.__bhGotoHash(href, { fromMenu: false });
+                    return;
+                  }
+                  target.scrollIntoView({ behavior: "smooth", block: "start" });
                   try {
-                    coarse = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-                  } catch (err) {}
-                  window.setTimeout(function () {
-                    var y =
-                      target.getBoundingClientRect().top + window.pageYOffset;
-                    if (coarse) window.scrollTo(0, Math.max(0, y));
-                    else window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-                    try {
-                      history.replaceState(null, "", href);
-                    } catch (e) {}
-                  }, coarse ? 80 : 0);
+                    history.replaceState(null, "", href);
+                  } catch (e) {}
                 },
                 true,
               );
@@ -1664,6 +1711,7 @@
     fixAdvantages();
     fixCtaLinks();
     stripOtherPageLinks();
+    hardenExternalLinks();
     fixFooterNavigation();
   }
 

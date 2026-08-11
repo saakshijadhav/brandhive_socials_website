@@ -1809,11 +1809,17 @@ html.bh-menu-open body {
   overflow: hidden !important;
 }
 
-/* iPhone: first tap should navigate, not enter Framer hover */
+/* Faster taps on iOS/Android; no 300ms click delay. Visuals unchanged. */
+a,
+button,
+[role="button"],
+summary {
+  touch-action: manipulation;
+}
+
 nav[data-framer-name="Navigation"] a,
 nav[data-framer-name="Top"] a,
 footer [data-framer-name="Links"] a {
-  touch-action: manipulation;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0.06);
 }
 
