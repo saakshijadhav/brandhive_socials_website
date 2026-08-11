@@ -1848,6 +1848,14 @@
     });
   }
 
+  function isCoarsePointer() {
+    try {
+      return window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    } catch (e) {
+      return "ontouchstart" in window;
+    }
+  }
+
   function applyTarget(anchor, target) {
     if (!anchor || !target) return;
     var currentHref = anchor.getAttribute("href") || "";
@@ -1855,24 +1863,98 @@
       anchor.setAttribute("href", target.href);
     }
     anchor.removeAttribute("data-framer-page-link-current");
+    // Framer highlight steals the first tap on iPhone (hover, then navigate).
+    anchor.removeAttribute("data-highlight");
+    anchor.style.touchAction = "manipulation";
     setLinkText(anchor, target.label);
     if (!anchor.dataset.bhNavBound) {
       anchor.dataset.bhNavBound = "1";
       anchor.addEventListener("click", onNavClick, true);
+      anchor.addEventListener("pointerup", onNavPointerUp, true);
     }
   }
 
+  function tapElement(el) {
+    if (!el) return;
+    var opts = {
+      bubbles: true,
+      cancelable: true,
+      view: window,
+      pointerId: 1,
+      pointerType: "touch",
+      isPrimary: true,
+    };
+    try {
+      el.dispatchEvent(new PointerEvent("pointerdown", opts));
+      el.dispatchEvent(new PointerEvent("pointerup", opts));
+    } catch (err) {
+      try {
+        el.dispatchEvent(
+          new MouseEvent("mousedown", { bubbles: true, cancelable: true, view: window }),
+        );
+        el.dispatchEvent(
+          new MouseEvent("mouseup", { bubbles: true, cancelable: true, view: window }),
+        );
+      } catch (e2) {}
+    }
+    if (typeof el.click === "function") el.click();
+  }
+
   function closeHamburgerMenu(anchor) {
-    var header = anchor.closest("header");
+    var header = anchor.closest("header") || document.querySelector("header");
     if (!header) return;
     var toggle =
       header.querySelector(
-        'nav[data-framer-name="Top"] [data-framer-name="Button container"]',
+        'nav[data-framer-name="Top"] [data-framer-name="Open"]',
       ) ||
       header.querySelector(
-        'nav[data-framer-name="Top"] [data-framer-name="Open"]',
+        'nav[data-framer-name="Top"] .framer-UNjyH[data-framer-name="Open"]',
+      ) ||
+      header.querySelector(
+        'nav[data-framer-name="Top"] [data-framer-name="Button container"]',
       );
-    if (toggle) toggle.click();
+    tapElement(toggle);
+  }
+
+  var navLockUntil = 0;
+
+  function scrollToHash(target, href) {
+    document.documentElement.classList.remove("bh-menu-open");
+    document.documentElement.style.removeProperty("overflow");
+    document.body.style.removeProperty("overflow");
+
+    var delay = isCoarsePointer() ? 360 : 40;
+    window.setTimeout(function () {
+      document.documentElement.classList.remove("bh-menu-open");
+      var header = document.querySelector("header");
+      var offset = 0;
+      if (header) {
+        var hs = window.getComputedStyle(header);
+        if (hs.position === "fixed" || hs.position === "sticky") {
+          offset = header.getBoundingClientRect().height || 0;
+        }
+      }
+      var y = Math.max(
+        0,
+        target.getBoundingClientRect().top + window.pageYOffset - offset,
+      );
+      if (isCoarsePointer()) {
+        window.scrollTo(0, y);
+      } else if ("scrollBehavior" in document.documentElement.style) {
+        window.scrollTo({ top: y, behavior: "smooth" });
+      } else {
+        window.scrollTo(0, y);
+      }
+      try {
+        history.replaceState(null, "", href);
+      } catch (e) {}
+    }, delay);
+  }
+
+  function onNavPointerUp(event) {
+    if (event.pointerType === "mouse") return;
+    if (typeof event.button === "number" && event.button !== 0) return;
+    onNavClick(event);
   }
 
   function onNavClick(event) {
@@ -1882,18 +1964,27 @@
     var id = href.slice(1);
     var target = document.getElementById(id);
     if (!target) return;
+
+    var now = Date.now();
+    if (now < navLockUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    navLockUntil = now + 600;
+
     event.preventDefault();
     event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") {
+      event.stopImmediatePropagation();
+    }
+
+    anchor.classList.remove("hover");
+
     if (anchor.closest('nav[data-framer-name="Navigation"]')) {
       closeHamburgerMenu(anchor);
     }
-    document.documentElement.classList.remove("bh-menu-open");
-    window.setTimeout(function () {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      try {
-        history.replaceState(null, "", href);
-      } catch (e) {}
-    }, 40);
+    scrollToHash(target, href);
   }
 
   function normalizeClone(node) {

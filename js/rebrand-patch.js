@@ -362,30 +362,10 @@
     }
   }
 
-  var HERO_BG_VIDEO = "assets/videos/hero-bg.mp4?v=2";
-
-  function fixHeroBackgroundVideo() {
+  function ensureHeroVideoPlayback() {
     document
       .querySelectorAll('section[data-framer-name="Hero"] video')
       .forEach(function (video) {
-        var current = video.getAttribute("src") || "";
-        var needsSwap = current.indexOf("hero-bg.mp4") === -1;
-        if (needsSwap) {
-          // Stop default Framer CDN clip before it can paint a frame.
-          try {
-            video.pause();
-          } catch (e) {}
-          video.removeAttribute("src");
-          video.setAttribute("src", HERO_BG_VIDEO);
-          try {
-            video.load();
-          } catch (e2) {}
-        } else if (current.indexOf("v=2") === -1) {
-          video.setAttribute("src", HERO_BG_VIDEO);
-          try {
-            video.load();
-          } catch (e3) {}
-        }
         video.setAttribute("muted", "");
         video.muted = true;
         video.defaultMuted = true;
@@ -393,12 +373,6 @@
         video.setAttribute("webkit-playsinline", "");
         video.setAttribute("loop", "");
         video.setAttribute("autoplay", "");
-        video.setAttribute("preload", "auto");
-        video.setAttribute("data-bh-hero-bg", "1");
-        // Drop old colorful poster flash if present.
-        if (video.getAttribute("poster")) {
-          video.removeAttribute("poster");
-        }
         var playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
           playPromise.catch(function () {});
@@ -406,45 +380,8 @@
       });
   }
 
-  function watchHeroBackgroundVideo() {
-    if (document.documentElement.__bhHeroVideoWatch) return;
-    document.documentElement.__bhHeroVideoWatch = true;
-
-    function onMaybeVideoChange(target) {
-      if (!target) return;
-      if (target.tagName === "VIDEO" || (target.closest && target.closest('section[data-framer-name="Hero"]'))) {
-        fixHeroBackgroundVideo();
-      }
-    }
-
-    new MutationObserver(function (mutations) {
-      for (var i = 0; i < mutations.length; i++) {
-        var m = mutations[i];
-        if (m.type === "attributes" && m.attributeName === "src") {
-          onMaybeVideoChange(m.target);
-          continue;
-        }
-        if (m.type === "childList" && m.addedNodes && m.addedNodes.length) {
-          for (var j = 0; j < m.addedNodes.length; j++) {
-            var node = m.addedNodes[j];
-            if (!node || node.nodeType !== 1) continue;
-            if (node.tagName === "VIDEO" || (node.querySelector && node.querySelector("video"))) {
-              onMaybeVideoChange(node);
-              break;
-            }
-          }
-        }
-      }
-    }).observe(document.documentElement, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ["src"],
-    });
-  }
-
   function fixHeroCustomCopy() {
-    fixHeroBackgroundVideo();
+    ensureHeroVideoPlayback();
     document
       .querySelectorAll('section[data-framer-name="Hero"] .framer-1kxwov3')
       .forEach(function (content) {
@@ -1686,10 +1623,19 @@
                   if (!target) return;
                   event.preventDefault();
                   event.stopPropagation();
-                  target.scrollIntoView({ behavior: "smooth", block: "start" });
+                  var coarse = false;
                   try {
-                    history.replaceState(null, "", href);
-                  } catch (e) {}
+                    coarse = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+                  } catch (err) {}
+                  window.setTimeout(function () {
+                    var y =
+                      target.getBoundingClientRect().top + window.pageYOffset;
+                    if (coarse) window.scrollTo(0, Math.max(0, y));
+                    else window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+                    try {
+                      history.replaceState(null, "", href);
+                    } catch (e) {}
+                  }, coarse ? 80 : 0);
                 },
                 true,
               );
@@ -1835,17 +1781,13 @@
   );
 
   function start() {
-    // Pin hero video immediately so Framer never paints the default CDN clip.
-    fixHeroBackgroundVideo();
-    watchHeroBackgroundVideo();
-
     var booted = false;
     function boot() {
       if (booted) return;
       booted = true;
       applyAll();
       observe();
-      fixHeroBackgroundVideo();
+      ensureHeroVideoPlayback();
       var titleEl = document.querySelector("title");
       if (titleEl) {
         new MutationObserver(fixTitle).observe(titleEl, {

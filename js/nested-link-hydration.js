@@ -11,9 +11,11 @@
                         this.removeEventListener("click", o);
                         return
                     }
-                    t.preventDefault(), t.stopPropagation();
                     let e = this.getAttribute("href");
                     if (!e) return;
+                    // In-page hashes: let native / BrandHive nav handle them (iOS synthetic <a>.click is unreliable).
+                    if (e.charAt(0) === "#") return;
+                    t.preventDefault(), t.stopPropagation();
                     if (/Mac|iPod|iPhone|iPad/u.test(navigator.userAgent) ? t.metaKey : t.ctrlKey) return n(e, "", "_blank");
                     let r = this.getAttribute("rel") ?? "",
                         c = this.getAttribute("target") ?? "";

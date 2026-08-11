@@ -129,11 +129,6 @@ section[data-framer-name="Blog"],
   display: none !important;
 }
 
-/* Never flash the default Framer CDN hero clip — only show our background. */
-section[data-framer-name="Hero"] video:not([src*="hero-bg.mp4"]) {
-  opacity: 0 !important;
-}
-
 /* Hero: remove services list, tagline, portrait, and plus icons. */
 section[data-framer-name="Hero"] .framer-o59pbo[data-framer-name="Services"],
 section[data-framer-name="Hero"] .framer-hsxobt > [data-framer-name="Text"],
@@ -1812,6 +1807,30 @@ footer [data-framer-name="Contact"] .bh-email-address,
 html.bh-menu-open,
 html.bh-menu-open body {
   overflow: hidden !important;
+}
+
+/* iPhone: first tap should navigate, not enter Framer hover */
+nav[data-framer-name="Navigation"] a,
+nav[data-framer-name="Top"] a,
+footer [data-framer-name="Links"] a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.06);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .framer-IFf4n.framer-v-14ac7s4.hover .framer-ggkluq {
+    z-index: auto !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .framer-IFf4n.framer-v-14ac7s4.hover .framer-8k52a7 {
+    z-index: 1 !important;
+    position: absolute !important;
+    bottom: -90px !important;
+    left: 0 !important;
+  }
 }
 
 .framer-JRveZ [data-framer-name="Legal"],
