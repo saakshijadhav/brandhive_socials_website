@@ -1008,7 +1008,7 @@
       el.remove();
     });
 
-    // Services bottom CTA: Get started → Enquire, always Topmate.
+    // Services bottom CTA: Get started → Enquire, scroll to contact form.
     section.querySelectorAll("p, span, a").forEach(function (el) {
       if (el.childElementCount) return;
       if (el.textContent.trim() === "Get started") el.textContent = "Enquire";
@@ -1016,21 +1016,21 @@
 
     section
       .querySelectorAll(
-        '.framer-r9wof4-container a[href], a.framer-JO4Ez[data-reset="button"]',
+        '.framer-r9wof4-container a[href], a.framer-JO4Ez[data-reset="button"], a.framer-JO4Ez',
       )
       .forEach(function (a) {
         var plain = normalizeCtaLabel(a.textContent);
+        var inEnquireSlot = !!a.closest(".framer-r9wof4-container");
         if (
+          !inEnquireSlot &&
           plain.indexOf("enquire") === -1 &&
           plain.indexOf("get started") === -1
         ) {
           return;
         }
-        if (a.getAttribute("href") !== TOPMATE_URL) {
-          a.setAttribute("href", TOPMATE_URL);
-        }
-        a.setAttribute("target", "_blank");
-        a.setAttribute("rel", "noopener noreferrer");
+        a.setAttribute("href", "#contact");
+        a.removeAttribute("target");
+        a.removeAttribute("rel");
         a.setAttribute("data-bh-services-enquire", "true");
       });
   }
@@ -1601,7 +1601,7 @@
 
   function urlForCtaLabel(plain) {
     if (plain === "contact" || plain === "contact contact") {
-      return "#packages";
+      return "#contact";
     }
     if (plain.indexOf("discovery") !== -1) {
       return CALENDLY_URL;
@@ -1614,8 +1614,8 @@
     }
     var rules = [
       ["lets talk", TOPMATE_URL],
-      ["enquire", TOPMATE_URL],
-      ["get started", TOPMATE_URL],
+      ["enquire", "#contact"],
+      ["get started", "#contact"],
       ["book a 1:1 with saakshi", TOPMATE_URL],
     ];
     for (var i = 0; i < rules.length; i++) {
@@ -1642,7 +1642,7 @@
       }
 
       var url = null;
-      // Services Enquire must always go to Topmate (Framer can restore a stale href).
+      // Services Enquire scrolls to the contact form.
       if (
         a.closest('section[data-framer-name="Services"]') &&
         (plain.indexOf("enquire") !== -1 ||
@@ -1650,7 +1650,7 @@
           a.getAttribute("data-bh-services-enquire") === "true" ||
           a.closest(".framer-r9wof4-container"))
       ) {
-        url = TOPMATE_URL;
+        url = "#contact";
       } else if (a.classList.contains("about__button--outline")) {
         url = TOPMATE_URL;
       } else if (a.classList.contains("about__button--solid")) {
@@ -1663,9 +1663,10 @@
       } else {
         url = urlForCtaLabel(plain);
         if (!url) {
-          if (
+          if (a.classList.contains("bh-pkg__cta")) {
+            url = "#contact";
+          } else if (
             a.classList.contains("strategy-call__button") ||
-            a.classList.contains("bh-pkg__cta") ||
             a.classList.contains("framer-vAymd")
           ) {
             url = TOPMATE_URL;
@@ -1953,22 +1954,41 @@
   });
   document.addEventListener("keydown", onProjectCardActivate, true);
 
-  // Keep Services Enquire pinned to Topmate even if Framer restores href.
+  // Services Enquire: force #contact (Framer may restore Topmate from React props).
   document.addEventListener(
     "click",
     function (event) {
       var link =
         event.target && event.target.closest
           ? event.target.closest(
-              'section[data-framer-name="Services"] .framer-r9wof4-container a, section[data-framer-name="Services"] a[data-bh-services-enquire="true"]',
+              'section[data-framer-name="Services"] a[data-bh-services-enquire="true"], section[data-framer-name="Services"] .framer-r9wof4-container a, section[data-framer-name="Services"] a.framer-JO4Ez',
             )
           : null;
       if (!link) return;
-      if (link.getAttribute("href") !== TOPMATE_URL) {
-        link.setAttribute("href", TOPMATE_URL);
+      var plain = normalizeCtaLabel(link.textContent);
+      var isEnquire =
+        link.getAttribute("data-bh-services-enquire") === "true" ||
+        plain.indexOf("enquire") !== -1 ||
+        plain.indexOf("get started") !== -1 ||
+        !!link.closest(".framer-r9wof4-container");
+      if (!isEnquire) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+
+      link.setAttribute("href", "#contact");
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+      link.setAttribute("data-bh-services-enquire", "true");
+
+      if (typeof window.__bhGotoHash === "function") {
+        window.__bhGotoHash("#contact", { updateHash: true });
+      } else {
+        var el = document.getElementById("contact");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        else window.location.hash = "contact";
       }
-      link.setAttribute("target", "_blank");
-      link.setAttribute("rel", "noopener noreferrer");
     },
     true,
   );

@@ -1,7 +1,7 @@
 /**
  * BrandHive Socials - Custom runtime modules
  * Merged deferred scripts. Each module is an isolated IIFE with its own guard.
- * Order: about → testimonials → clients → cta-banner → packages → strategy-call → quote-bridge → why-us → nav
+ * Order: about → testimonials → clients → cta-banner → packages → strategy-call → quote-bridge → contact → why-us → nav
  */
 
 /* Shared: run after Framer/React hydration to avoid console #418/#423 mismatches. */
@@ -1267,14 +1267,73 @@
 
 /* --- cta-banner.js --- */
 /**
- * Strategy CTA: keep video hidden until ready (no poster/color flash),
- * re-insert before Footer if Framer removes it.
+ * Strategy CTA below FAQ (Schedule Your Free Strategy Call).
+ * Self-contained markup - survives Framer hydration removing the SSR node.
  */
 (function () {
   "use strict";
 
-  var sectionTemplate = null;
+  if (window.__brandhiveCtaBannerLoaded) return;
+  window.__brandhiveCtaBannerLoaded = true;
+
+  var SECTION_ID = "cta-banner";
+  var CTA_VERSION = "2";
+  var CALENDLY_URL =
+    "https://calendly.com/saakshi_jadhav/discovery-call";
+
+  var MARKUP =
+    '<section id="' +
+    SECTION_ID +
+    '" class="cta-banner" data-framer-name="StrategyCTA" data-bh-cta="' +
+    CTA_VERSION +
+    '" aria-labelledby="cta-banner-title">' +
+    '<div class="cta-banner__shell">' +
+    '<div class="cta-banner__panel">' +
+    '<video class="cta-banner__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">' +
+    '<source src="assets/videos/G0NwzP4bivPvK55b3ubxNslUs.mp4" type="video/mp4" />' +
+    "</video>" +
+    '<div class="cta-banner__overlay" aria-hidden="true"></div>' +
+    '<div class="cta-banner__grid" aria-hidden="true"></div>' +
+    '<div class="cta-banner__content">' +
+    '<h2 id="cta-banner-title" class="cta-banner__heading">Schedule Your Free Strategy Call!</h2>' +
+    '<p class="cta-banner__copy">' +
+    "<span>Let's chat about how to attract high-quality leads while enhancing your LinkedIn impact.</span>" +
+    "<span>Take the next step - your success story starts here!</span>" +
+    "</p>" +
+    "</div>" +
+    '<a class="cta-banner__button" href="' +
+    CALENDLY_URL +
+    '" target="_blank" rel="noopener noreferrer">' +
+    "<span>Book a call</span>" +
+    '<span class="cta-banner__dot" aria-hidden="true"></span>' +
+    "</a>" +
+    "</div>" +
+    "</div>" +
+    "</section>";
+
   var boundVideos = new WeakSet();
+  var mutating = false;
+  var scheduled = null;
+
+  function findFaq() {
+    return document.querySelector('section[data-framer-name="FAQ"]');
+  }
+
+  function findFooter() {
+    return (
+      document.querySelector('footer[data-framer-name="Footer"]') ||
+      document.querySelector("footer.framer-11bxfef") ||
+      document.querySelector("footer")
+    );
+  }
+
+  function findMain() {
+    return (
+      document.querySelector('main[data-framer-name="Main"]') ||
+      document.querySelector("main.framer-jpdxmw") ||
+      document.querySelector("main")
+    );
+  }
 
   function bindVideo(section) {
     if (!section) return;
@@ -1282,9 +1341,12 @@
     if (!video || boundVideos.has(video)) return;
     boundVideos.add(video);
 
-    // Drop poster so a colorful still never flashes before grayscale video.
     video.removeAttribute("poster");
     video.setAttribute("preload", "metadata");
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("muted", "");
 
     function markReady() {
       video.classList.add("is-ready");
@@ -1294,7 +1356,6 @@
       var playPromise = video.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise.then(markReady).catch(function () {
-          // Autoplay blocked - still reveal once we have a frame if possible.
           if (video.readyState >= 2) markReady();
         });
       } else if (video.readyState >= 2) {
@@ -1316,7 +1377,7 @@
             io.disconnect();
           });
         },
-        { root: null, rootMargin: "120px 0px", threshold: 0.01 },
+        { root: null, rootMargin: "160px 0px", threshold: 0.01 },
       );
       io.observe(section);
     } else {
@@ -1324,47 +1385,82 @@
     }
   }
 
-  function findFooter() {
-    return (
-      document.querySelector('footer[data-framer-name="Footer"]') ||
-      document.querySelector("footer.framer-11bxfef") ||
-      document.querySelector("footer")
-    );
+  function placeAfterFaq(section) {
+    var faq = findFaq();
+    if (faq && faq.parentNode) {
+      if (section.previousElementSibling !== faq) {
+        faq.parentNode.insertBefore(section, faq.nextSibling);
+      }
+      return true;
+    }
+
+    var main = findMain();
+    if (main) {
+      main.appendChild(section);
+      return true;
+    }
+
+    var footer = findFooter();
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(section, footer);
+      return true;
+    }
+    return false;
   }
 
   function ensureSection() {
-    var section = document.getElementById("cta-banner");
-    var footer = findFooter();
+    if (mutating) return;
+    mutating = true;
+    try {
+      var existing = document.getElementById(SECTION_ID);
+      if (existing && existing.getAttribute("data-bh-cta") !== CTA_VERSION) {
+        existing.parentNode && existing.parentNode.removeChild(existing);
+        existing = null;
+      }
 
-    if (!section && sectionTemplate && footer && footer.parentNode) {
-      section = sectionTemplate.cloneNode(true);
-      var clonedVideo = section.querySelector(".cta-banner__video");
-      if (clonedVideo) clonedVideo.classList.remove("is-ready");
-      footer.parentNode.insertBefore(section, footer);
+      if (!existing) {
+        var wrap = document.createElement("div");
+        wrap.innerHTML = MARKUP;
+        existing = wrap.firstElementChild;
+      }
+
+      if (!placeAfterFaq(existing)) return;
+      bindVideo(existing);
+    } finally {
+      mutating = false;
     }
+  }
 
-    if (section) bindVideo(section);
+  function scheduleEnsure() {
+    if (scheduled || mutating) return;
+    scheduled = setTimeout(function () {
+      scheduled = null;
+      ensureSection();
+    }, 200);
   }
 
   function init() {
-    var section = document.getElementById("cta-banner");
-    if (!section) return;
-
-    sectionTemplate = section.cloneNode(true);
-    bindVideo(section);
+    ensureSection();
+    [600, 1800, 4000].forEach(function (ms) {
+      setTimeout(ensureSection, ms);
+    });
 
     if ("MutationObserver" in window && document.body) {
-      var scheduled = null;
-      new MutationObserver(function () {
-        if (scheduled) return;
-        scheduled = setTimeout(function () {
-          scheduled = null;
-          ensureSection();
-        }, 200);
-      }).observe(document.body, {
-        childList: true,
-        subtree: true,
-      });
+      new MutationObserver(function (mutations) {
+        if (mutating) return;
+        var relevant = mutations.some(function (m) {
+          if (
+            m.target &&
+            m.target.closest &&
+            m.target.closest("#" + SECTION_ID)
+          ) {
+            return false;
+          }
+          return true;
+        });
+        if (!relevant) return;
+        scheduleEnsure();
+      }).observe(document.body, { childList: true, subtree: true });
     }
   }
 
@@ -1488,7 +1584,7 @@
       '<ul class="bh-pkg__list">' +
       items +
       "</ul>" +
-      '<a class="bh-pkg__cta" href="https://topmate.io/saakshi_jadhav?utm_source=public_profile&utm_campaign=saakshi_jadhav" target="_blank" rel="noopener noreferrer">' +
+      '<a class="bh-pkg__cta" href="#contact">' +
       "Enquire" +
       '<span class="bh-pkg__cta-dot" aria-hidden="true"></span>' +
       "</a>" +
@@ -1499,7 +1595,7 @@
   function buildMarkup() {
     var cards = PACKAGES.map(buildCard).join("");
     return (
-      '<div id="bh-packages" class="bh-packages bh-packages--panel bh-packages--prepare" data-bh-packages="true" data-bh-version="10">' +
+      '<div id="bh-packages" class="bh-packages bh-packages--panel bh-packages--prepare" data-bh-packages="true" data-bh-version="11">' +
       '<header class="bh-packages__header">' +
       '<p class="bh-packages__label">' +
       '<span class="bh-packages__label-icon" aria-hidden="true"></span>' +
@@ -1645,7 +1741,7 @@
       existing.querySelector("[data-bh-pkg]") &&
       existing.querySelector(".bh-packages__title-strong") &&
       existing.querySelector(".bh-pkg__cta") &&
-      existing.getAttribute("data-bh-version") === "10"
+      existing.getAttribute("data-bh-version") === "11"
     ) {
       bindSlider(existing);
       reveal(existing);
@@ -2069,6 +2165,573 @@
 })();
 
 
+/* --- contact-form.js --- */
+/**
+ * Contact form - injected just above the footer.
+ * Validates fields, then emails Saakshi via FormSubmit (mailto fallback).
+ */
+(function () {
+  "use strict";
+
+  if (window.__brandhiveContactFormLoaded) return;
+  window.__brandhiveContactFormLoaded = true;
+
+  var SECTION_ID = "contact";
+  var TO_EMAIL = "saakshi@brandhivesocials.com";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + TO_EMAIL;
+  var FORM_VERSION = "9";
+
+  var PACKAGES = [
+    {
+      value: "The Foundation",
+      label: "Package 01 — The Foundation",
+    },
+    {
+      value: "The Immersion",
+      label: "Package 02 — The Immersion",
+    },
+    {
+      value: "Lead Generation, Refined",
+      label: "Package 03 — Lead Generation, Refined",
+    },
+  ];
+
+  var mutating = false;
+  var scheduled = null;
+
+  function findFooter() {
+    return (
+      document.querySelector('footer[data-framer-name="Footer"]') ||
+      document.querySelector("footer.framer-11bxfef") ||
+      document.querySelector("footer")
+    );
+  }
+
+  function packageDropdownHtml() {
+    var options = PACKAGES.map(function (pkg, index) {
+      return (
+        '<li role="option" class="bh-contact__dd-option" data-value="' +
+        pkg.value.replace(/"/g, "&quot;") +
+        '" id="bh-contact-pkg-opt-' +
+        index +
+        '" tabindex="-1">' +
+        pkg.label +
+        "</li>"
+      );
+    }).join("");
+
+    return (
+      '<div class="bh-contact__dd" data-bh-package-dd>' +
+      '<input type="hidden" id="bh-contact-package" name="package" value="" required />' +
+      '<button type="button" class="bh-contact__dd-trigger" id="bh-contact-package-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="bh-contact-package-list">' +
+      '<span class="bh-contact__dd-value is-placeholder">Select a package</span>' +
+      '<span class="bh-contact__dd-chevron" aria-hidden="true"></span>' +
+      "</button>" +
+      '<ul class="bh-contact__dd-list" id="bh-contact-package-list" role="listbox" aria-labelledby="bh-contact-package-trigger" hidden>' +
+      options +
+      "</ul>" +
+      "</div>"
+    );
+  }
+
+  function buildMarkup() {
+    return (
+      '<section id="' +
+      SECTION_ID +
+      '" class="bh-contact" data-framer-name="Contact" data-bh-contact="' +
+      FORM_VERSION +
+      '" aria-labelledby="bh-contact-title">' +
+      '<div class="bh-contact__inner">' +
+      '<div class="bh-contact__layout">' +
+      '<aside class="bh-contact__aside">' +
+      '<p class="bh-contact__label">' +
+      '<span class="bh-contact__label-icon" aria-hidden="true"></span>' +
+      "Contact" +
+      "</p>" +
+      '<h2 id="bh-contact-title" class="bh-contact__title">' +
+      '<span class="bh-contact__title-line">Start the</span>' +
+      '<span class="bh-contact__title-line bh-contact__title-line--strong">conversation</span>' +
+      "</h2>" +
+      '<p class="bh-contact__subtitle">' +
+      "Tell us where you are today. We will recommend the right package and reply personally." +
+      "</p>" +
+      "</aside>" +
+      '<form class="bh-contact__form" id="bh-contact-form" novalidate>' +
+      '<div class="bh-contact__honeypot" aria-hidden="true">' +
+      '<label for="bh-contact-company">Company</label>' +
+      '<input type="text" id="bh-contact-company" name="_honey" tabindex="-1" autocomplete="off" />' +
+      "</div>" +
+      '<div class="bh-contact__grid">' +
+      '<div class="bh-contact__field bh-contact__field--full">' +
+      '<label class="bh-contact__field-label" for="bh-contact-name">Name <span aria-hidden="true">*</span></label>' +
+      '<input class="bh-contact__input" id="bh-contact-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name" />' +
+      '<p class="bh-contact__error" data-error-for="name" hidden></p>' +
+      "</div>" +
+      '<div class="bh-contact__field">' +
+      '<label class="bh-contact__field-label" for="bh-contact-email">Email <span aria-hidden="true">*</span></label>' +
+      '<input class="bh-contact__input" id="bh-contact-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="your@email.com" />' +
+      '<p class="bh-contact__error" data-error-for="email" hidden></p>' +
+      "</div>" +
+      '<div class="bh-contact__field">' +
+      '<label class="bh-contact__field-label" for="bh-contact-phone">Contact Number <span aria-hidden="true">*</span></label>' +
+      '<input class="bh-contact__input" id="bh-contact-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" inputmode="tel" placeholder="+91 00000 00000" />' +
+      '<p class="bh-contact__error" data-error-for="phone" hidden></p>' +
+      "</div>" +
+      '<div class="bh-contact__field bh-contact__field--full">' +
+      '<label class="bh-contact__field-label" id="bh-contact-package-label">Package <span aria-hidden="true">*</span></label>' +
+      packageDropdownHtml() +
+      '<p class="bh-contact__error" data-error-for="package" hidden></p>' +
+      "</div>" +
+      '<div class="bh-contact__field bh-contact__field--full">' +
+      '<label class="bh-contact__field-label" for="bh-contact-note">Note</label>' +
+      '<textarea class="bh-contact__input bh-contact__textarea" id="bh-contact-note" name="note" rows="4" maxlength="1200" placeholder="Write us a short note"></textarea>' +
+      '<p class="bh-contact__error" data-error-for="note" hidden></p>' +
+      "</div>" +
+      "</div>" +
+      '<div class="bh-contact__actions">' +
+      '<button type="submit" class="bh-contact__submit">' +
+      '<span class="bh-contact__submit-label">Send enquiry</span>' +
+      '<span class="bh-contact__submit-dot" aria-hidden="true"></span>' +
+      "</button>" +
+      '<p class="bh-contact__status" role="status" aria-live="polite" hidden></p>' +
+      "</div>" +
+      "</form>" +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function ensureSection() {
+    if (mutating) return;
+    var footer = findFooter();
+    if (!footer || !footer.parentNode) return;
+
+    mutating = true;
+    try {
+      var existing = document.getElementById(SECTION_ID);
+      if (existing) {
+        if (existing.getAttribute("data-bh-contact") !== FORM_VERSION) {
+          var fresh = document.createElement("div");
+          fresh.innerHTML = buildMarkup();
+          existing.parentNode.replaceChild(fresh.firstElementChild, existing);
+          existing = document.getElementById(SECTION_ID);
+        }
+        if (existing.nextElementSibling !== footer) {
+          footer.parentNode.insertBefore(existing, footer);
+        }
+        bindForm(existing);
+        return;
+      }
+
+      var wrap = document.createElement("div");
+      wrap.innerHTML = buildMarkup();
+      var section = wrap.firstElementChild;
+      footer.parentNode.insertBefore(section, footer);
+      bindForm(section);
+    } finally {
+      mutating = false;
+    }
+  }
+
+  function setError(form, field, message) {
+    var el = form.querySelector('[data-error-for="' + field + '"]');
+    var input = form.querySelector('[name="' + field + '"]');
+    var trigger =
+      field === "package"
+        ? form.querySelector(".bh-contact__dd-trigger")
+        : null;
+    if (el) {
+      if (message) {
+        el.textContent = message;
+        el.hidden = false;
+      } else {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    }
+    if (input) {
+      input.classList.toggle("is-invalid", !!message);
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+    if (trigger) {
+      trigger.classList.toggle("is-invalid", !!message);
+      trigger.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+  }
+
+  function resetPackageDropdown(form) {
+    var root = form && form.querySelector("[data-bh-package-dd]");
+    if (!root) return;
+    var hidden = root.querySelector('input[name="package"]');
+    var valueEl = root.querySelector(".bh-contact__dd-value");
+    var list = root.querySelector(".bh-contact__dd-list");
+    var trigger = root.querySelector(".bh-contact__dd-trigger");
+    if (hidden) hidden.value = "";
+    if (valueEl) {
+      valueEl.textContent = "Select a package";
+      valueEl.classList.add("is-placeholder");
+    }
+    root.querySelectorAll(".bh-contact__dd-option").forEach(function (opt) {
+      opt.classList.remove("is-selected");
+      opt.setAttribute("aria-selected", "false");
+    });
+    if (list) list.hidden = true;
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+    root.classList.remove("is-open");
+  }
+
+  function bindPackageDropdown(form) {
+    var root = form.querySelector("[data-bh-package-dd]");
+    if (!root || root.getAttribute("data-bh-dd-bound") === "1") return;
+    root.setAttribute("data-bh-dd-bound", "1");
+
+    var hidden = root.querySelector('input[name="package"]');
+    var trigger = root.querySelector(".bh-contact__dd-trigger");
+    var list = root.querySelector(".bh-contact__dd-list");
+    var valueEl = root.querySelector(".bh-contact__dd-value");
+    var options = root.querySelectorAll(".bh-contact__dd-option");
+    if (!hidden || !trigger || !list || !valueEl) return;
+
+    function close() {
+      list.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      root.classList.remove("is-open");
+    }
+
+    function open() {
+      list.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      root.classList.add("is-open");
+    }
+
+    function selectOption(opt) {
+      if (!opt) return;
+      var value = opt.getAttribute("data-value") || "";
+      hidden.value = value;
+      valueEl.textContent = opt.textContent;
+      valueEl.classList.remove("is-placeholder");
+      options.forEach(function (el) {
+        var on = el === opt;
+        el.classList.toggle("is-selected", on);
+        el.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      setError(form, "package", "");
+      setStatus(form, "");
+      hidden.dispatchEvent(new Event("change", { bubbles: true }));
+      close();
+      trigger.focus();
+    }
+
+    trigger.addEventListener("click", function () {
+      if (list.hidden) open();
+      else close();
+    });
+
+    options.forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        selectOption(opt);
+      });
+    });
+
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+        var selected =
+          root.querySelector(".bh-contact__dd-option.is-selected") ||
+          options[0];
+        if (selected) selected.focus();
+      } else if (event.key === "Escape") {
+        close();
+      }
+    });
+
+    list.addEventListener("keydown", function (event) {
+      var items = Array.prototype.slice.call(options);
+      var index = items.indexOf(document.activeElement);
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        var next = items[Math.min(items.length - 1, index + 1)] || items[0];
+        next.focus();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        var prev = items[Math.max(0, index - 1)] || items[0];
+        prev.focus();
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectOption(document.activeElement);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        trigger.focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!root.contains(event.target)) close();
+    });
+  }
+
+  function clearErrors(form) {
+    ["name", "email", "package", "phone", "note"].forEach(function (field) {
+      setError(form, field, "");
+    });
+  }
+
+  function setStatus(form, message, type) {
+    var status = form.querySelector(".bh-contact__status");
+    if (!status) return;
+    if (!message) {
+      status.hidden = true;
+      status.textContent = "";
+      status.className = "bh-contact__status";
+      return;
+    }
+    status.hidden = false;
+    status.textContent = message;
+    status.className =
+      "bh-contact__status" + (type ? " bh-contact__status--" + type : "");
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  }
+
+  function isValidPhone(value) {
+    var digits = value.replace(/\D/g, "");
+    return digits.length >= 7 && digits.length <= 15 && /^[\d\s+().\-]+$/.test(value);
+  }
+
+  function validate(form) {
+    clearErrors(form);
+    var name = (form.elements.name.value || "").trim();
+    var email = (form.elements.email.value || "").trim();
+    var pkg = (form.elements.package.value || "").trim();
+    var phone = (form.elements.phone.value || "").trim();
+    var note = (form.elements.note.value || "").trim();
+    var ok = true;
+    var firstInvalid = null;
+
+    if (!name) {
+      setError(form, "name", "Please enter your name.");
+      ok = false;
+      firstInvalid = firstInvalid || form.elements.name;
+    }
+    if (!email) {
+      setError(form, "email", "Please enter your email.");
+      ok = false;
+      firstInvalid = firstInvalid || form.elements.email;
+    } else if (!isValidEmail(email)) {
+      setError(form, "email", "Please enter a valid email address.");
+      ok = false;
+      firstInvalid = firstInvalid || form.elements.email;
+    }
+    if (!pkg) {
+      setError(form, "package", "Please select a package.");
+      ok = false;
+      firstInvalid =
+        firstInvalid ||
+        form.querySelector(".bh-contact__dd-trigger") ||
+        form.elements.package;
+    }
+    if (!phone) {
+      setError(form, "phone", "Please enter your contact number.");
+      ok = false;
+      firstInvalid = firstInvalid || form.elements.phone;
+    } else if (!isValidPhone(phone)) {
+      setError(form, "phone", "Please enter a valid contact number.");
+      ok = false;
+      firstInvalid = firstInvalid || form.elements.phone;
+    }
+
+    if (!ok && firstInvalid && typeof firstInvalid.focus === "function") {
+      firstInvalid.focus();
+    }
+
+    return ok
+      ? { name: name, email: email, package: pkg, phone: phone, note: note }
+      : null;
+  }
+
+  function buildMailto(data) {
+    var subject = "BrandHive enquiry — " + data.package + " — " + data.name;
+    var body =
+      "Name: " +
+      data.name +
+      "\n" +
+      "Email: " +
+      data.email +
+      "\n" +
+      "Package: " +
+      data.package +
+      "\n" +
+      "Contact Number: " +
+      data.phone +
+      "\n" +
+      "Note: " +
+      (data.note || "—") +
+      "\n";
+    return (
+      "mailto:" +
+      TO_EMAIL +
+      "?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(body)
+    );
+  }
+
+  function openMailto(data) {
+    window.location.href = buildMailto(data);
+  }
+
+  function setSubmitting(form, busy) {
+    var btn = form.querySelector(".bh-contact__submit");
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.classList.toggle("is-loading", !!busy);
+    var label = btn.querySelector(".bh-contact__submit-label");
+    if (label) label.textContent = busy ? "Sending…" : "Send enquiry";
+  }
+
+  function submitData(form, data) {
+    setSubmitting(form, true);
+    setStatus(form, "Sending your enquiry…", "pending");
+
+    var payload = new FormData();
+    payload.append("name", data.name);
+    payload.append("email", data.email);
+    payload.append("package", data.package);
+    payload.append("phone", data.phone);
+    payload.append("note", data.note || "—");
+    payload.append("_subject", "BrandHive enquiry — " + data.package);
+    payload.append("_template", "table");
+    payload.append("_captcha", "false");
+    payload.append("_honey", "");
+
+    var done = function (ok, message) {
+      setSubmitting(form, false);
+      if (ok) {
+        form.reset();
+        resetPackageDropdown(form);
+        clearErrors(form);
+        setStatus(
+          form,
+          message ||
+            "Thanks — your enquiry was sent. We will get back to you soon.",
+          "success",
+        );
+      } else {
+        setStatus(form, message || "Could not send. Opening your email app…", "error");
+        openMailto(data);
+      }
+    };
+
+    if (!window.fetch) {
+      done(false);
+      return;
+    }
+
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      body: payload,
+      headers: { Accept: "application/json" },
+    })
+      .then(function (res) {
+        return res.json().catch(function () {
+          return {};
+        }).then(function (json) {
+          if (res.ok) {
+            done(
+              true,
+              (json && json.message) ||
+                "Thanks — your enquiry was sent to " + TO_EMAIL + ".",
+            );
+          } else {
+            done(false);
+          }
+        });
+      })
+      .catch(function () {
+        done(false);
+      });
+  }
+
+  function bindForm(section) {
+    var form = section && section.querySelector("#bh-contact-form");
+    if (!form || form.getAttribute("data-bh-bound") === "1") return;
+    form.setAttribute("data-bh-bound", "1");
+    bindPackageDropdown(form);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      setStatus(form, "");
+      if ((form.elements._honey && form.elements._honey.value) || "") {
+        setStatus(form, "Thanks — your enquiry was received.", "success");
+        form.reset();
+        resetPackageDropdown(form);
+        return;
+      }
+      var data = validate(form);
+      if (!data) {
+        setStatus(form, "Please fix the highlighted fields.", "error");
+        return;
+      }
+      submitData(form, data);
+    });
+
+    ["name", "email", "package", "phone"].forEach(function (field) {
+      var input = form.elements[field];
+      if (!input) return;
+      input.addEventListener("input", function () {
+        setError(form, field, "");
+        setStatus(form, "");
+      });
+      input.addEventListener("change", function () {
+        setError(form, field, "");
+        setStatus(form, "");
+      });
+    });
+  }
+
+  function scheduleEnsure() {
+    if (scheduled || mutating) return;
+    scheduled = setTimeout(function () {
+      scheduled = null;
+      ensureSection();
+    }, 200);
+  }
+
+  function init() {
+    ensureSection();
+    [700, 2000, 4500].forEach(function (ms) {
+      setTimeout(ensureSection, ms);
+    });
+
+    if ("MutationObserver" in window && document.body) {
+      new MutationObserver(function (mutations) {
+        if (mutating) return;
+        var relevant = mutations.some(function (m) {
+          if (
+            m.target &&
+            m.target.closest &&
+            m.target.closest("#" + SECTION_ID)
+          ) {
+            return false;
+          }
+          return true;
+        });
+        if (!relevant) return;
+        scheduleEnsure();
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.__bhAfterHydration(init);
+})();
+
+
 /* --- why-us.js --- */
 /**
  * Why us - scroll-linked zoom, corner slide-ins, counters, text reveals.
@@ -2419,6 +3082,7 @@
     { label: "Services", href: "#services" },
     { label: "Work", href: "#projects" },
     { label: "Packages", href: "#packages" },
+    { label: "Contact", href: "#contact" },
   ];
 
   /* Main top bar only - logo covers Home */
@@ -2427,6 +3091,7 @@
     { label: "Services", href: "#services" },
     { label: "Work", href: "#projects" },
     { label: "Packages", href: "#packages" },
+    { label: "Contact", href: "#contact" },
   ];
 
   var mutating = false;
@@ -2443,6 +3108,7 @@
       ["#strategy-call, section[data-framer-name='StrategyCall']", "strategy-call"],
       ["#collaborators, [data-bh-collaborators]", "collaborators"],
       ["#client-featured-on, [data-bh-client-featured]", "client-featured-on"],
+      ["#contact, section.bh-contact", "contact"],
     ];
     map.forEach(function (pair) {
       var el = document.querySelector(pair[0]);
