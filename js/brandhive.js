@@ -21,6 +21,10 @@
             fns[i]();
           } catch (e) {}
         }
+        // Custom BrandHive sections are in place - safe to reveal under preloader.
+        if (typeof window.__bhMarkReady === "function") {
+          window.__bhMarkReady("hydration");
+        }
       }, 220);
     });
   }
@@ -47,7 +51,7 @@
   var observedSections = new WeakSet();
   var viewObserver = null;
 
-  // Capture SSR markup immediately — Framer phone/tablet hydration can drop #about.
+  // Capture SSR markup immediately - Framer phone/tablet hydration can drop #about.
   (function captureAboutEarly() {
     var existing = document.getElementById("about");
     if (existing) sectionTemplate = existing.cloneNode(true);
@@ -189,14 +193,6 @@
 
     var quote = root.querySelector(".framer-j1a15y p");
     if (quote) quote.textContent = item.quote;
-
-    var img = root.querySelector(".framer-1ibhtdp img");
-    if (img) {
-      img.src = item.avatar;
-      img.removeAttribute("srcset");
-      img.removeAttribute("sizes");
-      img.alt = item.name;
-    }
   }
 
   function unhideAppear(clone) {
@@ -494,7 +490,7 @@
 
   var mutating = false;
 
-  /** Only these client logos — replaces Framer placeholders */
+  /** Only these client logos - replaces Framer placeholders */
   var CLIENT_LOGOS = [
     {
       src: "assets/icons/clients/portl.png",
@@ -513,11 +509,15 @@
       alt: "Weaving Vibes",
     },
     {
-      src: "assets/icons/clients/bolt.png",
-      alt: "Client",
+      src: "assets/icons/clients/boltt.png?v=1",
+      alt: "boltt",
     },
     {
-      src: "assets/icons/clients/tagmango.png",
+      src: "assets/icons/clients/zet.png?v=2",
+      alt: "ZET",
+    },
+    {
+      src: "assets/icons/clients/tagmango.png?v=2",
       alt: "Tagmango",
     },
   ];
@@ -564,7 +564,15 @@
     var existing = row.querySelector(":scope > .bh-clients-marquee");
     if (existing) {
       var source = existing.querySelector(".bh-clients-marquee__track-source");
-      if (source && !source.querySelector("[data-bh-client-logo]")) {
+      var needsRefresh =
+        !source ||
+        source.querySelectorAll("[data-bh-client-logo]").length !==
+          CLIENT_LOGOS.length ||
+        !!existing.querySelector('img[src*="bolt.png"]:not([src*="boltt"])') ||
+        !!existing.querySelector('img[alt="Client"]') ||
+        !existing.querySelector('img[src*="zet.png?v=2"]') ||
+        !existing.querySelector('img[src*="tagmango.png?v=2"]');
+      if (source && needsRefresh) {
         fillSource(source);
       }
       syncClones(existing);
@@ -572,7 +580,7 @@
       return;
     }
 
-    // Drop Framer placeholder logos — keep only our set
+    // Drop Framer placeholder logos - keep only our set
     while (row.firstChild) {
       row.removeChild(row.firstChild);
     }
@@ -646,6 +654,293 @@
         timer = setTimeout(function () {
           scheduling = false;
           apply();
+        }, 200);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.__bhAfterHydration(init);
+})();
+
+
+/* --- collaborators.js --- */
+/**
+ * Collaborators logo marquee - sibling BELOW Services (never inside it).
+ * Scroll reveal mirrors Hero → Clients: tucked under the Services box with
+ * translateY + scale as that box scrolls away.
+ */
+(function () {
+  "use strict";
+
+  var SECTION_ID = "collaborators";
+  var mutating = false;
+  var scrollBound = false;
+  var reduceMotion = false;
+
+  var COLLABORATOR_LOGOS = [
+    { src: "assets/icons/clients/collaborators/vogue.png?v=2", alt: "Vogue" },
+    {
+      src: "assets/icons/clients/collaborators/nyt.png?v=2",
+      alt: "The New York Times",
+      scale: "lg",
+    },
+    {
+      src: "assets/icons/clients/collaborators/yc.png?v=2",
+      alt: "Y Combinator",
+      scale: "lg",
+    },
+    { src: "assets/icons/clients/collaborators/femina.png?v=2", alt: "Femina" },
+    {
+      src: "assets/icons/clients/collaborators/forbes.png?v=2",
+      alt: "Forbes 30 Under 30",
+    },
+    {
+      src: "assets/icons/clients/collaborators/economist.png?v=2",
+      alt: "The Economist",
+      scale: "lg",
+    },
+  ];
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function getServices() {
+    return (
+      document.getElementById("services") ||
+      document.querySelector('section[data-framer-name="Services"]')
+    );
+  }
+
+  function syncClones(marquee) {
+    var source = marquee.querySelector(".bh-clients-marquee__track-source");
+    var cloneWrap = marquee.querySelector(".bh-clients-marquee__track-clone");
+    if (!source || !cloneWrap) return;
+
+    cloneWrap.innerHTML = "";
+    Array.prototype.forEach.call(source.children, function (child) {
+      var clone = child.cloneNode(true);
+      clone.setAttribute("data-bh-clients-clone", "true");
+      cloneWrap.appendChild(clone);
+    });
+  }
+
+  function buildLogoCard(logo) {
+    var card = document.createElement("div");
+    card.className = "bh-client-logo-card";
+    if (logo.scale) {
+      card.className += " bh-client-logo-card--" + logo.scale;
+    }
+    card.setAttribute("data-bh-client-logo", "true");
+
+    var img = document.createElement("img");
+    img.src = logo.src;
+    img.alt = logo.alt;
+    img.decoding = "async";
+    img.loading = "lazy";
+    img.className = "bh-client-logo-card__img";
+
+    card.appendChild(img);
+    return card;
+  }
+
+  function buildMarquee() {
+    var marquee = document.createElement("div");
+    marquee.className = "bh-clients-marquee";
+    marquee.setAttribute("data-bh-clients-marquee", "true");
+    marquee.setAttribute("aria-label", "Collaborator logos");
+
+    var viewport = document.createElement("div");
+    viewport.className = "bh-clients-marquee__viewport";
+
+    var track = document.createElement("div");
+    track.className = "bh-clients-marquee__track";
+
+    var source = document.createElement("div");
+    source.className = "bh-clients-marquee__track-source";
+    COLLABORATOR_LOGOS.forEach(function (logo) {
+      source.appendChild(buildLogoCard(logo));
+    });
+
+    var cloneWrap = document.createElement("div");
+    cloneWrap.className = "bh-clients-marquee__track-clone";
+    cloneWrap.setAttribute("aria-hidden", "true");
+
+    track.appendChild(source);
+    track.appendChild(cloneWrap);
+    viewport.appendChild(track);
+    marquee.appendChild(viewport);
+    syncClones(marquee);
+    return marquee;
+  }
+
+  /** Same motion language as Clients under Hero: translateY(-290px) scale(0.95) → rest. */
+  function updateReveal() {
+    var section = document.getElementById(SECTION_ID);
+    var panel = section && section.querySelector(".bh-collaborators__panel");
+    var services = getServices();
+    if (!section || !panel || !services) return;
+
+    var mainGap = 190;
+    try {
+      if (window.matchMedia("(max-width: 809.98px)").matches) mainGap = 50;
+      else if (window.matchMedia("(max-width: 1199.98px)").matches)
+        mainGap = 120;
+    } catch (e) {}
+
+    if (reduceMotion) {
+      panel.style.transform = "none";
+      section.style.marginBottom = -mainGap + "px";
+      return;
+    }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var servicesRect = services.getBoundingClientRect();
+    // 0 = still fully covered by Services box; 1 = fully revealed (Clients-like)
+    var start = vh * 0.92;
+    var end = vh * 0.28;
+    var progress = clamp((start - servicesRect.bottom) / (start - end), 0, 1);
+
+    var lift = window.matchMedia("(max-width: 809.98px)").matches ? 160 : 290;
+    var y = (1 - progress) * -lift;
+    var scale = 0.95 + progress * 0.05;
+    panel.style.transform =
+      "translate3d(0, " + y + "px, 0) scale(" + scale + ")";
+    // Keep Main gap cancelled and reclaim tuck space while lifting
+    section.style.marginBottom = -(mainGap + (1 - progress) * lift) + "px";
+  }
+
+  function bindScrollReveal() {
+    if (scrollBound) {
+      updateReveal();
+      return;
+    }
+    scrollBound = true;
+    reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        updateReveal();
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateReveal();
+  }
+
+  function ensurePanel(section) {
+    var panel = section.querySelector(".bh-collaborators__panel");
+    if (panel) return panel;
+
+    var inner = section.querySelector(".bh-collaborators__inner");
+    if (!inner) return null;
+
+    panel = document.createElement("div");
+    panel.className = "bh-collaborators__panel";
+    section.insertBefore(panel, inner);
+    panel.appendChild(inner);
+    return panel;
+  }
+
+  function ensureCollaborators() {
+    if (mutating) return;
+    mutating = true;
+    try {
+      var services = getServices();
+      if (!services || !services.parentNode) return;
+
+      var existing = document.getElementById(SECTION_ID);
+      if (existing) {
+        ensurePanel(existing);
+        var source = existing.querySelector(".bh-clients-marquee__track-source");
+        var logos = existing.querySelectorAll(
+          ".bh-clients-marquee__track-source [data-bh-client-logo]",
+        );
+        if (
+          !source ||
+          logos.length !== COLLABORATOR_LOGOS.length ||
+          !existing.querySelector('img[src*="collaborators/vogue.png"]') ||
+          !existing.querySelector(".bh-client-logo-card--lg")
+        ) {
+          var row = existing.querySelector(".bh-collaborators__logos");
+          if (row) {
+            row.innerHTML = "";
+            row.appendChild(buildMarquee());
+          }
+        } else {
+          syncClones(existing.querySelector(".bh-clients-marquee"));
+        }
+        // Always keep as the sibling immediately after Services - never inside it.
+        if (existing.previousElementSibling !== services) {
+          services.parentNode.insertBefore(existing, services.nextSibling);
+        }
+        bindScrollReveal();
+        return;
+      }
+
+      var section = document.createElement("section");
+      section.id = SECTION_ID;
+      section.className = "bh-collaborators";
+      section.setAttribute("data-bh-collaborators", "true");
+      section.setAttribute("aria-labelledby", "collaborators-title");
+      section.innerHTML =
+        '<div class="bh-collaborators__panel">' +
+        '<div class="bh-collaborators__inner">' +
+        '<div class="bh-collaborators__top">' +
+        '<p id="collaborators-title" class="bh-collaborators__label">' +
+        '<span class="bh-collaborators__label-icon" aria-hidden="true"></span>' +
+        "Collaborators" +
+        "</p>" +
+        "</div>" +
+        '<div class="bh-collaborators__logos bh-clients-logo-row"></div>' +
+        "</div>" +
+        "</div>";
+
+      var logosHost = section.querySelector(".bh-collaborators__logos");
+      logosHost.appendChild(buildMarquee());
+
+      services.parentNode.insertBefore(section, services.nextSibling);
+      bindScrollReveal();
+    } finally {
+      mutating = false;
+    }
+  }
+
+  function init() {
+    ensureCollaborators();
+    [600, 1800, 4000].forEach(function (ms) {
+      setTimeout(ensureCollaborators, ms);
+    });
+
+    if ("MutationObserver" in window && document.body) {
+      var timer = null;
+      var scheduling = false;
+      new MutationObserver(function (mutations) {
+        if (scheduling || mutating) return;
+        var relevant = mutations.some(function (m) {
+          if (
+            m.target &&
+            m.target.closest &&
+            (m.target.closest("#" + SECTION_ID) ||
+              m.target.closest("[data-bh-collaborators]"))
+          ) {
+            return false;
+          }
+          return true;
+        });
+        if (!relevant) return;
+        scheduling = true;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          scheduling = false;
+          ensureCollaborators();
         }, 200);
       }).observe(document.body, { childList: true, subtree: true });
     }
@@ -1145,7 +1440,7 @@
     '<div class="strategy-call__orb"></div>' +
     '<img class="strategy-call__portrait" src="assets/founder-strategy-cutout.png?v=2" alt="" loading="lazy" decoding="async" />' +
     '<div class="strategy-call__founder"><small>Founder:</small><strong>Saakshi Jadhav</strong></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--followers"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>35K+</strong><small>Followers</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--followers"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>45K+</strong><small>Followers</small></span></div>' +
     '<div class="strategy-call__metric strategy-call__metric--choice"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>People\'s</strong><small>Choice</small></span></div>' +
     '<div class="strategy-call__metric strategy-call__metric--community"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>Community</strong><small>Care</small></span></div>' +
     '<div class="strategy-call__metric strategy-call__metric--rating"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>5/5 Rated</strong><small>On Topmate</small></span></div>' +
@@ -1803,7 +2098,7 @@
     { label: "Packages", href: "#packages" },
   ];
 
-  /* Main top bar only — logo covers Home */
+  /* Main top bar only - logo covers Home */
   var TOP_NAV_ITEMS = [
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
@@ -1822,6 +2117,8 @@
       ["#about, section.about-section", "about"],
       ['section[data-framer-name="Pricing"]', "packages"],
       ["#cta-banner, section[data-framer-name='StrategyCTA']", "cta-banner"],
+      ["#strategy-call, section[data-framer-name='StrategyCall']", "strategy-call"],
+      ["#collaborators, [data-bh-collaborators]", "collaborators"],
     ];
     map.forEach(function (pair) {
       var el = document.querySelector(pair[0]);
@@ -1940,9 +2237,15 @@
         0,
         target.getBoundingClientRect().top + window.pageYOffset - offset,
       );
+      var reduceMotion = false;
+      try {
+        reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+      } catch (e) {}
       var useSmooth =
         !opts.instant &&
-        !opts.fromMenu &&
+        !reduceMotion &&
         "scrollBehavior" in document.documentElement.style;
       if (useSmooth) window.scrollTo({ top: y, behavior: "smooth" });
       else window.scrollTo(0, y);

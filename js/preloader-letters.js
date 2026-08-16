@@ -1,6 +1,7 @@
 /**
- * BrandHive Socials — single preloader.
- * Letters reveal one-by-one at a constant interval (no second / Framer loader).
+ * BrandHive Socials - single preloader.
+ * Letters reveal one-by-one, then hold until BrandHive content is ready
+ * (rebrand + custom sections) so no Framer template flash shows first.
  */
 (function () {
   "use strict";
@@ -20,14 +21,19 @@
   var HOLD_MS = 420;
   var EXIT_MS = 500;
   var TOTAL_MS = Math.round(
-    (START_DELAY + (TEXT.length - 1) * CHAR_STAGGER + CHAR_DURATION) * 1000
+    (START_DELAY + (TEXT.length - 1) * CHAR_STAGGER + CHAR_DURATION) * 1000,
   );
-  var DISMISS_MS = TOTAL_MS + HOLD_MS;
+  var LETTERS_DONE_MS = TOTAL_MS + HOLD_MS;
+  /** Absolute failsafe so the site never stays locked behind the overlay */
+  var FAILSAFE_MS = 5200;
 
   var started = false;
   var done = false;
+  var lettersDone = false;
   var overlayEl = null;
   var hidePoll = null;
+
+  var readyFlags = { rebrand: false, hydration: false };
 
   function ensureStyles() {
     if (document.getElementById("bh-preloader-anim")) return;
@@ -44,14 +50,14 @@
       "#bh-preloader .bh-preloader__text{",
       "position:relative;z-index:1;margin:0;",
       "width:min(92vw,1100px);text-align:center}",
-      /* Match hero BrandHive / Socials wordmark: Inter semi-bold */
+      /* Match hero BrandHive / Socials wordmark: Playfair Display */
       "#bh-preloader .bh-preloader__label{",
       "margin:0;",
-      "font-family:\"Inter\",\"Inter Placeholder\",sans-serif;",
+      'font-family:"Playfair Display",Georgia,"Times New Roman",serif;',
       "font-style:normal;",
       "font-weight:600;",
       "font-size:clamp(2.4rem,9.5vw,6rem);",
-      "letter-spacing:-0.06em;",
+      "letter-spacing:0.02em;",
       "line-height:0.94;",
       "color:#fff;",
       "text-align:center;",
@@ -85,7 +91,7 @@
 
   function hideFramerLoader() {
     var nodes = document.querySelectorAll(
-      ".framer-143iyx0-container, .framer-1lgjvo2-container, .bh-preloader-text"
+      ".framer-143iyx0-container, .framer-1lgjvo2-container, .bh-preloader-text",
     );
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].style.setProperty("display", "none", "important");
@@ -94,6 +100,33 @@
       nodes[i].style.setProperty("pointer-events", "none", "important");
     }
   }
+
+  function isContentReady() {
+    return (
+      window.__bhContentReady === true ||
+      (readyFlags.rebrand && readyFlags.hydration)
+    );
+  }
+
+  function markContentReady() {
+    if (window.__bhContentReady) {
+      tryDismiss();
+      return;
+    }
+    window.__bhContentReady = true;
+    document.documentElement.classList.add("bh-content-ready");
+    tryDismiss();
+  }
+
+  window.__bhMarkReady = function (flag) {
+    if (flag === "rebrand") readyFlags.rebrand = true;
+    else if (flag === "hydration") readyFlags.hydration = true;
+    else if (flag === "force") {
+      readyFlags.rebrand = true;
+      readyFlags.hydration = true;
+    }
+    if (readyFlags.rebrand && readyFlags.hydration) markContentReady();
+  };
 
   function buildLetters() {
     var html = '<span class="bh-preloader-line">';
@@ -122,7 +155,6 @@
       var delayMs = (START_DELAY + i * CHAR_STAGGER) * 1000;
       var durationMs = CHAR_DURATION * 1000;
 
-      // Linear opacity + short rise = constant one-by-one cadence
       if (el.animate) {
         el.animate(
           [
@@ -134,7 +166,7 @@
             delay: delayMs,
             easing: "linear",
             fill: "forwards",
-          }
+          },
         );
       } else {
         el.style.transition =
@@ -164,6 +196,7 @@
     }
     document.documentElement.classList.remove("bh-preloader-playing");
     document.documentElement.classList.add("bh-preloader-done");
+    document.documentElement.classList.add("bh-content-ready");
     hideFramerLoader();
 
     var overlay = overlayEl || document.getElementById("bh-preloader");
@@ -174,6 +207,13 @@
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       overlayEl = null;
     }, EXIT_MS);
+  }
+
+  function tryDismiss() {
+    if (done) return;
+    if (!lettersDone) return;
+    if (!isContentReady()) return;
+    dismiss();
   }
 
   function start() {
@@ -208,7 +248,16 @@
     void overlay.offsetWidth;
 
     animateLetters(overlay);
-    window.setTimeout(dismiss, DISMISS_MS);
+    window.setTimeout(function () {
+      lettersDone = true;
+      tryDismiss();
+    }, LETTERS_DONE_MS);
+
+    // Failsafe: never block the site forever
+    window.setTimeout(function () {
+      lettersDone = true;
+      window.__bhMarkReady("force");
+    }, FAILSAFE_MS);
   }
 
   function waitForBody() {
@@ -240,8 +289,5 @@
   window.addEventListener("load", function () {
     if (!started) start();
     hideFramerLoader();
-    window.setTimeout(function () {
-      if (!done) dismiss();
-    }, DISMISS_MS + 800);
   });
 })();

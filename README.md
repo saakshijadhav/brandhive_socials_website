@@ -1,6 +1,6 @@
 # BrandHive Socials
 
-The official website for **BrandHive** — a studio offering web design, branding, and digital growth services.
+The official website for **BrandHive** - a studio offering web design, branding, and digital growth services.
 
 It's a static website (plain HTML, CSS, and JavaScript) with no build tools or installation required.
 
@@ -25,4 +25,4 @@ Then visit the URL it gives you (usually `http://localhost:3000`).
 
 ## Notes
 
-- Do not edit `framer-components.css` or `framer-motion-animation-engine.js` directly — these are auto-generated. Make custom changes in `brandhive.css` and `brandhive.js` instead.
+- Do not edit `framer-components.css` or `framer-motion-animation-engine.js` directly - these are auto-generated. Make custom changes in `brandhive.css` and `brandhive.js` instead.

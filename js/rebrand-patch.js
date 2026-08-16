@@ -15,9 +15,9 @@
   var BRAND = "BrandHive Socials";
   var SITE_ORIGIN = "https://brandhivesocials.com";
   var DESIRED_TITLE =
-    "BrandHive Socials — LinkedIn Personal Branding for Founders";
+    "BrandHive Socials - LinkedIn Personal Branding for Founders";
   var META_DESCRIPTION =
-    "BrandHive Socials builds LinkedIn presence for founders and high-impact leaders — the profile, the language, the network, and the momentum that turns a page into a business asset.";
+    "BrandHive Socials builds LinkedIn presence for founders and high-impact leaders - the profile, the language, the network, and the momentum that turns a page into a business asset.";
   var OG_IMAGE = SITE_ORIGIN + "/assets/og/brandhive-socials-og.jpg";
   var FOOTER_COPYRIGHT = "© 2026 BrandHive Socials. All rights reserved.";
   var FOOTER_HIRE_EMAIL = "saakshi@brandhivesocials.com";
@@ -54,7 +54,7 @@
     },
     {
       q: "What's the minimum time commitment?",
-      a: "Three months! That's the runway a personal brand actually needs, enough time to build the strategy properly, get the content running, and let the outreach start compounding.",
+      a: "Three months! That's the runway a personal brand actually needs, enough time to build the strategy, get the content running, and let the outreach start compounding.",
     },
     {
       q: "Is Sales Navigator included, or do I pay extra?",
@@ -136,37 +136,40 @@
   var PROJECT_CARDS = [
     {
       name: "Oleg E.H. Büller",
-      tags: ["Founder Storytelling", "Brand Building"],
-      description:
-        "Turned purpose-led beauty into a community-driven brand through indē wild.",
-      meta: "indē wild · #PostforChange · 6.6K+ followers",
+      tags: ["Co-founder at indē wild"],
+      description: "Scaled brand to $12 Million ARR",
+      meta: "",
       image: "assets/images/work/oleg-eh-buller.png",
+      linkedin: "https://www.linkedin.com/in/oleg-e-h-b%C3%BCller/",
     },
     {
       name: "Divyanshu Damani",
-      tags: ["Creator Economy", "AI"],
-      description:
-        "Built platforms helping creators monetize, grow, and build sustainable businesses.",
-      meta: "TagMango · Y Combinator · $100M+ creator earnings",
+      tags: ["Co-Founder TagMango & AI Fiesta"],
+      description: "$100mil+ in creator earnings | YC Top 100 Companies",
+      meta: "",
       image: "assets/images/work/divyanshu-damani.png",
+      linkedin: "https://www.linkedin.com/in/divyanshudamani/",
     },
     {
-      name: "Shripat Jagirdar",
-      tags: ["Sustainability", "Product Innovation"],
+      name: "Manish Shara",
+      tags: ["Co-founder & CEO ZET"],
       description:
-        "Making sustainable materials more accessible to modern fashion and home brands.",
-      meta: "Weaving Vibes · Eco-Luxury · 11.9K+ followers",
-      image: "assets/images/work/shripat-jagirdar.png",
+        "Raised $13M | India’s largest FD-backed Credit Card | Helping 10Cr+ Indians build a 750+ Credit Score",
+      meta: "",
+      image: "assets/images/work/manish-shara.png",
+      linkedin: "https://www.linkedin.com/in/manishshara/",
     },
     {
       name: "Arnav Kishore",
-      tags: ["Entrepreneurship", "Consumer Tech"],
+      tags: ["Co-Founder & CEO | Fire-Boltt"],
       description:
-        "Built Fire-Boltt into a major Indian wearable technology and smartwatch brand.",
-      meta: "Fire-Boltt · Forbes 30 Under 30 Asia · 21.7K+ followers",
+        "Forbes 30 Under 30 Asia | Entrepreneur India Award 2024 | Building India’s No.1 Smartwatch Brand",
+      meta: "",
       image: "assets/images/work/arnav-kishore.png",
+      linkedin: "https://www.linkedin.com/in/arnavkishore/",
     },
   ];
+  var WORK_GRID_REV = "work-v4-copy";
   // Back-compat aliases used by older helpers
   PROJECT_CARDS.forEach(function (card) {
     card.title = card.name;
@@ -184,12 +187,14 @@
     card2Title: "Client satisfaction rate",
   };
   var HERO_COPY = {
+    philosophy: "THE PHILOSOPHY.",
     quote:
       "\u201CPeople do not buy goods and services. They buy relations, stories and magic.\u201D",
     body1:
       "That is what we build. Brandhive Socials exists for a narrow kind of client, one whose name should carry as much weight as their work. We do not run generic content mills.",
     body2:
       "We build a single, considered presence: the profile, the language, the network, and the quiet momentum that turns a LinkedIn page into a business asset.",
+    tagline: "WE BUILD PRESENCE. WE BUILD IMPACT.",
   };
 
   function normalizeCopyright(value) {
@@ -313,8 +318,11 @@
       // Compact brand so quote/body stay readable and bg video remains visible.
       hi = Math.min(hi, Math.floor(available / 7.2), 40);
     } else if (tablet) {
-      // iPad / tablet: keep brand subordinate to the lightbulb composition.
-      hi = Math.min(hi, Math.floor(available / 8.5), 56);
+      // iPad / tablet: match mobile visibility (compact stack, not desktop scale).
+      hi = Math.min(hi, Math.floor(available / 7.0), 46);
+    } else {
+      // Desktop 55/45: BrandHive Socials wordmark size.
+      hi = Math.min(hi, Math.floor(available / 4.5), 112);
     }
     var best = lo;
 
@@ -402,7 +410,10 @@
           });
 
         var company = content.querySelector(".framer-1spzsp8");
-        if (company) {
+        var bottom = content.querySelector(".framer-hsxobt");
+        if (!company || !bottom) return;
+        var leftCol = content.querySelector(".framer-13u7xh5") || company;
+
           var brand = company.querySelector(".bh-hero-brand");
           if (!brand) {
             brand = document.createElement("div");
@@ -417,13 +428,16 @@
               '<p class="bh-hero-brand__word">Socials</p>';
           }
           ensureHeroBrandFit(brand);
+
+        var tagline = company.querySelector(".bh-hero-tagline");
+        if (!tagline) {
+          tagline = document.createElement("p");
+          tagline.className = "bh-hero-tagline";
+          brand.insertAdjacentElement("afterend", tagline);
         }
+        tagline.textContent = HERO_COPY.tagline;
 
-        // Supporting copy lives in the right column (Bottom), above the card.
-        var bottom = content.querySelector(".framer-hsxobt");
-        if (!bottom) return;
-
-        // Keep a single copy block as the first child of the right column.
+        // Right column: philosophy label + quote + supporting copy.
         content.querySelectorAll(".bh-hero-copy").forEach(function (stale) {
           if (stale.parentElement !== bottom) stale.remove();
         });
@@ -432,19 +446,90 @@
         if (!copy) {
           copy = document.createElement("div");
           copy.className = "bh-hero-copy";
-          copy.innerHTML =
-            '<p class="bh-hero-copy__quote"></p>' +
-            '<p class="bh-hero-copy__body"></p>' +
-            '<p class="bh-hero-copy__body"></p>';
           bottom.insertBefore(copy, bottom.firstChild);
         } else if (copy !== bottom.firstElementChild) {
           bottom.insertBefore(copy, bottom.firstChild);
         }
 
-        var parts = copy.querySelectorAll("p");
-        if (parts[0]) parts[0].textContent = HERO_COPY.quote;
-        if (parts[1]) parts[1].textContent = HERO_COPY.body1;
-        if (parts[2]) parts[2].textContent = HERO_COPY.body2;
+        var intro = copy.querySelector(".bh-hero-copy__intro");
+        if (!intro) {
+          intro = document.createElement("div");
+          intro.className = "bh-hero-copy__intro";
+          copy.insertBefore(intro, copy.firstChild);
+        }
+
+        var label = intro.querySelector(".bh-hero-copy__label");
+        if (!label) {
+          label = document.createElement("p");
+          label.className = "bh-hero-copy__label";
+          intro.insertBefore(label, intro.firstChild);
+        }
+        label.textContent = HERO_COPY.philosophy;
+
+        var quote = intro.querySelector(".bh-hero-copy__quote");
+        if (!quote) {
+          quote = copy.querySelector(".bh-hero-copy__quote");
+          if (quote) {
+            intro.appendChild(quote);
+          } else {
+            quote = document.createElement("p");
+            quote.className = "bh-hero-copy__quote";
+            intro.appendChild(quote);
+          }
+        }
+        quote.className = "bh-hero-copy__quote";
+        quote.textContent = HERO_COPY.quote;
+
+        var bodies = copy.querySelectorAll(":scope > .bh-hero-copy__body");
+        if (bodies.length < 2) {
+          copy.querySelectorAll(".bh-hero-copy__body").forEach(function (el) {
+            if (el.parentElement !== copy) copy.appendChild(el);
+          });
+          bodies = copy.querySelectorAll(":scope > .bh-hero-copy__body");
+        }
+        while (bodies.length < 2) {
+          var bodyEl = document.createElement("p");
+          bodyEl.className = "bh-hero-copy__body";
+          copy.appendChild(bodyEl);
+          bodies = copy.querySelectorAll(":scope > .bh-hero-copy__body");
+        }
+        bodies[0].textContent = HERO_COPY.body1;
+        bodies[1].textContent = HERO_COPY.body2;
+
+        // Desktop: founder stays in left column under brand.
+        // Mobile/tablet: founder goes to the bottom of the hero stack so it
+        // doesn't sit between tagline and philosophy/copy.
+        var founderWrap =
+          bottom.querySelector(":scope > .framer-1vjzos2-container") ||
+          bottom.querySelector(":scope > .ssr-variant") ||
+          content.querySelector(".framer-13u7xh5 > .framer-1vjzos2-container") ||
+          content.querySelector(".framer-13u7xh5 > .ssr-variant") ||
+          content.querySelector(":scope > .framer-1vjzos2-container") ||
+          content.querySelector(":scope > .ssr-variant");
+        if (!founderWrap) {
+          var card = content.querySelector(".framer-vAymd");
+          if (card) {
+            founderWrap =
+              card.closest(".framer-1vjzos2-container") ||
+              card.closest(".ssr-variant") ||
+              card.parentElement;
+          }
+        }
+        if (founderWrap) {
+          var stackNarrow =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(max-width: 1199.98px)").matches;
+          if (stackNarrow) {
+            if (
+              founderWrap.parentElement !== content ||
+              content.lastElementChild !== founderWrap
+            ) {
+              content.appendChild(founderWrap);
+            }
+          } else if (leftCol && founderWrap.parentElement !== leftCol) {
+            leftCol.appendChild(founderWrap);
+          }
+        }
       });
   }
 
@@ -481,6 +566,17 @@
     ) {
       brandP.textContent = "BrandHive";
     }
+
+    brandP.style.setProperty(
+      "font-family",
+      '"Playfair Display", Georgia, "Times New Roman", serif',
+      "important",
+    );
+    brandP.style.setProperty(
+      "--framer-font-family",
+      '"Playfair Display", Georgia, "Times New Roman", serif',
+      "important",
+    );
 
     svg.style.overflow = "visible";
     var fo = svg.querySelector("foreignObject");
@@ -544,6 +640,16 @@
       if (text) {
         text.style.setProperty("font-size", fontSize, "important");
         text.style.setProperty("--framer-font-size", fontSize, "important");
+        text.style.setProperty(
+          "font-family",
+          '"Playfair Display", Georgia, "Times New Roman", serif',
+          "important",
+        );
+        text.style.setProperty(
+          "--framer-font-family",
+          '"Playfair Display", Georgia, "Times New Roman", serif',
+          "important",
+        );
         text.style.setProperty("text-align", "right", "important");
         text.style.setProperty("white-space", "nowrap", "important");
       }
@@ -892,14 +998,19 @@
         );
       })
       .join("");
+    var metaHtml = card.meta
+      ? '<p class="bh-work-card__meta">' + escapeWorkHtml(card.meta) + "</p>"
+      : "";
     return (
-      '<article class="bh-work-card" data-bh-work-index="' +
+      '<a class="bh-work-card" href="' +
+      escapeWorkHtml(card.linkedin) +
+      '" target="_blank" rel="noopener noreferrer" data-bh-work-index="' +
       index +
       '" data-bh-work-name="' +
       escapeWorkHtml(card.name) +
       '" aria-label="' +
       escapeWorkHtml(card.name) +
-      '">' +
+      ' - LinkedIn">' +
       '<div class="bh-work-card__media">' +
       '<img src="' +
       escapeWorkHtml(card.image) +
@@ -919,11 +1030,9 @@
       '<p class="bh-work-card__desc">' +
       escapeWorkHtml(card.description) +
       "</p>" +
-      '<p class="bh-work-card__meta">' +
-      escapeWorkHtml(card.meta) +
-      "</p>" +
+      metaHtml +
       "</div>" +
-      "</article>"
+      "</a>"
     );
   }
 
@@ -932,8 +1041,8 @@
     if (cursor) {
       if (
         !cursor.querySelector(".bh-work-cursor__plate") ||
-        cursor.querySelector(".bh-work-cursor__kicker") ||
-        cursor.querySelector(".bh-work-cursor__cta")
+        !cursor.querySelector(".bh-work-cursor__cta") ||
+        cursor.querySelector(".bh-work-cursor__kicker")
       ) {
         cursor.remove();
         cursor = null;
@@ -949,6 +1058,7 @@
       '<div class="bh-work-cursor__dot"></div>' +
       '<div class="bh-work-cursor__plate">' +
       '<span class="bh-work-cursor__name"></span>' +
+      '<span class="bh-work-cursor__cta">LinkedIn</span>' +
       "</div>";
     document.body.appendChild(cursor);
     return cursor;
@@ -1041,9 +1151,9 @@
           event.clientX,
           event.clientY,
         );
-      },
-      { passive: true },
-    );
+        },
+        { passive: true },
+      );
 
     document.addEventListener(
       "pointerdown",
@@ -1093,7 +1203,7 @@
       sync();
       if (fine.addEventListener) fine.addEventListener("change", sync);
       else if (fine.addListener) fine.addListener(sync);
-    } else {
+      } else {
       document.documentElement.classList.add("bh-work-cursor-enabled");
     }
   }
@@ -1142,9 +1252,10 @@
     if (existing) {
       var cards = existing.querySelectorAll(".bh-work-card");
       var needsRebuild =
+        existing.getAttribute("data-bh-work-rev") !== WORK_GRID_REV ||
         cards.length !== PROJECT_CARDS.length ||
         !!existing.querySelector(".bh-work-card__category") ||
-        !!existing.querySelector("a.bh-work-card");
+        !existing.querySelector("a.bh-work-card[href]");
       if (!needsRebuild) {
         initWorkCardReveal(existing);
         return existing;
@@ -1172,6 +1283,7 @@
     var grid = document.createElement("div");
     grid.className = "bh-work-grid";
     grid.setAttribute("data-bh-work-grid", "true");
+    grid.setAttribute("data-bh-work-rev", WORK_GRID_REV);
     grid.innerHTML = PROJECT_CARDS.map(buildWorkCardHtml).join("");
 
     var top = section.querySelector('[data-framer-name="Top"]');
@@ -1272,7 +1384,7 @@
       if (/50\+|LinkedIn branding|projects that help/i.test(p.textContent)) {
         p.textContent = WHY_CHOOSE.card1Desc;
       }
-    });
+      });
   }
 
   function isInsidePreloader(node) {
@@ -1385,7 +1497,7 @@
       }
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");
-    });
+      });
   }
 
   function fixAttributes(root) {
@@ -1405,48 +1517,21 @@
 
   function dismissStuckPreloader() {
     if (window.__bhPreloaderDone) return;
+    if (typeof window.__bhMarkReady === "function") {
+      window.__bhMarkReady("force");
+      return;
+    }
     var owned = document.getElementById("bh-preloader");
     if (owned) {
       owned.classList.add("bh-preloader-exit");
       owned.style.pointerEvents = "none";
       window.__bhPreloaderDone = true;
       document.documentElement.classList.add("bh-preloader-done");
+      document.documentElement.classList.add("bh-content-ready");
       setTimeout(function () {
         if (owned.parentNode) owned.parentNode.removeChild(owned);
       }, 400);
-      return;
     }
-
-    var overlay =
-      document.querySelector(".framer-1lgjvo2-container") ||
-      document.querySelector(".framer-1b4e3p4") ||
-      document.querySelector('[data-framer-appear-id="1b4e3p4"]');
-    if (!overlay) return;
-
-    var shell = null;
-    var node = overlay;
-    for (var i = 0; i < 6 && node; i++) {
-      try {
-        var style = window.getComputedStyle(node);
-        if (
-          style.position === "fixed" &&
-          (parseInt(style.zIndex, 10) >= 1000 || style.zIndex === "9999")
-        ) {
-          shell = node;
-          break;
-        }
-      } catch (e) {}
-      node = node.parentElement;
-    }
-    if (!shell) shell = overlay.parentElement && overlay.parentElement.parentElement;
-    if (!shell) return;
-
-    shell.style.opacity = "0";
-    shell.style.pointerEvents = "none";
-    shell.style.visibility = "hidden";
-    setTimeout(function () {
-      if (shell && shell.parentNode) shell.parentNode.removeChild(shell);
-    }, 400);
   }
 
   function normalizeCtaLabel(text) {
@@ -1713,6 +1798,9 @@
     stripOtherPageLinks();
     hardenExternalLinks();
     fixFooterNavigation();
+    if (typeof window.__bhMarkReady === "function") {
+      window.__bhMarkReady("rebrand");
+    }
   }
 
   var scheduled = null;
@@ -1833,29 +1921,30 @@
     function boot() {
       if (booted) return;
       booted = true;
-      applyAll();
-      observe();
+    applyAll();
+    observe();
       ensureHeroVideoPlayback();
-      var titleEl = document.querySelector("title");
-      if (titleEl) {
-        new MutationObserver(fixTitle).observe(titleEl, {
-          childList: true,
-          characterData: true,
-          subtree: true,
-        });
-      }
-      // Light follow-ups after hydration.
-      [2000, 5000].forEach(function (delay) {
-        setTimeout(applyAll, delay);
+    var titleEl = document.querySelector("title");
+    if (titleEl) {
+      new MutationObserver(fixTitle).observe(titleEl, {
+        childList: true,
+        characterData: true,
+        subtree: true,
       });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () {
-          fixFooterLogo();
-        });
-      }
-      window.addEventListener("resize", function () {
+    }
+      // Light follow-ups after hydration.
+    [2000, 5000].forEach(function (delay) {
+      setTimeout(applyAll, delay);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
         fixFooterLogo();
       });
+    }
+    window.addEventListener("resize", function () {
+      fixFooterLogo();
+      fixHeroCustomCopy();
+    });
     }
 
     // Defer DOM patches until after Framer hydration to avoid React #418/#423.

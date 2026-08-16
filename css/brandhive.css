@@ -4,7 +4,21 @@
  * Load after framer-components.css. Do not reorder sections.
  * ========================================================================== */
 
-/* Preloader: owned overlay — letter stagger (keyframes also injected by JS) */
+/* Remove Framer’s fixed bottom-of-viewport blur (content scrolled under it). */
+.framer-8QVl3 .framer-1apphqj-container,
+.framer-1apphqj-container {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+/* Empty Lenis stylesheet host (JS never loaded) */
+.framer-1d6yrj5-container {
+  display: none !important;
+}
+
+/* Preloader: owned overlay - letter stagger (keyframes also injected by JS) */
 .bh-preloader,
 #bh-preloader {
   position: fixed;
@@ -17,13 +31,13 @@
   background: var(--token-88d5059b-bc5d-4e0a-ad79-b21e9a2c4948, #0a0a0a);
 }
 
-/* Match hero BrandHive / Socials wordmark: Inter semi-bold */
+/* Match hero BrandHive / Socials wordmark: Playfair Display */
 #bh-preloader .bh-preloader__label {
-  font-family: "Inter", "Inter Placeholder", sans-serif;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-style: normal;
   font-weight: 600;
   font-size: clamp(2.4rem, 9.5vw, 6rem);
-  letter-spacing: -0.06em;
+  letter-spacing: 0.02em;
   line-height: 0.94;
   color: #fff;
   text-align: center;
@@ -52,7 +66,17 @@
   pointer-events: none !important;
 }
 
-/* Hide Framer's SSR/hydrated loader — we own the intro */
+html.bh-preloader-playing:not(.bh-content-ready) #main,
+html.bh-preloader-playing:not(.bh-content-ready) [data-framer-hydrate-v2] {
+  visibility: hidden !important;
+}
+
+html.bh-content-ready #main,
+html.bh-content-ready [data-framer-hydrate-v2] {
+  visibility: visible !important;
+}
+
+/* Hide Framer's SSR/hydrated loader - we own the intro */
 .framer-143iyx0-container,
 .framer-1lgjvo2-container,
 html.bh-preloader-playing .framer-143iyx0-container,
@@ -69,6 +93,7 @@ html.bh-preloader-done .framer-1lgjvo2-container {
 /* Prevent accidental horizontal scroll from zoom/transforms on mobile. */
 html,
 body {
+  overflow-x: hidden; /* Safari fallback */
   overflow-x: clip;
   max-width: 100%;
 }
@@ -80,6 +105,12 @@ body {
 html {
   scroll-padding-top: 96px;
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Remove decorative year / range copyright badges; footer keeps its own line.
@@ -123,9 +154,11 @@ a[href*="/legal/"] {
   display: none !important;
 }
 
-/* Hide Framer Blog SSR — site has no blog section */
+/* Hide Framer Blog SSR - site has no blog section */
 section[data-framer-name="Blog"],
-.framer-uorurm[data-framer-name="Blog"] {
+.framer-uorurm[data-framer-name="Blog"],
+a[href*="./blog/"],
+a[href*="/blog/"] {
   display: none !important;
 }
 
@@ -159,9 +192,10 @@ section[data-framer-name="Hero"] .framer-1spzsp8 > .framer-gxz29i {
 }
 
 /*
-  Hero 60/40 layout (desktop):
-  left  = BrandHive Socials only
-  right = supporting copy + founder card
+  Hero editorial layout (desktop):
+  left  = BrandHive Socials + tagline + founder card  (55%)
+  right = philosophy + quote + supporting copy       (45%)
+  Monochrome luxury: typography + spacing only (no accent colors).
 */
 section[data-framer-name="Hero"] .framer-1kxwov3,
 section[data-framer-name="Hero"] .framer-n6szvs,
@@ -171,32 +205,39 @@ section[data-framer-name="Hero"] .framer-19j2lei {
 
 section[data-framer-name="Hero"] .framer-1kxwov3 {
   display: grid !important;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr) !important;
   grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
   justify-items: stretch;
-  column-gap: clamp(28px, 3.5vw, 56px);
+  /* Tighter center gutter so columns feel connected */
+  column-gap: clamp(28px, 3.2vw, 48px);
   row-gap: 0;
   width: 100% !important;
   max-width: none !important;
   height: 100% !important;
   place-content: stretch !important;
+  position: relative;
+  box-sizing: border-box !important;
 }
 
 section[data-framer-name="Hero"] .framer-13u7xh5 {
   grid-column: 1;
   grid-row: 1;
   display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
   justify-content: flex-start !important;
-  place-content: center flex-start !important;
+  place-content: flex-start flex-start !important;
   width: 100% !important;
+  max-width: 100% !important;
   height: 100% !important;
+  min-width: 0 !important;
   min-height: 0 !important;
   gap: 0 !important;
-  padding: 0 !important;
+  /* Small outer left inset */
+  padding: 0 0 clamp(8px, 1.5vh, 16px) clamp(12px, 1.8vw, 24px) !important;
   overflow: visible !important;
+  box-sizing: border-box !important;
 }
 
 section[data-framer-name="Hero"] .framer-1spzsp8 {
@@ -204,13 +245,17 @@ section[data-framer-name="Hero"] .framer-1spzsp8 {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
   width: 100% !important;
-  max-width: none !important;
-  height: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
   min-height: 0 !important;
   padding: 0 !important;
+  margin-top: clamp(-8px, -1vh, 0) !important;
   overflow: visible !important;
+  gap: 0 !important;
+  flex: 0 0 auto;
   container-type: inline-size;
   container-name: hero-brand;
 }
@@ -221,7 +266,7 @@ section[data-framer-name="Hero"] .bh-hero-brand {
   display: flex !important;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
   max-width: 100%;
   text-align: left;
@@ -231,96 +276,193 @@ section[data-framer-name="Hero"] .bh-hero-brand {
 section[data-framer-name="Hero"] .bh-hero-brand__word {
   margin: 0 !important;
   color: #fff !important;
-  font-family: "Inter", "Inter Placeholder", sans-serif !important;
-  font-size: clamp(42px, 18cqi, 132px) !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.06em !important;
-  line-height: 0.94 !important;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+  /* Slightly larger brand presence */
+  font-size: clamp(52px, 13.4cqi, 112px) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 0.9 !important;
   white-space: nowrap !important;
   text-align: left !important;
   display: block;
   width: max-content;
-  max-width: none;
+  max-width: 100%;
 }
 
 section[data-framer-name="Hero"] .bh-hero-brand__word + .bh-hero-brand__word {
-  margin-top: 0 !important;
+  margin-top: 0.02em !important;
 }
 
-/* Right column: copy on top, card below */
+/* Tagline: quiet luxury under the wordmark */
+section[data-framer-name="Hero"] .bh-hero-tagline {
+  position: relative;
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  padding-top: clamp(16px, 1.7vw, 22px);
+  border-top: none;
+  max-width: min(100%, 36rem);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "Jost", "Inter", sans-serif;
+  font-size: clamp(11px, 0.9vw, 12.5px);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+section[data-framer-name="Hero"] .bh-hero-tagline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(36px, 4vw, 56px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Right 45%: balanced inset - small right edge padding, modest top */
 section[data-framer-name="Hero"] .framer-hsxobt {
   grid-column: 2;
   grid-row: 1;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
-  place-content: space-between stretch !important;
+  justify-content: flex-start !important;
+  place-content: flex-start stretch !important;
   align-items: stretch !important;
   align-self: stretch !important;
   width: 100% !important;
-  max-width: none !important;
+  max-width: 100% !important;
   height: 100% !important;
+  min-width: 0 !important;
   min-height: 0 !important;
-  gap: clamp(20px, 2.2vw, 32px) !important;
-  padding: 0 !important;
+  gap: 0 !important;
+  padding: clamp(28px, 4.5vh, 52px) clamp(12px, 1.8vw, 24px) 0 clamp(4px, 0.8vw, 12px) !important;
   overflow: visible !important;
+  box-sizing: border-box !important;
 }
 
 section[data-framer-name="Hero"] .bh-hero-copy {
-  width: min(100%, 520px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
   max-width: 100%;
-  margin: 0 0 0 auto;
-  padding-top: clamp(4px, 0.8vw, 12px);
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
   color: rgba(255, 255, 255, 0.9);
   z-index: 2;
   flex: 0 0 auto;
-  align-self: flex-end;
+  align-self: stretch;
   text-align: left;
+  box-sizing: border-box;
 }
 
 section[data-framer-name="Hero"] .bh-hero-copy__quote,
 section[data-framer-name="Hero"] .bh-hero-copy__body {
   margin: 0;
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: auto;
+  flex: 0 0 auto;
+}
+
+section[data-framer-name="Hero"] .bh-hero-copy__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 1.25vw, 18px);
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+section[data-framer-name="Hero"] .bh-hero-copy__label {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "Jost", "Inter", sans-serif;
+  font-size: clamp(10.5px, 0.78vw, 12px);
+  font-style: normal;
+  font-weight: 400;
+  font-variant: all-small-caps;
+  font-feature-settings: "smcp" 1, "c2sc" 1;
+  letter-spacing: 0.38em;
+  line-height: 1.2;
+  text-transform: none;
+  text-align: left;
+  white-space: nowrap;
+}
+
+section[data-framer-name="Hero"] .bh-hero-copy__quote {
+  position: relative;
+  width: 100%;
+  color: #fff;
+  font-family: "Playfair Display", "Times New Roman", Georgia, serif;
+  font-size: clamp(22px, 2.05vw, 32px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  padding-bottom: clamp(16px, 1.7vw, 24px);
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+section[data-framer-name="Hero"] .bh-hero-copy__quote::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(32px, 3.6vw, 48px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+section[data-framer-name="Hero"] .bh-hero-copy__body {
+  width: 100%;
+  margin-top: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: "Jost", "Inter", sans-serif;
+  font-size: clamp(14px, 1.15vw, 16.5px);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.7;
+  max-width: 100%;
   text-align: justify;
   text-justify: inter-word;
-  text-wrap: pretty;
   hyphens: auto;
 }
 
-/* Image 1: editorial italic serif quote */
-section[data-framer-name="Hero"] .bh-hero-copy__quote {
-  color: #fff;
-  font-family: "Playfair Display", "Times New Roman", Georgia, serif;
-  font-size: clamp(22px, 1.85vw, 32px);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.28;
-}
-
-/* Image 1: clean light geometric sans body + Image 2 spacing */
-section[data-framer-name="Hero"] .bh-hero-copy__body {
-  margin-top: clamp(22px, 2vw, 30px);
-  color: rgba(255, 255, 255, 0.72);
-  font-family: "Inter", "Inter Placeholder", sans-serif;
-  font-size: clamp(14px, 1.05vw, 16.5px);
-  font-weight: 300;
-  letter-spacing: 0.01em;
-  line-height: 1.65;
+/* Intentional space between quote and body - not cramped, not sparse */
+section[data-framer-name="Hero"] .bh-hero-copy > .bh-hero-copy__body:first-of-type {
+  margin-top: clamp(28px, 3.2vw, 44px);
 }
 
 section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
-  margin-top: clamp(16px, 1.4vw, 22px);
+  margin-top: clamp(16px, 1.5vw, 22px);
+  padding-top: 0;
+  border-top: none;
 }
 
-/* Founder card: right-aligned, text left + CTA right */
+/* Founder card: a little more air above it */
+section[data-framer-name="Hero"] .framer-13u7xh5 > .ssr-variant,
+section[data-framer-name="Hero"] .framer-13u7xh5 > .framer-1vjzos2-container {
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: auto 0 0 !important;
+  padding-top: clamp(72px, 11vh, 132px) !important;
+  align-self: flex-start !important;
+  flex: 0 0 auto;
+}
+
 section[data-framer-name="Hero"] .framer-hsxobt > .ssr-variant,
 section[data-framer-name="Hero"] .framer-hsxobt > .framer-1vjzos2-container,
 section[data-framer-name="Hero"] .framer-1vjzos2-container {
-  width: min(340px, 100%) !important;
+  width: fit-content !important;
   max-width: 100% !important;
-  margin: auto 0 0 auto !important;
-  align-self: flex-end !important;
+  margin: 0 !important;
+  align-self: flex-start !important;
   flex: 0 0 auto;
 }
 
@@ -330,7 +472,7 @@ section[data-framer-name="Hero"] .framer-vAymd.framer-1wwdfxz {
   max-width: 340px !important;
   display: flex !important;
   height: auto !important;
-  margin-left: auto !important;
+  margin-left: 0 !important;
 }
 
 section[data-framer-name="Hero"] .framer-vAymd .framer-f4gtfg {
@@ -341,9 +483,9 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-f4gtfg {
   flex: none !important;
   width: 100% !important;
   padding: 18px 16px 18px 20px !important;
-  border-radius: 18px !important;
+  border-radius: 16px !important;
   background-color: #fff !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
 }
 
 /* Text stack: FOUNDER → Name → Company */
@@ -385,6 +527,7 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-7iz30i::after {
 section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Role"] .framer-text,
 section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Company"] .framer-text,
 section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Name"] .framer-text {
+  font-family: "Jost", "Inter", sans-serif !important;
   text-align: left !important;
   --framer-text-alignment: left !important;
 }
@@ -432,14 +575,14 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
   padding: 10px 12px 10px 14px !important;
 }
 
-/* Tablet + mobile: stack brand → copy → card */
+/* Tablet + mobile: stack brand → tagline → quote/copy → founder (bottom) */
 @media (max-width: 1199.98px) {
   section[data-framer-name="Hero"] .framer-1kxwov3 {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
-    gap: clamp(22px, 4vw, 32px) !important;
+    gap: clamp(28px, 5vw, 40px) !important;
     height: auto !important;
     min-height: 0 !important;
   }
@@ -453,8 +596,11 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
   }
 
   section[data-framer-name="Hero"] .framer-13u7xh5 {
+    order: 1;
     align-items: flex-start !important;
     justify-content: flex-start !important;
+    gap: clamp(18px, 3.5vw, 28px) !important;
+    padding: 0 !important;
   }
 
   section[data-framer-name="Hero"] .framer-1spzsp8 {
@@ -465,205 +611,201 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
   }
 
   section[data-framer-name="Hero"] .framer-hsxobt {
-    gap: 20px !important;
+    order: 2;
+    gap: 0 !important;
     justify-content: flex-start !important;
     place-content: flex-start stretch !important;
     align-items: stretch !important;
+    padding: 0 !important;
+  }
+
+  /* Founder card always last on stacked layouts */
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .framer-1vjzos2-container {
+    order: 3;
+    margin-top: clamp(8px, 2vw, 16px) !important;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy {
+    width: 100%;
+    max-width: min(100%, 40rem);
+    height: auto;
+    margin: 0;
+    align-self: flex-start;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: clamp(18px, 3vw, 26px);
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy > .bh-hero-copy__body:first-of-type {
+    margin-top: 0;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
+    margin-top: 0;
+  }
+
+  section[data-framer-name="Hero"] .framer-13u7xh5 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-13u7xh5 > .framer-1vjzos2-container,
+  section[data-framer-name="Hero"] .framer-hsxobt > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-hsxobt > .framer-1vjzos2-container,
+  section[data-framer-name="Hero"] .framer-1vjzos2-container {
+    margin: 0 !important;
+    padding-top: 0 !important;
+    align-self: flex-start !important;
+    width: fit-content !important;
   }
 }
 
-/* Tablet / iPad: room for lightbulb, readable copy, compact founder card */
 @media (min-width: 810px) and (max-width: 1199.98px) {
+  /* Tablet hero: same visibility model as mobile - frame hugs content, stack fully readable */
+  section[data-framer-name="Hero"] .framer-19j2lei {
+    height: min-content !important;
+    min-height: 0 !important;
+    flex: none !important;
+    place-content: flex-start !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 72px 0 0 !important;
+    overflow: visible !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-n6szvs {
+    flex: none !important;
+    height: min-content !important;
+    min-height: 0 !important;
+    place-content: flex-start !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
   section[data-framer-name="Hero"] .framer-1kxwov3 {
-    justify-content: space-between !important;
-    gap: clamp(28px, 4vw, 40px) !important;
-    min-height: min(70vh, 640px) !important;
-    height: 100% !important;
-    padding-top: 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: none !important;
+    justify-content: flex-start !important;
+    place-content: flex-start !important;
+    align-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 40px !important;
+    min-height: 0 !important;
+    height: min-content !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    padding: 40px 36px 36px 44px !important;
+    overflow: visible !important;
   }
 
   section[data-framer-name="Hero"] .framer-13u7xh5 {
     flex: 0 0 auto !important;
-    max-width: 72% !important;
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-brand__word {
-    font-size: clamp(40px, 6.4vw, 56px) !important;
-    line-height: 0.96 !important;
-    letter-spacing: -0.05em !important;
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-copy {
-    width: min(58%, 420px);
-    max-width: min(58%, 420px);
-    margin: 10px 0 0;
-    padding-top: 0;
-    align-self: flex-start;
-    text-align: justify;
-    text-justify: inter-word;
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-copy__quote {
-    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
-    font-size: clamp(17px, 2.2vw, 20px);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.38;
-    text-align: justify;
-    text-justify: inter-word;
-    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55);
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-copy__body {
-    font-family: "Lato", sans-serif;
-    font-size: clamp(13.5px, 1.7vw, 15px);
-    font-weight: 400;
-    margin-top: 14px;
-    line-height: 1.62;
-    color: rgba(255, 255, 255, 0.78);
-    text-align: justify;
-    text-justify: inter-word;
-    text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
-    margin-top: 12px;
-  }
-
-  section[data-framer-name="Hero"] .framer-hsxobt {
+    width: 100% !important;
+    max-width: 100% !important;
     gap: 24px !important;
-    flex: 1 1 auto !important;
-    justify-content: space-between !important;
-    min-height: 0 !important;
-    align-items: flex-start !important;
-  }
-
-  section[data-framer-name="Hero"] .framer-hsxobt > .ssr-variant,
-  section[data-framer-name="Hero"] .framer-hsxobt > .framer-1vjzos2-container,
-  section[data-framer-name="Hero"] .framer-1vjzos2-container {
-    width: fit-content !important;
-    max-width: min(420px, 72%) !important;
-    margin: auto 0 0 0 !important;
-    align-self: flex-start !important;
-  }
-
-  section[data-framer-name="Hero"] .framer-vAymd,
-  section[data-framer-name="Hero"] .framer-vAymd.framer-1wwdfxz {
-    width: fit-content !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-  }
-
-  section[data-framer-name="Hero"] .framer-vAymd .framer-f4gtfg {
-    width: fit-content !important;
-    max-width: 100% !important;
-    padding: 14px 14px 14px 18px !important;
-    column-gap: 14px !important;
-    align-items: center !important;
-    justify-items: start !important;
-    border-radius: 16px !important;
-  }
-
-  section[data-framer-name="Hero"] .framer-vAymd .framer-ilxhip {
-    justify-content: center !important;
-    gap: 3px !important;
-  }
-
-  section[data-framer-name="Hero"] .framer-vAymd .framer-izvzao-container {
-    align-self: center !important;
-    justify-self: end !important;
-  }
-
-  section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd,
-  section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
-    min-height: 40px !important;
-    padding: 9px 12px 9px 14px !important;
-    gap: 14px !important;
-  }
-}
-
-@media (max-width: 809.98px) {
-  /* Fill hero height: brand+copy up top, founder card at bottom → bg shows in between */
-  section[data-framer-name="Hero"] .framer-1kxwov3 {
-    justify-content: space-between !important;
-    gap: 28px !important;
-    min-height: min(72vh, 560px) !important;
-    height: 100% !important;
-  }
-
-  section[data-framer-name="Hero"] .framer-13u7xh5 {
-    flex: 0 0 auto !important;
+    padding: 0 !important;
   }
 
   section[data-framer-name="Hero"] .bh-hero-brand__word {
-    font-size: clamp(28px, 8.2vw, 38px) !important;
+    font-size: clamp(36px, 5.2vw, 46px) !important;
     line-height: 0.96 !important;
     letter-spacing: -0.05em !important;
   }
 
-  section[data-framer-name="Hero"] .bh-hero-copy {
-    width: 68%;
-    max-width: 68%;
-    margin: 8px auto 0 0; /* kill desktop margin-left:auto — pin to left wall */
-    align-self: flex-start;
-    text-align: left;
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-copy__quote {
-    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
-    font-size: clamp(14px, 3.8vw, 16px);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.4;
-    text-align: left;
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-copy__body {
-    font-family: "Lato", sans-serif;
-    font-size: 12.5px;
-    font-weight: 400;
-    margin-top: 12px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.62);
-    text-align: left;
-  }
-
-  section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
-    margin-top: 10px;
+  section[data-framer-name="Hero"] .bh-hero-tagline {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-top: 14px;
+    padding-top: 16px;
+    max-width: 100%;
   }
 
   section[data-framer-name="Hero"] .framer-hsxobt {
-    gap: 20px !important;
-    flex: 1 1 auto !important;
-    justify-content: space-between !important;
+    gap: 0 !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: flex-start !important;
     min-height: 0 !important;
   }
 
-  /* Founder CTA card: compact, left-aligned on mobile */
-  section[data-framer-name="Hero"] .framer-hsxobt > .ssr-variant,
-  section[data-framer-name="Hero"] .framer-hsxobt > .framer-1vjzos2-container,
-  section[data-framer-name="Hero"] .framer-1vjzos2-container {
-    width: fit-content !important;
-    max-width: 100% !important;
-    margin: auto 0 0 0 !important;
+  section[data-framer-name="Hero"] .bh-hero-copy {
+    width: 92%;
+    max-width: 36rem;
+    margin: 0;
+    align-self: flex-start;
+    text-align: justify;
+    gap: 26px;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__intro {
+    gap: 16px;
+    max-width: 100%;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__label {
+    margin-bottom: 4px;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__quote {
+    font-family: "Playfair Display", "Times New Roman", Georgia, serif;
+    font-size: clamp(17px, 2.4vw, 21px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: justify;
+    max-width: 100%;
+    text-shadow: none;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__body {
+    font-family: "Jost", "Inter", sans-serif;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: justify;
+    hyphens: auto;
+    text-shadow: none;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy > .bh-hero-copy__body:first-of-type {
+    margin-top: 6px;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
+    margin-top: 16px;
+  }
+
+  /* Founder card: same compact treatment as mobile, slightly wider for tablet */
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .framer-1vjzos2-container {
+    width: auto !important;
+    max-width: min(100%, 300px) !important;
+    margin: 8px 0 18px !important;
     align-self: flex-start !important;
   }
 
   section[data-framer-name="Hero"] .framer-vAymd,
   section[data-framer-name="Hero"] .framer-vAymd.framer-1wwdfxz {
-    width: fit-content !important;
-    max-width: 100% !important;
-    margin: 0 !important;
+    width: auto !important;
+    max-width: min(100%, 300px) !important;
+    margin: 0 0 4px !important;
   }
 
   section[data-framer-name="Hero"] .framer-vAymd .framer-f4gtfg {
-    width: fit-content !important;
+    width: auto !important;
     max-width: 100% !important;
     padding: 10px 10px 10px 12px !important;
-    column-gap: 8px !important;
+    column-gap: 10px !important;
+    row-gap: 0 !important;
     align-items: center !important;
     justify-items: start !important;
-    border-radius: 14px !important;
+    border-radius: 12px !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
   }
 
   section[data-framer-name="Hero"] .framer-vAymd .framer-ilxhip {
@@ -678,9 +820,9 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
 
   section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd,
   section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
-    min-height: 36px !important;
-    padding: 8px 10px 8px 12px !important;
-    gap: 14px !important;
+    min-height: 38px !important;
+    padding: 8px 11px 8px 13px !important;
+    gap: 10px !important;
   }
 
   section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Name"] .framer-text {
@@ -694,8 +836,165 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
   }
 
   section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Company"] .framer-text {
-    --framer-font-size: 11px !important;
+    --framer-font-size: 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 {
+    justify-content: flex-start !important;
+    gap: 40px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding-bottom: 20px !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-13u7xh5 {
+    flex: 0 0 auto !important;
+    gap: 24px !important;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-brand__word {
+    font-size: clamp(28px, 8.2vw, 38px) !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.05em !important;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-tagline {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    margin-top: 16px;
+    padding-top: 16px;
+    max-width: 100%;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy {
+    width: 92%;
+    max-width: 34rem;
+    margin: 0;
+    align-self: flex-start;
+    text-align: justify;
+    gap: 26px;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__intro {
+    gap: 16px;
+    max-width: 100%;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__label {
+    margin-bottom: 4px;
+    text-align: left;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__quote {
+    font-family: "Playfair Display", "Times New Roman", Georgia, serif;
+    font-size: clamp(15px, 4.2vw, 18px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: justify;
+    max-width: 100%;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__body {
+    font-family: "Jost", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy > .bh-hero-copy__body:first-of-type {
+    margin-top: 6px;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
+    margin-top: 16px;
+  }
+
+  section[data-framer-name="Hero"] .framer-hsxobt {
+    gap: 0 !important;
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .framer-1vjzos2-container {
+    width: auto !important;
+    max-width: min(100%, 268px) !important;
+    margin: 8px 0 18px !important;
+    align-self: flex-start !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-13u7xh5 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-13u7xh5 > .framer-1vjzos2-container,
+  section[data-framer-name="Hero"] .framer-hsxobt > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-hsxobt > .framer-1vjzos2-container,
+  section[data-framer-name="Hero"] .framer-1vjzos2-container {
+    width: auto !important;
+    max-width: min(100%, 268px) !important;
+    margin: 0 0 18px !important;
+    align-self: flex-start !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd,
+  section[data-framer-name="Hero"] .framer-vAymd.framer-1wwdfxz {
+    width: auto !important;
+    max-width: min(100%, 268px) !important;
+    margin: 0 0 4px !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd .framer-f4gtfg {
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 8px 8px 8px 10px !important;
+    column-gap: 8px !important;
+    row-gap: 0 !important;
+    align-items: center !important;
+    justify-items: start !important;
+    border-radius: 12px !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd .framer-ilxhip {
+    justify-content: center !important;
+    gap: 1px !important;
+    min-width: 0 !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd .framer-izvzao-container {
+    align-self: center !important;
+    justify-self: end !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd,
+  section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
+    min-height: 30px !important;
+    padding: 6px 8px 6px 10px !important;
+    gap: 8px !important;
     font-size: 11px !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Name"] .framer-text {
+    --framer-font-size: 13px !important;
+    font-size: 13px !important;
+    line-height: 1.15 !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Role"] .framer-text {
+    --framer-font-size: 9px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Company"] .framer-text {
+    --framer-font-size: 10px !important;
+    font-size: 10px !important;
   }
 }
 
@@ -705,22 +1004,27 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
   }
 
   section[data-framer-name="Hero"] .framer-1kxwov3 {
-    min-height: min(68vh, 520px) !important;
-    gap: 24px !important;
+    min-height: 0 !important;
+    gap: 28px !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .framer-1vjzos2-container,
+  section[data-framer-name="Hero"] .framer-vAymd,
+  section[data-framer-name="Hero"] .framer-vAymd.framer-1wwdfxz {
+    max-width: min(100%, 240px) !important;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__quote {
-    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
-    font-size: 14px;
+    font-family: "Playfair Display", "Times New Roman", Georgia, serif;
+    font-size: 15px;
     font-style: italic;
-    font-weight: 400;
+    font-weight: 500;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__body {
-    font-family: "Lato", sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.55;
+    font-family: "Jost", "Inter", sans-serif;
+    font-size: 12.5px;
   }
 }
 
@@ -735,7 +1039,10 @@ section[data-framer-name="Services"] [data-framer-name="Service Info"],
 section[data-framer-name="Services"] [data-framer-name="Images"],
 .framer-8d5aox [data-framer-name="Images"],
 section[data-framer-name="Services"] .framer-vli817,
-.framer-8d5aox .framer-vli817 {
+.framer-8d5aox .framer-vli817,
+/* Hide "(5)" count beside the Services heading */
+section[data-framer-name="Services"] [data-framer-name="Heading"] .framer-65m0y4,
+.framer-8d5aox [data-framer-name="Heading"] .framer-65m0y4 {
   display: none !important;
 }
 
@@ -784,7 +1091,7 @@ section[data-framer-name="Services"] [data-bh-service],
   overflow: visible !important;
 }
 
-/* Number column — keep visible */
+/* Number column - keep visible */
 section[data-framer-name="Services"] .framer-xJaEr > [data-framer-name="1"],
 .framer-8d5aox .framer-xJaEr > [data-framer-name="1"],
 section[data-framer-name="Services"] .framer-wos98z,
@@ -1135,9 +1442,12 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
   --work-meta: rgba(255, 255, 255, 0.42);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  width: 100%;
+  gap: 12px;
+  width: min(100%, 1180px);
+  max-width: 1180px;
   margin-top: 0;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .bh-work-card {
@@ -1154,6 +1464,7 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
   color: #fff;
   text-decoration: none !important;
   box-shadow: none !important;
+  cursor: pointer;
   opacity: 0;
   transform: translate3d(0, 28px, 0);
   transition:
@@ -1183,7 +1494,7 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
 .bh-work-card__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1.36585;
+  aspect-ratio: 1.42;
   overflow: hidden;
   background: var(--work-card-bg);
   isolation: isolate;
@@ -1351,10 +1662,14 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
 }
 
 .bh-work-cursor__plate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   min-width: 0;
-  max-width: 240px;
-  padding: 10px 16px;
-  border-radius: 4px 16px 16px 16px;
+  max-width: 220px;
+  padding: 9px 14px 10px;
+  border-radius: 4px 14px 14px 14px;
   background: linear-gradient(
     145deg,
     rgba(18, 18, 18, 0.92) 0%,
@@ -1363,7 +1678,7 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-left: 2px solid #105b63;
   color: #fff;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   opacity: 0;
@@ -1385,13 +1700,36 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-style: italic;
   font-weight: 400;
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.1;
   color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.bh-work-cursor__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Jost", "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgba(126, 200, 201, 0.85);
+  white-space: nowrap;
+}
+
+.bh-work-cursor__cta::after {
+  content: "↗";
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 0.85;
 }
 
 @keyframes bh-work-plate-in {
@@ -1497,7 +1835,7 @@ html.bh-work-cursor-enabled.bh-work-cursor-on .bh-work-card * {
   line-height: 1.1 !important;
 }
 
-/* Pull next section up — cancel Main gap below Work cards */
+/* Pull next section up - cancel Main gap below Work cards */
 section[data-framer-name="Projects"].framer-hv8rku {
   margin-bottom: -190px;
 }
@@ -1548,18 +1886,22 @@ section[data-framer-name="Projects"].framer-hv8rku {
 .framer-8QVl3 .framer-1w026i8 p {
   overflow: visible !important;
   white-space: nowrap !important;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+  --framer-font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+  letter-spacing: 0.02em !important;
+  --framer-letter-spacing: 0.02em !important;
 }
 
-/* Desktop/tablet: pull BrandHive (+ Socials) left so "e" is not clipped */
+/* Desktop/tablet: pull BrandHive (+ Socials) further left so the final "e" isn't clipped */
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .framer-8QVl3 .framer-pbcowa {
-    transform: translateX(-96px);
+    transform: translateX(-160px);
   }
 }
 
 @media (min-width: 1200px) {
   .framer-8QVl3 .framer-pbcowa {
-    transform: translateX(-170px);
+    transform: translateX(-260px);
   }
 }
 
@@ -1592,6 +1934,10 @@ section[data-framer-name="Projects"].framer-hv8rku {
   text-align: right !important;
   width: auto !important;
   white-space: nowrap !important;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+  --framer-font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+  letter-spacing: 0.02em !important;
+  --framer-letter-spacing: 0.02em !important;
 }
 
 @media (min-width: 810px) and (max-width: 1199.98px) {
@@ -1652,9 +1998,9 @@ section[data-framer-name="Projects"].framer-hv8rku {
     margin: 0;
     padding: 0;
     color: #0a0a0a;
-    font-family: "Inter", "Inter Placeholder", sans-serif;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
     font-weight: 600;
-    letter-spacing: -0.05em;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
 
@@ -2139,13 +2485,13 @@ footer [data-framer-name="Links"] a {
     overflow: visible !important;
   }
 
-  /* Closed hamburger — slightly shorter so it fits tight viewports */
+  /* Closed hamburger - slightly shorter so it fits tight viewports */
   .framer-UNjyH.framer-v-1qd80pl .framer-1jxc6iw,
   .framer-UNjyH.framer-v-1qd80pl .framer-qxejnu {
     width: 28px !important;
   }
 
-  /* Close (X) — compact and fully inside the button */
+  /* Close (X) - compact and fully inside the button */
   .framer-UNjyH.framer-v-4fzt3a.framer-1qd80pl {
     width: 28px !important;
     min-width: 28px !important;
@@ -2208,7 +2554,7 @@ html.bh-menu-open .framer-JRveZ .framer-120hnkq[data-framer-name="Top"]
   overflow: visible !important;
 }
 
-/* Same hover for Hire us + Join us (plus rotates, underline fades) */
+/* Same hover for Hire us + Join us (plus rotates) */
 footer [data-framer-name="Contact"] a.framer-XRBqV .framer-149v3n5-container,
 footer [data-framer-name="Contact"] a.framer-XRBqV .framer-mF96D,
 [data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV .framer-149v3n5-container,
@@ -2218,10 +2564,37 @@ footer [data-framer-name="Contact"] a.framer-XRBqV .framer-mF96D,
   will-change: transform;
 }
 
+/* Hide email underlines in footer + hamburger menu contact */
 footer [data-framer-name="Contact"] a.framer-XRBqV .framer-1wpm5k9,
-[data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV .framer-1wpm5k9 {
-  opacity: 1 !important;
-  transition: opacity 350ms ease !important;
+[data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV .framer-1wpm5k9,
+footer [data-framer-name="Contact"] [data-bh-email] .framer-1wpm5k9,
+[data-framer-name="Bottom"] [data-framer-name="Contact"] [data-bh-email] .framer-1wpm5k9 {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+footer [data-framer-name="Contact"] a.framer-XRBqV,
+[data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV,
+footer [data-framer-name="Contact"] [data-bh-email] a,
+[data-framer-name="Bottom"] [data-framer-name="Contact"] [data-bh-email] a,
+footer [data-framer-name="Contact"] [data-framer-name="Email Address"] .framer-text,
+[data-framer-name="Bottom"] [data-framer-name="Contact"] [data-framer-name="Email Address"] .framer-text,
+footer [data-framer-name="Contact"] .bh-email-address,
+[data-framer-name="Bottom"] [data-framer-name="Contact"] .bh-email-address {
+  text-decoration: none !important;
+  --framer-text-decoration: none !important;
+  --framer-link-text-decoration: none !important;
+  --framer-link-hover-text-decoration: none !important;
+}
+
+footer [data-framer-name="Contact"] a.framer-XRBqV:hover .framer-1wpm5k9,
+footer [data-framer-name="Contact"] a.framer-XRBqV:focus-visible .framer-1wpm5k9,
+[data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV:hover .framer-1wpm5k9,
+[data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV:focus-visible .framer-1wpm5k9 {
+  display: none !important;
+  opacity: 0 !important;
 }
 
 footer [data-framer-name="Contact"] a.framer-XRBqV:hover .framer-149v3n5-container,
@@ -2233,13 +2606,6 @@ footer [data-framer-name="Contact"] a.framer-XRBqV:focus-visible .framer-mF96D,
 [data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV:hover .framer-mF96D,
 [data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV:focus-visible .framer-mF96D {
   transform: rotate(90deg) !important;
-}
-
-footer [data-framer-name="Contact"] a.framer-XRBqV:hover .framer-1wpm5k9,
-footer [data-framer-name="Contact"] a.framer-XRBqV:focus-visible .framer-1wpm5k9,
-[data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV:hover .framer-1wpm5k9,
-[data-framer-name="Bottom"] [data-framer-name="Contact"] a.framer-XRBqV:focus-visible .framer-1wpm5k9 {
-  opacity: 0 !important;
 }
 
 /* Hide Dribbble from footer Social */
@@ -2473,7 +2839,7 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  padding: clamp(16px, 2.4vw, 28px);
+  padding: clamp(22px, 3vw, 36px);
   background: #fff;
   border-radius: 14px;
   overflow: hidden;
@@ -2481,10 +2847,10 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
 
 .bh-client-logo-card__img {
   display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  width: auto;
+  height: auto;
+  max-width: 76%;
+  max-height: 46%;
   object-fit: contain;
   object-position: center;
 }
@@ -2506,6 +2872,161 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   .bh-clients-marquee__track {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/*
+  Collaborators - sibling BELOW Services (not inside it).
+  Mirrors Hero → Clients: tucked under the Services box and scroll-revealed
+  with translateY + scale from behind that covering layer.
+*/
+#services.framer-8d5aox,
+section#services[data-framer-name="Services"] {
+  /* Stacking only - Services stays the covering “box” over Collaborators */
+  z-index: 2;
+}
+
+.bh-collaborators {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  /* Cancel Main gap and tuck under Services like Clients under Hero */
+  margin-top: -190px;
+  margin-bottom: -190px;
+  padding: 0;
+  box-sizing: border-box;
+  background: transparent;
+  color: #0a0a0a;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bh-collaborators__panel {
+  pointer-events: auto;
+  width: 100%;
+  padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 36px) 0;
+  box-sizing: border-box;
+  transform-origin: 50% 0%;
+  will-change: transform;
+  transform: translate3d(0, -290px, 0) scale(0.95);
+}
+
+.bh-collaborators__inner {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.bh-collaborators__top {
+  display: flex;
+  align-items: center;
+}
+
+.bh-collaborators__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-family: "Inter", "Inter Placeholder", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: -0.04em;
+  color: #0a0a0a;
+}
+
+.bh-collaborators__label-icon {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50px;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.bh-collaborators__label-icon::before,
+.bh-collaborators__label-icon::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 8px;
+  background: #fff;
+}
+
+.bh-collaborators__label-icon::after {
+  transform: rotate(90deg);
+}
+
+.bh-collaborators__logos {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Slightly larger press logos than Clients */
+.bh-collaborators .bh-clients-marquee__track-source > *,
+.bh-collaborators .bh-clients-marquee__track-clone > * {
+  flex: 0 0 clamp(168px, 20vw, 252px) !important;
+  width: clamp(168px, 20vw, 252px) !important;
+}
+
+.bh-collaborators .bh-client-logo-card {
+  padding: clamp(16px, 2.2vw, 26px);
+}
+
+.bh-collaborators .bh-client-logo-card__img {
+  width: 100%;
+  height: 100%;
+  max-width: 92%;
+  max-height: 78%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Wordmark logos that read small at default - scale them up in-card */
+.bh-collaborators .bh-client-logo-card--lg {
+  padding: clamp(10px, 1.4vw, 16px);
+}
+
+.bh-collaborators .bh-client-logo-card--lg .bh-client-logo-card__img {
+  max-width: 98%;
+  max-height: 90%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-collaborators__panel {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .bh-collaborators {
+    margin-top: -120px;
+    margin-bottom: -120px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .bh-collaborators {
+    margin-top: -50px;
+    margin-bottom: -50px;
+  }
+
+  .bh-collaborators__panel {
+    padding: 28px 18px 0;
+  }
+
+  .bh-collaborators .bh-clients-marquee__track-source > *,
+  .bh-collaborators .bh-clients-marquee__track-clone > * {
+    flex: 0 0 clamp(148px, 44vw, 200px) !important;
+    width: clamp(148px, 44vw, 200px) !important;
   }
 }
 
@@ -2556,7 +3077,23 @@ section[data-framer-name="Testimonials"] .framer-1xp3t2u[data-framer-name="Ratin
   display: none !important;
 }
 
-/* Stars + “Trusted by…” — keep side-by-side with room so text never covers stars */
+/* Hide stacked profile avatars in Testimonials intro (User Ratings). */
+section[data-framer-name="Testimonials"] [data-framer-name="User Ratings"],
+section[data-framer-name="Testimonials"] .framer-1mqkkmi,
+.framer-yGNK9 [data-framer-name="User Ratings"],
+.framer-yGNK9 .framer-1mqkkmi {
+  display: none !important;
+}
+
+/* Hide profile photos on testimonial review cards (keep name + role). */
+.bh-testimonials-marquee [data-framer-name="User Image"],
+.bh-testimonials-marquee .framer-1ibhtdp,
+section[data-framer-name="Testimonials"] .framer-k80mU [data-framer-name="User Image"],
+section[data-framer-name="Testimonials"] .framer-k80mU .framer-1ibhtdp {
+  display: none !important;
+}
+
+/* Stars + “Trusted by…” - keep side-by-side with room so text never covers stars */
 section[data-framer-name="Testimonials"] .framer-1j135v4[data-framer-name="Star Rating Info"],
 .framer-yGNK9 .framer-1j135v4[data-framer-name="Star Rating Info"],
 .framer-yGNK9 .framer-1j135v4 {
@@ -2843,7 +3380,7 @@ section[data-framer-name="Testimonials"] .framer-1kvaavs[data-framer-name="Trust
     gap: 4px !important;
   }
 
-  /* Top/Bottom panels stack by content — kill Framer height:1px flex collapse. */
+  /* Top/Bottom panels stack by content - kill Framer height:1px flex collapse. */
   .bh-testimonials-marquee .framer-k80mU .framer-1nedhuv,
   .bh-testimonials-marquee .framer-k80mU .framer-1flz52s,
   .framer-mr0vhf .framer-k80mU .framer-1nedhuv,
@@ -3013,15 +3550,17 @@ section[data-framer-name="Testimonials"] .framer-1kvaavs[data-framer-name="Trust
   display: none !important;
 }
 
-/* Name + role - Inter theme (matches site text presets) */
+/* Name + role - Jost small caps (matches hero philosophy label system) */
 #about .about__eyebrow {
   margin: 0 0 1.15rem;
-  font-family: "Inter", "Inter Placeholder", sans-serif;
+  font-family: "Jost", "Inter", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 140%;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-variant: all-small-caps;
+  font-feature-settings: "smcp" 1, "c2sc" 1;
+  text-transform: none;
 }
 
 #about .about__eyebrow-line {
@@ -3039,13 +3578,13 @@ section[data-framer-name="Testimonials"] .framer-1kvaavs[data-framer-name="Trust
   font-weight: 500;
 }
 
-/* Body - site paragraph preset (Inter 500, -0.04em) */
+/* Body - Jost (matches hero body) */
 #about .about__body {
-  font-family: "Inter", "Inter Placeholder", sans-serif;
+  font-family: "Jost", "Inter", sans-serif;
   font-size: 15px;
   font-weight: 500;
   line-height: 140%;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 #about .about__body p {
@@ -3059,6 +3598,18 @@ section[data-framer-name="Testimonials"] .framer-1kvaavs[data-framer-name="Trust
 #about .about__body .about__em {
   color: var(--about-ink);
   font-weight: 600;
+}
+
+/* BrandHive Socials - Playfair Display (matches hero / footer wordmark) */
+#about .about__brand {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-weight: 600;
+  font-variant: normal;
+  font-feature-settings: normal;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: inherit;
 }
 
 #about .about__actions {
@@ -3234,7 +3785,7 @@ section[data-framer-name="Testimonials"] .framer-1kvaavs[data-framer-name="Trust
     max-width: min(100%, 360px);
   }
 
-  /* Keep decorative headline on the photo only — no bleed into copy */
+  /* Keep decorative headline on the photo only - no bleed into copy */
   #about .about__headline {
     z-index: 2;
     left: auto;
@@ -4024,6 +4575,7 @@ section[data-framer-name="Pricing"] .framer-pvk990 {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     padding: 4px 2px 16px;
   }
@@ -4144,7 +4696,7 @@ section[data-framer-name="Pricing"] .framer-pvk990 {
     white-space: normal;
   }
 
-  /* Stack full-width cards on phone — avoid cramped side-by-side carousel. */
+  /* Stack full-width cards on phone - avoid cramped side-by-side carousel. */
   #bh-packages .bh-packages__track {
     display: flex;
     flex-direction: column;
@@ -4241,14 +4793,7 @@ section[data-framer-name="Bento"].framer-15o920v {
   margin: 0 auto;
   overflow: hidden;
   border-radius: 24px;
-  background:
-    radial-gradient(
-      80% 100% at 100% 100%,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.04) 48%,
-      transparent 72%
-    ),
-    linear-gradient(115deg, #070707 0%, #0c0c0c 55%, #101010 100%);
+  background: linear-gradient(115deg, #070707 0%, #0c0c0c 55%, #101010 100%);
   isolation: isolate;
 }
 
@@ -4407,21 +4952,7 @@ section[data-framer-name="Bento"].framer-15o920v {
 }
 
 #strategy-call .strategy-call__orb {
-  position: absolute;
-  left: 50%;
-  bottom: -24%;
-  width: 94%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(
-      circle at 50% 38%,
-      rgba(255, 255, 255, 0.22),
-      rgba(255, 255, 255, 0.08) 48%,
-      transparent 68%
-    );
-  filter: blur(4px);
+  display: none;
 }
 
 #strategy-call .strategy-call__founder {
@@ -4618,7 +5149,7 @@ section[data-framer-name="Bento"].framer-15o920v {
   display: none;
 }
 
-/* Topmate rating + Top 5% — real Topmate mark */
+/* Topmate rating + Top 5% - real Topmate mark */
 #strategy-call .strategy-call__metric--rating .strategy-call__metric-icon,
 #strategy-call .strategy-call__metric--top .strategy-call__metric-icon {
   background:
@@ -4683,7 +5214,7 @@ section[data-framer-name="Bento"].framer-15o920v {
   display: none;
 }
 
-/* Bookings — calendar mark */
+/* Bookings - calendar mark */
 #strategy-call .strategy-call__metric--bookings .strategy-call__metric-icon {
   background:
     radial-gradient(circle at 30% 25%, #86efac 0%, transparent 42%),
@@ -4866,12 +5397,6 @@ section[data-framer-name="Bento"].framer-15o920v {
     left: 50%;
     height: 100%;
     transform: translateX(-50%);
-  }
-
-  #strategy-call .strategy-call__orb {
-    left: 50%;
-    width: 72%;
-    bottom: -32%;
   }
 
   #strategy-call .strategy-call__founder {

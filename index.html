@@ -2,7 +2,7 @@
 <html lang="en" data-redirect-timezone="1">
   <head>
     <meta charset="utf-8" />
-    <title>BrandHive Socials — LinkedIn Personal Branding for Founders</title>
+    <title>BrandHive Socials - LinkedIn Personal Branding for Founders</title>
     <script src="js/title-lock.js?v=2"></script>
     <script>
       /* Quiet Framer recoverable hydration warnings (#418/#423) in DevTools. */
@@ -76,13 +76,22 @@
         pointer-events: none !important;
         opacity: 0 !important;
       }
-      html.bh-preloader-playing:not(.bh-preloader-done)::before {
+      /* Cover the page until BrandHive content is ready (no Framer template flash). */
+      html.bh-preloader-playing:not(.bh-content-ready)::before {
         content: "";
         position: fixed;
         inset: 0;
         z-index: 99999;
         background: #0a0a0a;
         pointer-events: all;
+      }
+      html.bh-preloader-playing:not(.bh-content-ready) #main,
+      html.bh-preloader-playing:not(.bh-content-ready) [data-framer-hydrate-v2] {
+        visibility: hidden !important;
+      }
+      html.bh-content-ready #main,
+      html.bh-content-ready [data-framer-hydrate-v2] {
+        visibility: visible !important;
       }
       .bh-preloader {
         position: fixed;
@@ -97,11 +106,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;600&family=Lato:wght@400&family=Playfair+Display:ital,wght@0,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;600&family=Jost:wght@400;500;600&family=Lato:wght@400&family=Playfair+Display:ital,wght@0,400;1,500&display=swap"
     />
-    <script src="js/preloader-letters.js?v=14"></script>
+    <script src="js/preloader-letters.js?v=17"></script>
     <!-- Runtime rebrand: keep BrandHive Socials after Framer hydration -->
-    <script src="js/rebrand-patch.js?v=117"></script>
+    <script src="js/rebrand-patch.js?v=143"></script>
 
         <!-- Patched Framer modules: native character preloader uses BrandHive Socials -->
     <script type="importmap">
@@ -153,7 +162,7 @@
     <meta name="apple-mobile-web-app-title" content="BrandHive Socials" />
     <meta
       name="description"
-      content="BrandHive Socials builds LinkedIn presence for founders and high-impact leaders — the profile, the language, the network, and the momentum that turns a page into a business asset."
+      content="BrandHive Socials builds LinkedIn presence for founders and high-impact leaders - the profile, the language, the network, and the momentum that turns a page into a business asset."
     />
     <link rel="canonical" href="https://brandhivesocials.com/" />
     <meta
@@ -166,24 +175,29 @@
     />
     <link
       rel="icon"
-      href="assets/icons/brandhive-bee-favicon-32.png"
+      href="assets/icons/brandhive-b-favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="icon"
+      href="assets/icons/brandhive-b-favicon-32.png?v=1"
       type="image/png"
       sizes="32x32"
     />
     <link
       rel="shortcut icon"
-      href="assets/icons/brandhive-bee-favicon-32.png"
+      href="assets/icons/brandhive-b-favicon-32.png?v=1"
       type="image/png"
     />
     <link
-      href="assets/icons/brandhive-bee-favicon-32.png"
+      href="assets/icons/brandhive-b-favicon-32.png?v=1"
       rel="icon"
       type="image/png"
       sizes="32x32"
       media="(prefers-color-scheme: light)"
     />
     <link
-      href="assets/icons/brandhive-bee-favicon-32.png"
+      href="assets/icons/brandhive-b-favicon-32.png?v=1"
       rel="icon"
       type="image/png"
       sizes="32x32"
@@ -192,7 +206,7 @@
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href="assets/icons/brandhive-bee-favicon-180.png"
+      href="assets/icons/brandhive-b-favicon-180.png?v=1"
     />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -201,11 +215,11 @@
     <meta property="og:url" content="https://brandhivesocials.com/" />
     <meta
       property="og:title"
-      content="BrandHive Socials — LinkedIn Personal Branding for Founders"
+      content="BrandHive Socials - LinkedIn Personal Branding for Founders"
     />
     <meta
       property="og:description"
-      content="BrandHive Socials builds LinkedIn presence for founders and high-impact leaders — the profile, the language, the network, and the momentum that turns a page into a business asset."
+      content="BrandHive Socials builds LinkedIn presence for founders and high-impact leaders - the profile, the language, the network, and the momentum that turns a page into a business asset."
     />
     <meta
       property="og:image"
@@ -216,14 +230,14 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="BrandHive Socials — LinkedIn personal branding for founders"
+      content="BrandHive Socials - LinkedIn personal branding for founders"
     />
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BrandHive Socials — LinkedIn Personal Branding for Founders" />
+    <meta name="twitter:title" content="BrandHive Socials - LinkedIn Personal Branding for Founders" />
     <meta
       name="twitter:description"
-      content="BrandHive Socials builds LinkedIn presence for founders and high-impact leaders — the profile, the language, the network, and the momentum that turns a page into a business asset."
+      content="BrandHive Socials builds LinkedIn presence for founders and high-impact leaders - the profile, the language, the network, and the momentum that turns a page into a business asset."
     />
     <meta
       name="twitter:image"
@@ -231,7 +245,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="BrandHive Socials — LinkedIn personal branding for founders"
+      content="BrandHive Socials - LinkedIn personal branding for founders"
     />
     <script type="application/ld+json">
       {
@@ -239,9 +253,9 @@
         "@type": "ProfessionalService",
         "name": "BrandHive Socials",
         "url": "https://brandhivesocials.com/",
-        "logo": "https://brandhivesocials.com/assets/icons/brandhive-bee-favicon-180.png",
+        "logo": "https://brandhivesocials.com/assets/icons/brandhive-b-favicon-180.png",
         "image": "https://brandhivesocials.com/assets/og/brandhive-socials-og.jpg",
-        "description": "BrandHive Socials builds LinkedIn presence for founders and high-impact leaders — the profile, the language, the network, and the momentum that turns a page into a business asset.",
+        "description": "BrandHive Socials builds LinkedIn presence for founders and high-impact leaders - the profile, the language, the network, and the momentum that turns a page into a business asset.",
         "email": "saakshi@brandhivesocials.com",
         "sameAs": [
           "https://www.instagram.com/brandhivesocials/",
@@ -255,13 +269,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Lato:wght@400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Jost:wght@400;500;600&family=Lato:wght@400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
       rel="stylesheet"
     />
     <meta name="robots" content="max-image-preview:large" />
     <link rel="stylesheet" href="css/framer-components.css" />
-    <link rel="stylesheet" href="css/brandhive.css?v=137" />
-    <script src="js/brandhive.js?v=38" defer></script>
+    <link rel="stylesheet" href="css/brandhive.css?v=185" />
+    <script src="js/brandhive.js?v=47" defer></script>
     <!-- Start of headEnd -->
 
     <!-- End of headEnd -->
@@ -20379,14 +20393,16 @@
                       >
                       <span
                         class="about__eyebrow-line about__eyebrow-line--role"
-                        >Founder and Head Content Strategist at Brandhive
-                        Socials</span
+                        >Founder and Head Content Strategist at
+                        <span class="about__brand">BrandHive Socials</span></span
                       >
                     </p>
 
                     <div class="about__body">
                       <p>
-                        I started Brandhive Socials because I believed in
+                        I started
+                        <span class="about__brand">BrandHive Socials</span>
+                        because I believed in
                         something deeply and couldn’t stop thinking about it.
                         Entrepreneurs and high-impact leaders who were genuinely
                         brilliant, building things that mattered and solving real
@@ -39458,14 +39474,7 @@ Pricing.
               </div>
             </div>
           </main>
-          <div class="framer-1d6yrj5-container">
-            <!--$-->
-            <link
-              href="https://unpkg.com/lenis@1.3.23/dist/lenis.css"
-              rel="stylesheet"
-            />
-            <!--/$-->
-          </div>
+          <div class="framer-1d6yrj5-container" aria-hidden="true"></div>
         </div>
         <div id="overlay"></div>
         <div class="framer-1kvak31"></div>

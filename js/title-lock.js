@@ -6,7 +6,7 @@
   "use strict";
 
   var DESIRED =
-    "BrandHive Socials — LinkedIn Personal Branding for Founders";
+    "BrandHive Socials - LinkedIn Personal Branding for Founders";
 
   function normalizeTitle(value) {
     var next = String(value || "");
