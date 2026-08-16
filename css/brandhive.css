@@ -881,6 +881,8 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
     align-self: flex-start;
     text-align: justify;
     gap: 18px;
+    padding-top: 18px;
+    padding-bottom: 18px;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__intro {
@@ -2144,10 +2146,11 @@ footer [data-framer-name="Contact"] .bh-email-address,
   overflow-wrap: anywhere;
 }
 
-/* Hamburger overlay - current sections, fixed CTAs, no internal scrollbar */
+/* Hamburger overlay - lock page scroll while open */
 html.bh-menu-open,
 html.bh-menu-open body {
   overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 /* Faster taps on iOS/Android; no 300ms click delay. Visuals unchanged. */
@@ -2185,21 +2188,57 @@ footer [data-framer-name="Links"] a {
   display: none !important;
 }
 
-/* Apply viewport layout only to Framer's open menu variants. */
+/*
+  Open hamburger: fill the *visible* viewport (svh for Safari chrome),
+  flex-stack nav + contact so emails are never clipped under the home bar.
+  Closed Framer variants (Body off-screen) are excluded.
+*/
+.framer-JRveZ.framer-v-1dcusg4.framer-bzu5mb,
+.framer-JRveZ.framer-v-1sabfjt.framer-bzu5mb,
+html.bh-menu-open .framer-JRveZ.framer-bzu5mb {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  height: 100svh !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  max-height: 100svh !important;
+  box-sizing: border-box !important;
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  overflow: hidden !important;
+}
+
 .framer-JRveZ:not(.framer-v-v89dtt):not(.framer-v-14j3axz):not(.framer-v-12w42s8)
   > [data-framer-name="Body"].framer-1rfamfy {
+  display: flex !important;
+  flex-direction: column !important;
   flex: 1 1 auto !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
   width: 100% !important;
   min-height: 0 !important;
-  height: calc(100dvh - 62px) !important;
-  max-height: calc(100dvh - 62px) !important;
-  padding: clamp(18px, 4vh, 44px) 0 clamp(104px, 18vh, 142px) !important;
-  gap: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: clamp(12px, 2.4vh, 28px) 0 0 !important;
+  gap: clamp(12px, 2.5vh, 28px) !important;
   position: relative !important;
   inset: auto !important;
   overflow: hidden !important;
   box-sizing: border-box;
+}
+
+.framer-JRveZ:not(.framer-v-v89dtt):not(.framer-v-14j3axz):not(.framer-v-12w42s8)
+  > [data-framer-name="Body"]
+  > [data-framer-name="Navigation"] {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  justify-content: center !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .framer-JRveZ [data-framer-name="Navigation"] {
@@ -2207,7 +2246,7 @@ footer [data-framer-name="Links"] a {
 }
 
 .framer-JRveZ [data-framer-name="Navigation"] a .framer-text {
-  font-size: clamp(28px, 5.2vh, 48px) !important;
+  font-size: clamp(26px, 5vh, 48px) !important;
   line-height: 1.02 !important;
 }
 
@@ -2215,20 +2254,26 @@ footer [data-framer-name="Links"] a {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: end !important;
-  gap: clamp(16px, 4vw, 48px) !important;
+  gap: clamp(12px, 3vw, 48px) !important;
   width: 100% !important;
   max-width: none !important;
-  padding: 0 clamp(4px, 1vw, 12px) 4px !important;
+  padding: 0 clamp(4px, 1vw, 12px) 0 !important;
   box-sizing: border-box;
 }
 
 .framer-JRveZ:not(.framer-v-v89dtt):not(.framer-v-14j3axz):not(.framer-v-12w42s8)
   > [data-framer-name="Body"]
   > [data-framer-name="Bottom"].framer-17uvimj {
-  position: absolute !important;
-  right: 0 !important;
-  bottom: 14px !important;
-  left: 0 !important;
+  position: relative !important;
+  inset: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  flex: 0 0 auto !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  padding-bottom: max(4px, env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 2;
 }
 
 .framer-JRveZ [data-framer-name="Bottom"] [data-framer-name="Contact"] {
@@ -2334,18 +2379,24 @@ footer [data-framer-name="Links"] a {
 @media (max-width: 809.98px) {
   .framer-JRveZ:not(.framer-v-v89dtt):not(.framer-v-14j3axz):not(.framer-v-12w42s8)
     > [data-framer-name="Body"].framer-1rfamfy {
-    height: calc(100dvh - 58px) !important;
-    max-height: calc(100dvh - 58px) !important;
-    padding: 10px 0 112px !important;
+    padding: 8px 0 0 !important;
+    gap: 10px !important;
   }
 
   .framer-JRveZ [data-framer-name="Navigation"] a .framer-text {
-    font-size: clamp(26px, 5vh, 38px) !important;
+    font-size: clamp(24px, 4.6vh, 36px) !important;
   }
 
   .framer-JRveZ [data-framer-name="Bottom"].framer-17uvimj {
     gap: 10px !important;
-    padding: 0 2px 2px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .framer-JRveZ:not(.framer-v-v89dtt):not(.framer-v-14j3axz):not(.framer-v-12w42s8)
+    > [data-framer-name="Body"]
+    > [data-framer-name="Bottom"].framer-17uvimj {
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .framer-JRveZ
@@ -2357,9 +2408,9 @@ footer [data-framer-name="Links"] a {
   }
 
   .framer-JRveZ [data-framer-name="Bottom"] .bh-email-address {
-    font-size: 9px !important;
-    letter-spacing: -0.04em !important;
-    white-space: nowrap;
+    font-size: clamp(9px, 2.6vw, 11px) !important;
+    letter-spacing: -0.03em !important;
+    white-space: normal;
   }
 
   .framer-JRveZ [data-framer-name="Bottom"] .framer-149v3n5-container,
@@ -2370,15 +2421,21 @@ footer [data-framer-name="Links"] a {
   }
 }
 
-@media (max-height: 620px) {
+@media (max-height: 700px) {
   .framer-JRveZ [data-framer-name="Navigation"] a .framer-text {
-    font-size: clamp(22px, 5vh, 30px) !important;
+    font-size: clamp(22px, 4.4vh, 30px) !important;
   }
 
   .framer-JRveZ:not(.framer-v-v89dtt):not(.framer-v-14j3axz):not(.framer-v-12w42s8)
     > [data-framer-name="Body"].framer-1rfamfy {
     padding-top: 4px !important;
-    padding-bottom: 94px !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-height: 560px) {
+  .framer-JRveZ [data-framer-name="Navigation"] a .framer-text {
+    font-size: clamp(18px, 4vh, 24px) !important;
   }
 }
 
@@ -3180,13 +3237,14 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
 @media (max-width: 809.98px) {
   .bh-client-featured.bh-collaborators,
   #client-featured-on.bh-collaborators {
-    margin-top: -50px;
-    margin-bottom: -100px !important;
+    /* Leave a little air above and below (Main gap is 50px) */
+    margin-top: -28px;
+    margin-bottom: -28px !important;
   }
 
   .bh-client-featured .bh-collaborators__panel,
   #client-featured-on .bh-collaborators__panel {
-    padding: 28px 18px 0 !important;
+    padding: 28px 18px 20px !important;
   }
 
   .bh-client-featured .bh-clients-marquee__track-source > *,
