@@ -143,16 +143,8 @@
       linkedin: "https://www.linkedin.com/in/oleg-e-h-b%C3%BCller/",
     },
     {
-      name: "Divyanshu Damani",
-      tags: ["Co-Founder TagMango & AI Fiesta"],
-      description: "$100mil+ in creator earnings | YC Top 100 Companies",
-      meta: "",
-      image: "assets/images/work/divyanshu-damani.png",
-      linkedin: "https://www.linkedin.com/in/divyanshudamani/",
-    },
-    {
       name: "Manish Shara",
-      tags: ["Co-founder & CEO ZET"],
+      tags: ["Co-founder and CEO at ZET"],
       description:
         "Raised $13M | India’s largest FD-backed Credit Card | Helping 10Cr+ Indians build a 750+ Credit Score",
       meta: "",
@@ -161,15 +153,23 @@
     },
     {
       name: "Arnav Kishore",
-      tags: ["Co-Founder & CEO | Fire-Boltt"],
+      tags: ["Co-founder and CEO at Firebolt"],
       description:
         "Forbes 30 Under 30 Asia | Entrepreneur India Award 2024 | Building India’s No.1 Smartwatch Brand",
       meta: "",
       image: "assets/images/work/arnav-kishore.png",
       linkedin: "https://www.linkedin.com/in/arnavkishore/",
     },
+    {
+      name: "Divyanshu Damani",
+      tags: ["Co-founder at Tang Mango and AI Fista"],
+      description: "$100mil+ in creator earnings | YC Top 100 Companies",
+      meta: "",
+      image: "assets/images/work/divyanshu-damani.png",
+      linkedin: "https://www.linkedin.com/in/divyanshudamani/",
+    },
   ];
-  var WORK_GRID_REV = "work-v4-copy";
+  var WORK_GRID_REV = "work-v5-zet";
   // Back-compat aliases used by older helpers
   PROJECT_CARDS.forEach(function (card) {
     card.title = card.name;
@@ -187,11 +187,8 @@
     card2Title: "Client satisfaction rate",
   };
   var HERO_COPY = {
-    philosophy: "THE PHILOSOPHY.",
-    quote:
-      "\u201CPeople do not buy goods and services. They buy relations, stories and magic.\u201D",
     body1:
-      "That is what we build. Brandhive Socials exists for a narrow kind of client, one whose name should carry as much weight as their work. We do not run generic content mills.",
+      "Brandhive Socials exists for a narrow kind of client, one whose name should carry as much weight as their work. We do not run generic content mills.",
     body2:
       "We build a single, considered presence: the profile, the language, the network, and the quiet momentum that turns a LinkedIn page into a business asset.",
     tagline: "WE BUILD PRESENCE. WE BUILD IMPACT.",
@@ -315,14 +312,14 @@
       typeof window.matchMedia === "function" &&
       window.matchMedia("(min-width: 810px) and (max-width: 1199.98px)").matches;
     if (mobile) {
-      // Compact brand so quote/body stay readable and bg video remains visible.
-      hi = Math.min(hi, Math.floor(available / 7.2), 40);
+      // Slightly larger brand on phones while keeping two-line fit.
+      hi = Math.min(hi, Math.floor(available / 6.8), 44);
     } else if (tablet) {
       // iPad / tablet: match mobile visibility (compact stack, not desktop scale).
       hi = Math.min(hi, Math.floor(available / 7.0), 46);
     } else {
-      // Desktop 55/45: BrandHive Socials wordmark size.
-      hi = Math.min(hi, Math.floor(available / 4.5), 112);
+      // Desktop 55/45: larger BrandHive Socials wordmark.
+      hi = Math.min(hi, Math.floor(available / 4.05), 132);
     }
     var best = lo;
 
@@ -375,21 +372,97 @@
   }
 
   function ensureHeroVideoPlayback() {
-    document
-      .querySelectorAll('section[data-framer-name="Hero"] video')
-      .forEach(function (video) {
-        video.setAttribute("muted", "");
-        video.muted = true;
-        video.defaultMuted = true;
-        video.setAttribute("playsinline", "");
-        video.setAttribute("webkit-playsinline", "");
-        video.setAttribute("loop", "");
-        video.setAttribute("autoplay", "");
-        var playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () {});
-        }
+    function tryPlay(target) {
+      if (!target) return;
+      target.muted = true;
+      if (target.ended) {
+        try {
+          target.currentTime = 0;
+        } catch (e) {}
+      }
+      var playPromise = target.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+    }
+
+    var videos = document.querySelectorAll(
+      'section[data-framer-name="Hero"] video',
+    );
+    if (!videos.length) return;
+
+    Array.prototype.forEach.call(videos, function (video) {
+      if (video.getAttribute("data-bh-video-bound") === "1") {
+        tryPlay(video);
+        return;
+      }
+      video.setAttribute("data-bh-video-bound", "1");
+
+      video.muted = true;
+      video.defaultMuted = true;
+      video.autoplay = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("autoplay", "");
+      video.setAttribute("loop", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.setAttribute("preload", "auto");
+      try {
+        video.setAttribute("disablePictureInPicture", "");
+        video.disablePictureInPicture = true;
+      } catch (e) {}
+
+      function onInterrupt() {
+        if (document.visibilityState === "hidden") return;
+        tryPlay(video);
+      }
+
+      video.addEventListener("pause", function () {
+        if (document.visibilityState === "hidden") return;
+        window.setTimeout(function () {
+          if (video.paused && document.visibilityState !== "hidden") {
+            tryPlay(video);
+          }
+        }, 120);
       });
+      video.addEventListener("ended", onInterrupt);
+      video.addEventListener("stalled", onInterrupt);
+      video.addEventListener("suspend", onInterrupt);
+      video.addEventListener("error", onInterrupt);
+      video.addEventListener("loadeddata", function () {
+        tryPlay(video);
+      });
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) tryPlay(video);
+            });
+          },
+          { threshold: 0.05 },
+        );
+        io.observe(video);
+      }
+
+      tryPlay(video);
+    });
+
+    if (!window.__bhHeroVideoLifecycleBound) {
+      window.__bhHeroVideoLifecycleBound = true;
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") return;
+        ensureHeroVideoPlayback();
+      });
+      window.addEventListener("pageshow", function () {
+        ensureHeroVideoPlayback();
+      });
+      window.addEventListener("focus", function () {
+        ensureHeroVideoPlayback();
+      });
+    }
   }
 
   function fixHeroCustomCopy() {
@@ -437,7 +510,7 @@
         }
         tagline.textContent = HERO_COPY.tagline;
 
-        // Right column: philosophy label + quote + supporting copy.
+        // Right column: supporting copy only (philosophy/quote removed).
         content.querySelectorAll(".bh-hero-copy").forEach(function (stale) {
           if (stale.parentElement !== bottom) stale.remove();
         });
@@ -451,34 +524,10 @@
           bottom.insertBefore(copy, bottom.firstChild);
         }
 
-        var intro = copy.querySelector(".bh-hero-copy__intro");
-        if (!intro) {
-          intro = document.createElement("div");
-          intro.className = "bh-hero-copy__intro";
-          copy.insertBefore(intro, copy.firstChild);
-        }
-
-        var label = intro.querySelector(".bh-hero-copy__label");
-        if (!label) {
-          label = document.createElement("p");
-          label.className = "bh-hero-copy__label";
-          intro.insertBefore(label, intro.firstChild);
-        }
-        label.textContent = HERO_COPY.philosophy;
-
-        var quote = intro.querySelector(".bh-hero-copy__quote");
-        if (!quote) {
-          quote = copy.querySelector(".bh-hero-copy__quote");
-          if (quote) {
-            intro.appendChild(quote);
-          } else {
-            quote = document.createElement("p");
-            quote.className = "bh-hero-copy__quote";
-            intro.appendChild(quote);
-          }
-        }
-        quote.className = "bh-hero-copy__quote";
-        quote.textContent = HERO_COPY.quote;
+        // Remove legacy philosophy/quote blocks if Framer or older patches left them.
+        copy.querySelectorAll(".bh-hero-copy__intro, .bh-hero-copy__label, .bh-hero-copy__quote").forEach(function (el) {
+          el.remove();
+        });
 
         var bodies = copy.querySelectorAll(":scope > .bh-hero-copy__body");
         if (bodies.length < 2) {
@@ -493,12 +542,16 @@
           copy.appendChild(bodyEl);
           bodies = copy.querySelectorAll(":scope > .bh-hero-copy__body");
         }
+        // Drop extras beyond the two intended paragraphs.
+        Array.prototype.forEach.call(bodies, function (el, idx) {
+          if (idx > 1) el.remove();
+        });
+        bodies = copy.querySelectorAll(":scope > .bh-hero-copy__body");
         bodies[0].textContent = HERO_COPY.body1;
         bodies[1].textContent = HERO_COPY.body2;
 
         // Desktop: founder stays in left column under brand.
-        // Mobile/tablet: founder goes to the bottom of the hero stack so it
-        // doesn't sit between tagline and philosophy/copy.
+        // Mobile/tablet: founder goes to the bottom of the hero stack.
         var founderWrap =
           bottom.querySelector(":scope > .framer-1vjzos2-container") ||
           bottom.querySelector(":scope > .ssr-variant") ||
@@ -1255,7 +1308,11 @@
         existing.getAttribute("data-bh-work-rev") !== WORK_GRID_REV ||
         cards.length !== PROJECT_CARDS.length ||
         !!existing.querySelector(".bh-work-card__category") ||
-        !existing.querySelector("a.bh-work-card[href]");
+        !existing.querySelector("a.bh-work-card[href]") ||
+        (cards[0] &&
+          cards[0].getAttribute("data-bh-work-name") !== PROJECT_CARDS[0].name) ||
+        (cards[1] &&
+          cards[1].getAttribute("data-bh-work-name") !== PROJECT_CARDS[1].name);
       if (!needsRebuild) {
         initWorkCardReveal(existing);
         return existing;

@@ -665,7 +665,7 @@
 
 /* --- collaborators.js --- */
 /**
- * Collaborators logo marquee - sibling BELOW Services (never inside it).
+ * Brand Collaborators logo marquee - sibling BELOW Services (never inside it).
  * Scroll reveal mirrors Hero → Clients: tucked under the Services box with
  * translateY + scale as that box scrolls away.
  */
@@ -673,31 +673,39 @@
   "use strict";
 
   var SECTION_ID = "collaborators";
+  var TITLE = "Brand Collaborators";
   var mutating = false;
   var scrollBound = false;
   var reduceMotion = false;
 
-  var COLLABORATOR_LOGOS = [
-    { src: "assets/icons/clients/collaborators/vogue.png?v=2", alt: "Vogue" },
+  var BRAND_COLLABORATOR_LOGOS = [
     {
-      src: "assets/icons/clients/collaborators/nyt.png?v=2",
-      alt: "The New York Times",
-      scale: "lg",
+      src: "assets/icons/clients/brand-collaborators/linkedin.png?v=2",
+      alt: "LinkedIn",
     },
     {
-      src: "assets/icons/clients/collaborators/yc.png?v=2",
-      alt: "Y Combinator",
-      scale: "lg",
-    },
-    { src: "assets/icons/clients/collaborators/femina.png?v=2", alt: "Femina" },
-    {
-      src: "assets/icons/clients/collaborators/forbes.png?v=2",
-      alt: "Forbes 30 Under 30",
+      src: "assets/icons/clients/brand-collaborators/swiggy.png?v=2",
+      alt: "Swiggy",
     },
     {
-      src: "assets/icons/clients/collaborators/economist.png?v=2",
-      alt: "The Economist",
-      scale: "lg",
+      src: "assets/icons/clients/brand-collaborators/vantara.png?v=2",
+      alt: "Vantara",
+    },
+    {
+      src: "assets/icons/clients/brand-collaborators/myntra.png?v=6",
+      alt: "Myntra",
+    },
+    {
+      src: "assets/icons/clients/brand-collaborators/licious.png?v=2",
+      alt: "Licious",
+    },
+    {
+      src: "assets/icons/clients/brand-collaborators/boltt.png?v=2",
+      alt: "Boltt",
+    },
+    {
+      src: "assets/icons/clients/brand-collaborators/zomato.png?v=2",
+      alt: "Zomato",
     },
   ];
 
@@ -713,6 +721,7 @@
   }
 
   function syncClones(marquee) {
+    if (!marquee) return;
     var source = marquee.querySelector(".bh-clients-marquee__track-source");
     var cloneWrap = marquee.querySelector(".bh-clients-marquee__track-clone");
     if (!source || !cloneWrap) return;
@@ -737,7 +746,7 @@
     img.src = logo.src;
     img.alt = logo.alt;
     img.decoding = "async";
-    img.loading = "lazy";
+    img.loading = "eager";
     img.className = "bh-client-logo-card__img";
 
     card.appendChild(img);
@@ -748,7 +757,7 @@
     var marquee = document.createElement("div");
     marquee.className = "bh-clients-marquee";
     marquee.setAttribute("data-bh-clients-marquee", "true");
-    marquee.setAttribute("aria-label", "Collaborator logos");
+    marquee.setAttribute("aria-label", TITLE);
 
     var viewport = document.createElement("div");
     viewport.className = "bh-clients-marquee__viewport";
@@ -758,7 +767,7 @@
 
     var source = document.createElement("div");
     source.className = "bh-clients-marquee__track-source";
-    COLLABORATOR_LOGOS.forEach(function (logo) {
+    BRAND_COLLABORATOR_LOGOS.forEach(function (logo) {
       source.appendChild(buildLogoCard(logo));
     });
 
@@ -774,7 +783,6 @@
     return marquee;
   }
 
-  /** Same motion language as Clients under Hero: translateY(-290px) scale(0.95) → rest. */
   function updateReveal() {
     var section = document.getElementById(SECTION_ID);
     var panel = section && section.querySelector(".bh-collaborators__panel");
@@ -796,7 +804,6 @@
 
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
     var servicesRect = services.getBoundingClientRect();
-    // 0 = still fully covered by Services box; 1 = fully revealed (Clients-like)
     var start = vh * 0.92;
     var end = vh * 0.28;
     var progress = clamp((start - servicesRect.bottom) / (start - end), 0, 1);
@@ -806,7 +813,6 @@
     var scale = 0.95 + progress * 0.05;
     panel.style.transform =
       "translate3d(0, " + y + "px, 0) scale(" + scale + ")";
-    // Keep Main gap cancelled and reclaim tuck space while lifting
     section.style.marginBottom = -(mainGap + (1 - progress) * lift) + "px";
   }
 
@@ -849,6 +855,40 @@
     return panel;
   }
 
+  function setTitle(section) {
+    var label = section.querySelector(".bh-collaborators__label");
+    if (!label) return;
+    var icon = label.querySelector(".bh-collaborators__label-icon");
+    label.textContent = "";
+    if (icon) label.appendChild(icon);
+    else {
+      icon = document.createElement("span");
+      icon.className = "bh-collaborators__label-icon";
+      icon.setAttribute("aria-hidden", "true");
+      label.appendChild(icon);
+    }
+    label.appendChild(document.createTextNode(TITLE));
+  }
+
+  function needsLogoRefresh(section) {
+    var logos = section.querySelectorAll(
+      ".bh-clients-marquee__track-source [data-bh-client-logo]",
+    );
+    if (logos.length !== BRAND_COLLABORATOR_LOGOS.length) return true;
+    if (!section.querySelector('img[src*="brand-collaborators/myntra.png?v=6"]'))
+      return true;
+    if (!section.querySelector('img[src*="brand-collaborators/boltt.png"]'))
+      return true;
+    if (!section.querySelector('img[src*="brand-collaborators/licious.png"]'))
+      return true;
+    if (!section.querySelector('img[src*="brand-collaborators/zomato.png"]'))
+      return true;
+    if (section.querySelector('img[src*="collaborators/vogue.png"]'))
+      return true;
+    if (section.querySelector('img[src$=".svg"]')) return true;
+    return false;
+  }
+
   function ensureCollaborators() {
     if (mutating) return;
     mutating = true;
@@ -859,16 +899,8 @@
       var existing = document.getElementById(SECTION_ID);
       if (existing) {
         ensurePanel(existing);
-        var source = existing.querySelector(".bh-clients-marquee__track-source");
-        var logos = existing.querySelectorAll(
-          ".bh-clients-marquee__track-source [data-bh-client-logo]",
-        );
-        if (
-          !source ||
-          logos.length !== COLLABORATOR_LOGOS.length ||
-          !existing.querySelector('img[src*="collaborators/vogue.png"]') ||
-          !existing.querySelector(".bh-client-logo-card--lg")
-        ) {
+        setTitle(existing);
+        if (needsLogoRefresh(existing)) {
           var row = existing.querySelector(".bh-collaborators__logos");
           if (row) {
             row.innerHTML = "";
@@ -877,7 +909,6 @@
         } else {
           syncClones(existing.querySelector(".bh-clients-marquee"));
         }
-        // Always keep as the sibling immediately after Services - never inside it.
         if (existing.previousElementSibling !== services) {
           services.parentNode.insertBefore(existing, services.nextSibling);
         }
@@ -896,7 +927,7 @@
         '<div class="bh-collaborators__top">' +
         '<p id="collaborators-title" class="bh-collaborators__label">' +
         '<span class="bh-collaborators__label-icon" aria-hidden="true"></span>' +
-        "Collaborators" +
+        TITLE +
         "</p>" +
         "</div>" +
         '<div class="bh-collaborators__logos bh-clients-logo-row"></div>' +
@@ -944,6 +975,290 @@
         }, 200);
       }).observe(document.body, { childList: true, subtree: true });
     }
+  }
+
+  window.__bhAfterHydration(init);
+})();
+
+
+/* --- client-featured-on.js --- */
+/**
+ * Client Featured On - press/publication logos after the Work/Projects section.
+ * Reuses the collaborators marquee visual system with the former Collaborators logos.
+ */
+(function () {
+  "use strict";
+
+  var SECTION_ID = "client-featured-on";
+  var TITLE = "Client Featured On";
+  var mutating = false;
+
+  var FEATURED_LOGOS = [
+    { src: "assets/icons/clients/collaborators/vogue.png?v=2", alt: "Vogue" },
+    {
+      src: "assets/icons/clients/collaborators/nyt.png?v=2",
+      alt: "The New York Times",
+      scale: "lg",
+    },
+    {
+      src: "assets/icons/clients/collaborators/yc.png?v=2",
+      alt: "Y Combinator",
+      scale: "lg",
+    },
+    { src: "assets/icons/clients/collaborators/femina.png?v=2", alt: "Femina" },
+    {
+      src: "assets/icons/clients/collaborators/forbes.png?v=2",
+      alt: "Forbes 30 Under 30",
+    },
+    {
+      src: "assets/icons/clients/collaborators/economist.png?v=2",
+      alt: "The Economist",
+      scale: "lg",
+    },
+  ];
+
+  function getProjects() {
+    return (
+      document.getElementById("projects") ||
+      document.querySelector('section[data-framer-name="Projects"]')
+    );
+  }
+
+  function syncClones(marquee) {
+    if (!marquee) return;
+    var source = marquee.querySelector(".bh-clients-marquee__track-source");
+    var cloneWrap = marquee.querySelector(".bh-clients-marquee__track-clone");
+    if (!source || !cloneWrap) return;
+
+    cloneWrap.innerHTML = "";
+    Array.prototype.forEach.call(source.children, function (child) {
+      var clone = child.cloneNode(true);
+      clone.setAttribute("data-bh-clients-clone", "true");
+      cloneWrap.appendChild(clone);
+    });
+  }
+
+  function buildLogoCard(logo) {
+    var card = document.createElement("div");
+    card.className = "bh-client-logo-card";
+    if (logo.scale) {
+      card.className += " bh-client-logo-card--" + logo.scale;
+    }
+    card.setAttribute("data-bh-client-logo", "true");
+
+    var img = document.createElement("img");
+    img.src = logo.src;
+    img.alt = logo.alt;
+    img.decoding = "async";
+    img.loading = "eager";
+    img.className = "bh-client-logo-card__img";
+
+    card.appendChild(img);
+    return card;
+  }
+
+  function buildMarquee() {
+    var marquee = document.createElement("div");
+    marquee.className = "bh-clients-marquee";
+    marquee.setAttribute("data-bh-clients-marquee", "true");
+    marquee.setAttribute("aria-label", TITLE);
+
+    var viewport = document.createElement("div");
+    viewport.className = "bh-clients-marquee__viewport";
+
+    var track = document.createElement("div");
+    track.className = "bh-clients-marquee__track";
+
+    var source = document.createElement("div");
+    source.className = "bh-clients-marquee__track-source";
+    FEATURED_LOGOS.forEach(function (logo) {
+      source.appendChild(buildLogoCard(logo));
+    });
+
+    var cloneWrap = document.createElement("div");
+    cloneWrap.className = "bh-clients-marquee__track-clone";
+    cloneWrap.setAttribute("aria-hidden", "true");
+
+    track.appendChild(source);
+    track.appendChild(cloneWrap);
+    viewport.appendChild(track);
+    marquee.appendChild(viewport);
+    syncClones(marquee);
+    return marquee;
+  }
+
+  function ensurePanel(section) {
+    var panel = section.querySelector(".bh-collaborators__panel");
+    if (panel) return panel;
+
+    var inner = section.querySelector(".bh-collaborators__inner");
+    if (!inner) return null;
+
+    panel = document.createElement("div");
+    panel.className = "bh-collaborators__panel";
+    section.insertBefore(panel, inner);
+    panel.appendChild(inner);
+    return panel;
+  }
+
+  function needsLogoRefresh(section) {
+    var logos = section.querySelectorAll(
+      ".bh-clients-marquee__track-source [data-bh-client-logo]",
+    );
+    if (logos.length !== FEATURED_LOGOS.length) return true;
+    if (!section.querySelector('img[src*="collaborators/vogue.png"]'))
+      return true;
+    if (!section.querySelector(".bh-client-logo-card--lg")) return true;
+    return false;
+  }
+
+  function resetPanelLayout(section) {
+    var panel = section && section.querySelector(".bh-collaborators__panel");
+    if (!panel) return;
+    panel.style.transform = "none";
+    panel.style.willChange = "auto";
+    section.style.marginBottom = "";
+  }
+
+  function ensureFeaturedOn() {
+    if (mutating) return;
+    mutating = true;
+    try {
+      var projects = getProjects();
+      if (!projects || !projects.parentNode) return;
+
+      var existing = document.getElementById(SECTION_ID);
+      if (existing) {
+        ensurePanel(existing);
+        resetPanelLayout(existing);
+        if (needsLogoRefresh(existing)) {
+          var row = existing.querySelector(".bh-collaborators__logos");
+          if (row) {
+            row.innerHTML = "";
+            row.appendChild(buildMarquee());
+          }
+        } else {
+          syncClones(existing.querySelector(".bh-clients-marquee"));
+        }
+        if (existing.previousElementSibling !== projects) {
+          projects.parentNode.insertBefore(existing, projects.nextSibling);
+        }
+        return;
+      }
+
+      var section = document.createElement("section");
+      section.id = SECTION_ID;
+      section.className = "bh-collaborators bh-client-featured";
+      section.setAttribute("data-bh-client-featured", "true");
+      section.setAttribute("aria-labelledby", "client-featured-title");
+      section.innerHTML =
+        '<div class="bh-collaborators__panel">' +
+        '<div class="bh-collaborators__inner">' +
+        '<div class="bh-collaborators__top">' +
+        '<p id="client-featured-title" class="bh-collaborators__label">' +
+        '<span class="bh-collaborators__label-icon" aria-hidden="true"></span>' +
+        TITLE +
+        "</p>" +
+        "</div>" +
+        '<div class="bh-collaborators__logos bh-clients-logo-row"></div>' +
+        "</div>" +
+        "</div>";
+
+      var logosHost = section.querySelector(".bh-collaborators__logos");
+      logosHost.appendChild(buildMarquee());
+
+      projects.parentNode.insertBefore(section, projects.nextSibling);
+      resetPanelLayout(section);
+    } finally {
+      mutating = false;
+    }
+  }
+
+  function init() {
+    ensureFeaturedOn();
+    [700, 2000, 4500].forEach(function (ms) {
+      setTimeout(ensureFeaturedOn, ms);
+    });
+
+    if ("MutationObserver" in window && document.body) {
+      var timer = null;
+      var scheduling = false;
+      new MutationObserver(function (mutations) {
+        if (scheduling || mutating) return;
+        var relevant = mutations.some(function (m) {
+          if (
+            m.target &&
+            m.target.closest &&
+            (m.target.closest("#" + SECTION_ID) ||
+              m.target.closest("[data-bh-client-featured]"))
+          ) {
+            return false;
+          }
+          return true;
+        });
+        if (!relevant) return;
+        scheduling = true;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          scheduling = false;
+          ensureFeaturedOn();
+        }, 200);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.__bhAfterHydration(init);
+})();
+
+
+/* --- marquee-keepalive.js --- */
+/**
+ * Keep CSS marquees running after tab switches, resize, and sticky hover on touch.
+ */
+(function () {
+  "use strict";
+
+  function restartTrack(track) {
+    if (!track) return;
+    track.style.animation = "none";
+    // Force reflow so the animation restarts cleanly.
+    void track.offsetWidth;
+    track.style.animation = "";
+  }
+
+  function reviveAll() {
+    document
+      .querySelectorAll(
+        ".bh-clients-marquee__track, .bh-testimonials-marquee__track",
+      )
+      .forEach(restartTrack);
+  }
+
+  function init() {
+    if (window.__bhMarqueeKeepaliveBound) return;
+    window.__bhMarqueeKeepaliveBound = true;
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") return;
+      reviveAll();
+    });
+    window.addEventListener("pageshow", reviveAll);
+    window.addEventListener("focus", reviveAll);
+    window.addEventListener(
+      "orientationchange",
+      function () {
+        window.setTimeout(reviveAll, 180);
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      "resize",
+      function () {
+        window.clearTimeout(window.__bhMarqueeResizeTimer);
+        window.__bhMarqueeResizeTimer = window.setTimeout(reviveAll, 220);
+      },
+      { passive: true },
+    );
   }
 
   window.__bhAfterHydration(init);
@@ -1446,7 +1761,7 @@
     '<div class="strategy-call__metric strategy-call__metric--rating"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>5/5 Rated</strong><small>On Topmate</small></span></div>' +
     '<div class="strategy-call__metric strategy-call__metric--top"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>Top 5%</strong><small>Topmate</small></span></div>' +
     '<div class="strategy-call__metric strategy-call__metric--bookings"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>13</strong><small>Bookings</small></span></div>' +
-    '<div class="strategy-call__metric strategy-call__metric--views"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>243M+</strong><small>Views generated</small></span></div>' +
+    '<div class="strategy-call__metric strategy-call__metric--views"><span class="strategy-call__metric-icon" aria-hidden="true"></span><span><strong>500M+</strong><small>Views generated</small></span></div>' +
     "</div>" +
     "</div>" +
     "</section>";
@@ -1466,7 +1781,15 @@
       document.getElementById("quote-bridge") || pricing;
 
     var section = document.getElementById("strategy-call");
-    if (section && section.nextElementSibling === anchor) return;
+    if (section) {
+      var views = section.querySelector(
+        ".strategy-call__metric--views strong",
+      );
+      if (views && /243/i.test(views.textContent || "")) {
+        views.textContent = "500M+";
+      }
+      if (section.nextElementSibling === anchor) return;
+    }
 
     mutating = true;
     try {
@@ -2119,6 +2442,7 @@
       ["#cta-banner, section[data-framer-name='StrategyCTA']", "cta-banner"],
       ["#strategy-call, section[data-framer-name='StrategyCall']", "strategy-call"],
       ["#collaborators, [data-bh-collaborators]", "collaborators"],
+      ["#client-featured-on, [data-bh-client-featured]", "client-featured-on"],
     ];
     map.forEach(function (pair) {
       var el = document.querySelector(pair[0]);

@@ -277,8 +277,8 @@ section[data-framer-name="Hero"] .bh-hero-brand__word {
   margin: 0 !important;
   color: #fff !important;
   font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
-  /* Slightly larger brand presence */
-  font-size: clamp(52px, 13.4cqi, 112px) !important;
+  /* Larger desktop brand presence */
+  font-size: clamp(64px, 15.2cqi, 132px) !important;
   font-weight: 500 !important;
   letter-spacing: 0.02em !important;
   line-height: 0.9 !important;
@@ -320,14 +320,14 @@ section[data-framer-name="Hero"] .bh-hero-tagline::before {
   background: rgba(255, 255, 255, 0.85);
 }
 
-/* Right 45%: balanced inset - small right edge padding, modest top */
+/* Right 45%: body copy anchored to the bottom of the hero frame */
 section[data-framer-name="Hero"] .framer-hsxobt {
   grid-column: 2;
   grid-row: 1;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: flex-start !important;
-  place-content: flex-start stretch !important;
+  justify-content: flex-end !important;
+  place-content: flex-end stretch !important;
   align-items: stretch !important;
   align-self: stretch !important;
   width: 100% !important;
@@ -336,7 +336,8 @@ section[data-framer-name="Hero"] .framer-hsxobt {
   min-width: 0 !important;
   min-height: 0 !important;
   gap: 0 !important;
-  padding: clamp(28px, 4.5vh, 52px) clamp(12px, 1.8vw, 24px) 0 clamp(4px, 0.8vw, 12px) !important;
+  padding: 0 clamp(12px, 1.8vw, 24px) clamp(8px, 1.5vh, 16px)
+    clamp(4px, 0.8vw, 12px) !important;
   overflow: visible !important;
   box-sizing: border-box !important;
 }
@@ -347,10 +348,11 @@ section[data-framer-name="Hero"] .bh-hero-copy {
   justify-content: flex-start;
   gap: 0;
   width: 100%;
-  max-width: 100%;
+  max-width: min(100%, 34rem);
   height: auto;
   min-height: 0;
   margin: 0;
+  margin-top: auto;
   padding: 0;
   color: rgba(255, 255, 255, 0.9);
   z-index: 2;
@@ -369,13 +371,11 @@ section[data-framer-name="Hero"] .bh-hero-copy__body {
   flex: 0 0 auto;
 }
 
-section[data-framer-name="Hero"] .bh-hero-copy__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(12px, 1.25vw, 18px);
-  flex: 0 0 auto;
-  width: 100%;
+/* Philosophy/quote removed from Hero - never leave empty placeholders */
+section[data-framer-name="Hero"] .bh-hero-copy__intro,
+section[data-framer-name="Hero"] .bh-hero-copy__label,
+section[data-framer-name="Hero"] .bh-hero-copy__quote {
+  display: none !important;
 }
 
 section[data-framer-name="Hero"] .bh-hero-copy__label {
@@ -422,36 +422,36 @@ section[data-framer-name="Hero"] .bh-hero-copy__quote::after {
 section[data-framer-name="Hero"] .bh-hero-copy__body {
   width: 100%;
   margin-top: 0;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.72);
   font-family: "Jost", "Inter", sans-serif;
-  font-size: clamp(14px, 1.15vw, 16.5px);
+  font-size: clamp(15px, 1.25vw, 17.5px);
   font-weight: 400;
   letter-spacing: 0.015em;
-  line-height: 1.7;
+  line-height: 1.72;
   max-width: 100%;
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
 }
 
-/* Intentional space between quote and body - not cramped, not sparse */
+/* Intentional space between the two body paragraphs */
 section[data-framer-name="Hero"] .bh-hero-copy > .bh-hero-copy__body:first-of-type {
-  margin-top: clamp(28px, 3.2vw, 44px);
+  margin-top: 0;
 }
 
 section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
-  margin-top: clamp(16px, 1.5vw, 22px);
+  margin-top: clamp(18px, 1.8vw, 26px);
   padding-top: 0;
   border-top: none;
 }
 
-/* Founder card: a little more air above it */
+/* Founder card: balanced air under brand/tagline (no philosophy column to match) */
 section[data-framer-name="Hero"] .framer-13u7xh5 > .ssr-variant,
 section[data-framer-name="Hero"] .framer-13u7xh5 > .framer-1vjzos2-container {
   width: fit-content !important;
   max-width: 100% !important;
   margin: auto 0 0 !important;
-  padding-top: clamp(72px, 11vh, 132px) !important;
+  padding-top: clamp(40px, 7vh, 88px) !important;
   align-self: flex-start !important;
   flex: 0 0 auto;
 }
@@ -619,6 +619,10 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
     padding: 0 !important;
   }
 
+  section[data-framer-name="Hero"] .bh-hero-copy {
+    margin-top: 0;
+  }
+
   /* Founder card always last on stacked layouts */
   section[data-framer-name="Hero"] .framer-1kxwov3 > .ssr-variant,
   section[data-framer-name="Hero"] .framer-1kxwov3 > .framer-1vjzos2-container {
@@ -735,12 +739,13 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
     margin: 0;
     align-self: flex-start;
     text-align: justify;
-    gap: 26px;
+    gap: 18px;
   }
 
-  section[data-framer-name="Hero"] .bh-hero-copy__intro {
-    gap: 16px;
-    max-width: 100%;
+  section[data-framer-name="Hero"] .bh-hero-copy__intro,
+  section[data-framer-name="Hero"] .bh-hero-copy__label,
+  section[data-framer-name="Hero"] .bh-hero-copy__quote {
+    display: none !important;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__label {
@@ -856,7 +861,7 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
   }
 
   section[data-framer-name="Hero"] .bh-hero-brand__word {
-    font-size: clamp(28px, 8.2vw, 38px) !important;
+    font-size: clamp(30px, 8.8vw, 42px) !important;
     line-height: 0.96 !important;
     letter-spacing: -0.05em !important;
   }
@@ -875,27 +880,16 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
     margin: 0;
     align-self: flex-start;
     text-align: justify;
-    gap: 26px;
+    gap: 18px;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__intro {
-    gap: 16px;
-    max-width: 100%;
+    display: none !important;
   }
 
-  section[data-framer-name="Hero"] .bh-hero-copy__label {
-    margin-bottom: 4px;
-    text-align: left;
-  }
-
+  section[data-framer-name="Hero"] .bh-hero-copy__label,
   section[data-framer-name="Hero"] .bh-hero-copy__quote {
-    font-family: "Playfair Display", "Times New Roman", Georgia, serif;
-    font-size: clamp(15px, 4.2vw, 18px);
-    font-style: italic;
-    font-weight: 500;
-    line-height: 1.45;
-    text-align: justify;
-    max-width: 100%;
+    display: none !important;
   }
 
   section[data-framer-name="Hero"] .bh-hero-copy__body {
@@ -1000,7 +994,7 @@ section[data-framer-name="Hero"] .framer-vAymd .framer-X7cbd.framer-hhh5z2 {
 
 @media (max-width: 479.98px) {
   section[data-framer-name="Hero"] .bh-hero-brand__word {
-    font-size: clamp(26px, 7.6vw, 34px) !important;
+    font-size: clamp(28px, 8.2vw, 38px) !important;
   }
 
   section[data-framer-name="Hero"] .framer-1kxwov3 {
@@ -1570,8 +1564,9 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.25;
+  white-space: normal;
+  max-width: 100%;
 }
 
 .bh-work-card__title {
@@ -2753,8 +2748,10 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   height: 100% !important;
 }
 
-.bh-testimonials-marquee:hover .bh-testimonials-marquee__track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .bh-testimonials-marquee:hover .bh-testimonials-marquee__track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes bh-testimonials-rtl {
@@ -2763,6 +2760,18 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   }
   to {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/*
+  Our Clients: Framer scroll-tucks this block under Hero (translateY(-290px) scale).
+  On tablet that peek-from-behind feels wrong — keep the section in rest layout.
+  Desktop (≥1200px) keeps the original Framer reveal.
+*/
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-7u37s9[data-framer-name="Clients"] {
+    transform: none !important;
+    will-change: auto !important;
   }
 }
 
@@ -2796,9 +2805,9 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
 .bh-clients-marquee__track {
   display: flex;
   flex-flow: row nowrap;
-  align-items: stretch;
+  align-items: center;
   width: max-content;
-  gap: 4px;
+  gap: 12px;
   will-change: transform;
   animation: bh-clients-rtl 28s linear infinite;
 }
@@ -2807,18 +2816,18 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
 .bh-clients-marquee__track-clone {
   display: flex;
   flex-flow: row nowrap;
-  align-items: stretch;
-  gap: 4px;
+  align-items: center;
+  gap: 12px;
 }
 
 .bh-clients-marquee__track-source > *,
 .bh-clients-marquee__track-clone > * {
-  flex: 0 0 clamp(148px, 18vw, 220px) !important;
-  width: clamp(148px, 18vw, 220px) !important;
+  flex: 0 0 clamp(152px, 15vw, 196px) !important;
+  width: clamp(152px, 15vw, 196px) !important;
+  height: clamp(84px, 8.5vw, 100px) !important;
   max-width: none !important;
-  height: auto !important;
-  aspect-ratio: 1.36 / 1;
-  place-self: stretch !important;
+  aspect-ratio: auto !important;
+  place-self: center !important;
 }
 
 .bh-clients-marquee__track-source > * > *,
@@ -2839,7 +2848,7 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  padding: clamp(22px, 3vw, 36px);
+  padding: clamp(16px, 2vw, 24px);
   background: #fff;
   border-radius: 14px;
   overflow: hidden;
@@ -2849,14 +2858,16 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   display: block;
   width: auto;
   height: auto;
-  max-width: 76%;
-  max-height: 46%;
+  max-width: 82%;
+  max-height: 64%;
   object-fit: contain;
   object-position: center;
 }
 
-.bh-clients-marquee:hover .bh-clients-marquee__track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .bh-clients-marquee:hover .bh-clients-marquee__track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes bh-clients-rtl {
@@ -2875,14 +2886,37 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   }
 }
 
+@media (max-width: 809.98px) {
+  .bh-clients-marquee__track,
+  .bh-clients-marquee__track-source,
+  .bh-clients-marquee__track-clone {
+    gap: 10px;
+  }
+
+  .bh-clients-marquee__track-source > *,
+  .bh-clients-marquee__track-clone > * {
+    flex: 0 0 clamp(132px, 38vw, 164px) !important;
+    width: clamp(132px, 38vw, 164px) !important;
+    height: clamp(72px, 20vw, 88px) !important;
+  }
+
+  .bh-client-logo-card {
+    padding: 14px;
+  }
+
+  .bh-client-logo-card__img {
+    max-width: 76%;
+    max-height: 58%;
+  }
+}
+
 /*
-  Collaborators - sibling BELOW Services (not inside it).
-  Mirrors Hero → Clients: tucked under the Services box and scroll-revealed
-  with translateY + scale from behind that covering layer.
+  Brand Collaborators - sibling BELOW Services (not inside it).
+  Mirrors Hero → Clients: tucked under the Services box and scroll-revealed.
 */
 #services.framer-8d5aox,
 section#services[data-framer-name="Services"] {
-  /* Stacking only - Services stays the covering “box” over Collaborators */
+  /* Stacking only - Services stays the covering box over Brand Collaborators */
   z-index: 2;
 }
 
@@ -2969,34 +3003,43 @@ section#services[data-framer-name="Services"] {
   overflow: hidden;
 }
 
-/* Slightly larger press logos than Clients */
+/* Press / collaborator logos - same compact in-card scale as Clients */
+.bh-collaborators .bh-clients-marquee__track,
+.bh-collaborators .bh-clients-marquee__track-source,
+.bh-collaborators .bh-clients-marquee__track-clone {
+  gap: 12px;
+  align-items: center;
+}
+
 .bh-collaborators .bh-clients-marquee__track-source > *,
 .bh-collaborators .bh-clients-marquee__track-clone > * {
-  flex: 0 0 clamp(168px, 20vw, 252px) !important;
-  width: clamp(168px, 20vw, 252px) !important;
+  flex: 0 0 clamp(156px, 15.5vw, 200px) !important;
+  width: clamp(156px, 15.5vw, 200px) !important;
+  height: clamp(86px, 8.8vw, 104px) !important;
+  aspect-ratio: auto !important;
 }
 
 .bh-collaborators .bh-client-logo-card {
-  padding: clamp(16px, 2.2vw, 26px);
+  padding: clamp(16px, 2vw, 24px);
 }
 
 .bh-collaborators .bh-client-logo-card__img {
-  width: 100%;
-  height: 100%;
-  max-width: 92%;
-  max-height: 78%;
+  width: auto;
+  height: auto;
+  max-width: 82%;
+  max-height: 64%;
   object-fit: contain;
   object-position: center;
 }
 
-/* Wordmark logos that read small at default - scale them up in-card */
+/* Wordmark logos that read small at default - a touch larger, still padded */
 .bh-collaborators .bh-client-logo-card--lg {
-  padding: clamp(10px, 1.4vw, 16px);
+  padding: clamp(12px, 1.4vw, 18px);
 }
 
 .bh-collaborators .bh-client-logo-card--lg .bh-client-logo-card__img {
-  max-width: 98%;
-  max-height: 90%;
+  max-width: 90%;
+  max-height: 76%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3025,8 +3068,134 @@ section#services[data-framer-name="Services"] {
 
   .bh-collaborators .bh-clients-marquee__track-source > *,
   .bh-collaborators .bh-clients-marquee__track-clone > * {
-    flex: 0 0 clamp(148px, 44vw, 200px) !important;
-    width: clamp(148px, 44vw, 200px) !important;
+    flex: 0 0 clamp(136px, 40vw, 172px) !important;
+    width: clamp(136px, 40vw, 172px) !important;
+    height: clamp(74px, 21vw, 90px) !important;
+  }
+}
+
+/*
+  Client Featured On - same white logo cards as Our Clients marquee.
+*/
+section[data-framer-name="Projects"].framer-hv8rku:has(+ #client-featured-on),
+section[data-framer-name="Projects"]:has(+ .bh-client-featured),
+section[data-framer-name="Projects"]:has(+ #client-featured-on) {
+  margin-bottom: 0 !important;
+  position: relative;
+  z-index: 2;
+}
+
+.bh-client-featured.bh-collaborators,
+#client-featured-on.bh-collaborators {
+  z-index: 1;
+  margin-top: -190px;
+  /* Main gap (190) + extra pull so the next section sits tight under the logos */
+  margin-bottom: -300px !important;
+  padding: 0;
+  background: transparent;
+  color: #0a0a0a;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.bh-client-featured .bh-collaborators__panel,
+#client-featured-on .bh-collaborators__panel {
+  transform: none !important;
+  will-change: auto;
+  /* No bottom pad — tight against the next section */
+  padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 36px) 0 !important;
+}
+
+.bh-client-featured .bh-clients-marquee__track,
+.bh-client-featured .bh-clients-marquee__track-source,
+.bh-client-featured .bh-clients-marquee__track-clone,
+#client-featured-on .bh-clients-marquee__track,
+#client-featured-on .bh-clients-marquee__track-source,
+#client-featured-on .bh-clients-marquee__track-clone {
+  gap: 12px;
+  align-items: center;
+}
+
+.bh-client-featured .bh-clients-marquee__track-source > *,
+.bh-client-featured .bh-clients-marquee__track-clone > *,
+#client-featured-on .bh-clients-marquee__track-source > *,
+#client-featured-on .bh-clients-marquee__track-clone > * {
+  flex: 0 0 clamp(176px, 17vw, 228px) !important;
+  width: clamp(176px, 17vw, 228px) !important;
+  height: clamp(100px, 10.5vw, 128px) !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  place-self: center !important;
+}
+
+.bh-client-featured .bh-client-logo-card,
+#client-featured-on .bh-client-logo-card {
+  background: #fff !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: clamp(8px, 1vw, 12px) !important;
+  overflow: hidden !important;
+}
+
+.bh-client-featured .bh-client-logo-card--lg,
+#client-featured-on .bh-client-logo-card--lg {
+  padding: clamp(6px, 0.8vw, 10px) !important;
+}
+
+.bh-client-featured .bh-client-logo-card__img,
+#client-featured-on .bh-client-logo-card__img {
+  max-width: 94%;
+  max-height: 86%;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+
+.bh-client-featured .bh-client-logo-card--lg .bh-client-logo-card__img,
+#client-featured-on .bh-client-logo-card--lg .bh-client-logo-card__img {
+  max-width: 96%;
+  max-height: 90%;
+}
+
+.bh-client-featured .bh-collaborators__logos,
+#client-featured-on .bh-collaborators__logos {
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .bh-client-featured.bh-collaborators,
+  #client-featured-on.bh-collaborators {
+    margin-top: -120px;
+    margin-bottom: -200px !important;
+  }
+
+  .bh-client-featured .bh-collaborators__panel,
+  #client-featured-on .bh-collaborators__panel {
+    padding: clamp(32px, 4.5vw, 48px) clamp(20px, 4vw, 36px) 0 !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .bh-client-featured.bh-collaborators,
+  #client-featured-on.bh-collaborators {
+    margin-top: -50px;
+    margin-bottom: -100px !important;
+  }
+
+  .bh-client-featured .bh-collaborators__panel,
+  #client-featured-on .bh-collaborators__panel {
+    padding: 28px 18px 0 !important;
+  }
+
+  .bh-client-featured .bh-clients-marquee__track-source > *,
+  .bh-client-featured .bh-clients-marquee__track-clone > *,
+  #client-featured-on .bh-clients-marquee__track-source > *,
+  #client-featured-on .bh-clients-marquee__track-clone > * {
+    flex: 0 0 clamp(152px, 44vw, 192px) !important;
+    width: clamp(152px, 44vw, 192px) !important;
+    height: clamp(88px, 24vw, 108px) !important;
   }
 }
 
