@@ -2177,7 +2177,7 @@
   window.__brandhiveContactFormLoaded = true;
 
   var SECTION_ID = "contact";
-  var TO_EMAIL = "saakshi@brandhivesocials.com";
+  var TO_EMAIL = "saakshvijadhav@gmail.com";
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + TO_EMAIL;
   var FORM_VERSION = "9";
 
