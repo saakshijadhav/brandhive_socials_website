@@ -103,7 +103,7 @@ body {
    layout/media helpers live here to avoid UI regressions. */
 
 html {
-  scroll-padding-top: 96px;
+  scroll-padding-top: var(--bh-header-height, 60px);
   scroll-behavior: smooth;
 }
 
@@ -1439,8 +1439,8 @@ section[data-framer-name="Projects"] a.framer-p1ypN {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  width: min(100%, 1180px);
-  max-width: 1180px;
+  width: 100%;
+  max-width: none;
   margin-top: 0;
   margin-left: auto;
   margin-right: auto;
@@ -2840,18 +2840,7 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   }
 }
 
-/*
-  Our Clients: Framer scroll-tucks this block under Hero (translateY(-290px) scale).
-  On tablet that peek-from-behind feels wrong — keep the section in rest layout.
-  Desktop (≥1200px) keeps the original Framer reveal.
-*/
-@media (min-width: 810px) and (max-width: 1199.98px) {
-  .framer-7u37s9[data-framer-name="Clients"] {
-    transform: none !important;
-    will-change: auto !important;
-  }
-}
-
+/* Clients use the existing Framer reveal at every breakpoint. */
 /* Clients logos: infinite horizontal marquee */
 .framer-7u37s9[data-framer-name="Clients"] .framer-1wou3v3.bh-clients-logo-row {
   display: block !important;
@@ -3167,7 +3156,7 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
   z-index: 1;
   margin-top: -190px;
   /* Main gap (190) + extra pull so the next section sits tight under the logos */
-  margin-bottom: -300px !important;
+  margin-bottom: -190px;
   padding: 0;
   background: transparent;
   color: #0a0a0a;
@@ -3177,8 +3166,7 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
 
 .bh-client-featured .bh-collaborators__panel,
 #client-featured-on .bh-collaborators__panel {
-  transform: none !important;
-  will-change: auto;
+  will-change: transform;
   /* No bottom pad — tight against the next section */
   padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 36px) 0 !important;
 }
@@ -3245,7 +3233,7 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
   .bh-client-featured.bh-collaborators,
   #client-featured-on.bh-collaborators {
     margin-top: -120px;
-    margin-bottom: -200px !important;
+    margin-bottom: -120px;
   }
 
   .bh-client-featured .bh-collaborators__panel,
@@ -3258,8 +3246,8 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
   .bh-client-featured.bh-collaborators,
   #client-featured-on.bh-collaborators {
     /* Leave a little air above and below (Main gap is 50px) */
-    margin-top: -28px;
-    margin-bottom: -28px !important;
+    margin-top: -50px;
+    margin-bottom: -50px;
   }
 
   .bh-client-featured .bh-collaborators__panel,
@@ -6954,3 +6942,213 @@ div[data-layout-template="true"].framer-8QVl3 {
 }
 
 
+
+/* Keep the video-free first screen black; Clients is a separate white panel. */
+section[data-framer-name="Hero"] {
+  background: #fff !important;
+}
+section[data-framer-name="Hero"] > [data-framer-name="First screen"] video,
+section[data-framer-name="Hero"] > [data-framer-name="First screen"] [data-framer-name="Video"],
+section[data-framer-name="Hero"] > [data-framer-name="First screen"] .framer-1on14o5-container {
+  display: none !important;
+}
+section[data-framer-name="Hero"] > [data-framer-name="First screen"] .framer-Tl0Oq {
+  background: #000 !important;
+}
+section[data-framer-name="Hero"] > [data-framer-name="First screen"] [style*="rR6HYXBrMmX4cRpXfXUOvpvpB0"] {
+  display: none !important;
+  background-image: none !important;
+}
+section[data-framer-name="Hero"] [data-framer-name="Clients"] {
+  background: #fff !important;
+  color: #0a0a0a;
+}
+
+/* The rule follows the first and last rendered words, not container padding. */
+section[data-framer-name="Hero"] .bh-hero-copy {
+  position: relative;
+  border-inline-start: none;
+  padding-inline-start: clamp(16px, 1.6vw, 24px);
+  padding-block: 0;
+}
+section[data-framer-name="Hero"] .bh-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: var(--bh-copy-rule-top, 0px);
+  height: var(--bh-copy-rule-height, 100%);
+  width: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+/* Fill the first viewport while keeping the rounded card clear of its bottom edge.
+   Content can grow on short screens without clipping. */
+section[data-framer-name="Hero"] > [data-framer-name="First screen"] {
+  --bh-hero-frame-inset: 0px;
+  --bh-hero-bottom-gutter: 0px; /* The frame already supplies equal side/bottom insets. */
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  padding-top: var(--bh-header-height, 60px) !important;
+  padding-bottom: var(--bh-hero-bottom-gutter) !important;
+  box-sizing: border-box !important;
+}
+section[data-framer-name="Hero"] .framer-n6szvs {
+  min-height: calc(100vh - var(--bh-header-height, 60px) - var(--bh-hero-bottom-gutter)) !important;
+  min-height: calc(100svh - var(--bh-header-height, 60px) - var(--bh-hero-bottom-gutter)) !important;
+  height: auto !important;
+  flex: 1 0 auto !important;
+}
+section[data-framer-name="Hero"] .framer-1kxwov3 {
+  min-height: calc(100vh - var(--bh-header-height, 60px) - var(--bh-hero-frame-inset) - var(--bh-hero-bottom-gutter)) !important;
+  min-height: calc(100svh - var(--bh-header-height, 60px) - var(--bh-hero-frame-inset) - var(--bh-hero-bottom-gutter)) !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+@media (min-width: 1200px) {
+  section[data-framer-name="Hero"] > [data-framer-name="First screen"] {
+    --bh-hero-frame-inset: 4px;
+  }
+}
+@media (max-width: 1199.98px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 {
+    justify-content: space-between !important;
+  }
+}
+@media (max-width: 809.98px) and (max-height: 700px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 {
+    padding-top: 24px !important;
+    gap: 16px !important;
+  }
+  section[data-framer-name="Hero"] .framer-13u7xh5 {
+    gap: 16px !important;
+  }
+}
+/* Short landscape screens keep readable copy beside the brand instead of clipping. */
+@media (min-width: 568px) and (max-width: 1199.98px) and (max-height: 550px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    padding: 24px 28px !important;
+    gap: 24px !important;
+    place-content: stretch !important;
+  }
+  section[data-framer-name="Hero"] .framer-13u7xh5 {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100% !important;
+    gap: 12px !important;
+  }
+  section[data-framer-name="Hero"] .framer-hsxobt {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .framer-1vjzos2-container {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end !important;
+    margin-top: 0 !important;
+  }
+  section[data-framer-name="Hero"] .bh-hero-brand__word {
+    font-size: clamp(34px, 6vw, 52px) !important;
+  }
+  section[data-framer-name="Hero"] .bh-hero-tagline {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+  section[data-framer-name="Hero"] .bh-hero-copy {
+    width: 100%;
+    max-width: none;
+    gap: 12px;
+  }
+  section[data-framer-name="Hero"] .bh-hero-copy__body {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+}
+
+/* More usable width for Work; preserve the same cards, photos, and interactions. */
+section[data-framer-name="Projects"] {
+  padding-inline: clamp(16px, 2.2vw, 40px) !important;
+  background: #f5f5f5;
+}
+section[data-framer-name="Projects"] .framer-4olikp {
+  width: 100% !important;
+  max-width: none !important;
+}
+.bh-work-grid { gap: clamp(16px, 1.5vw, 24px); }
+.bh-work-card__media { aspect-ratio: 1.6; }
+.bh-work-card__desc { max-width: 52ch; }
+@media (max-width: 809.98px) {
+  .bh-work-card__media { aspect-ratio: 1.55; }
+  .bh-work-grid { gap: 20px; }
+}
+
+/* Taller screens get larger type instead of stretching the gaps between groups. */
+@media (max-width: 1199.98px) and (min-height: 551px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 {
+    justify-content: space-around !important;
+    gap: clamp(20px, 3.5svh, 36px) !important;
+  }
+  section[data-framer-name="Hero"] .bh-hero-copy {
+    width: 100%;
+    max-width: 40rem;
+    gap: clamp(18px, 2.5svh, 26px);
+  }
+  section[data-framer-name="Hero"] .bh-hero-copy__body {
+    font-size: clamp(12.5px, 1.85svh, 18px);
+    line-height: 1.6;
+    text-align: left;
+  }
+}
+@media (min-width: 600px) and (max-width: 1199.98px) and (min-height: 551px) {
+  section[data-framer-name="Hero"] .bh-hero-copy__body {
+    font-size: clamp(17px, 2vw, 21px);
+  }
+  section[data-framer-name="Hero"] .bh-hero-tagline {
+    font-size: clamp(11px, 1.25vw, 14px);
+    letter-spacing: 0.14em;
+  }
+}
+@media (max-width: 599.98px) and (min-height: 701px) {
+  section[data-framer-name="Hero"] .framer-vAymd,
+  section[data-framer-name="Hero"] .framer-vAymd.framer-1wwdfxz {
+    max-width: min(100%, 280px) !important;
+  }
+  section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Name"] .framer-text {
+    font-size: 15px !important;
+    --framer-font-size: 15px !important;
+  }
+}
+/* Keep laptop-height viewports within the frame's outer bottom gutter. */
+@media (min-width: 1200px) and (max-height: 740px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 {
+    padding-block: clamp(32px, 7svh, 52px) !important;
+  }
+}
+
+@media (max-width: 599.98px) and (max-height: 700px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 {
+    padding-block: 20px !important;
+    gap: 16px !important;
+  }
+  section[data-framer-name="Hero"] .bh-hero-tagline {
+    margin-top: 10px;
+    padding-top: 12px;
+  }
+  section[data-framer-name="Hero"] .bh-hero-copy { gap: 16px; }
+}
+
+@media (max-width: 1199.98px) and (min-height: 551px) {
+  /* Flex gap owns paragraph spacing; avoid adding the legacy margins twice. */
+  section[data-framer-name="Hero"] .bh-hero-copy > .bh-hero-copy__body:first-of-type,
+  section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
+    margin-top: 0;
+  }
+}

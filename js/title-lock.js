@@ -6,14 +6,11 @@
   "use strict";
 
   var DESIRED =
-    "BrandHive Socials - LinkedIn Personal Branding for Founders";
+    "BrandHive Socials | LinkedIn Personal Branding for Founders";
 
-  function normalizeTitle(value) {
-    var next = String(value || "");
-    if (!next) return DESIRED;
-    if (/fabrica/i.test(next)) return DESIRED;
-    if (next.indexOf("BrandHive") === -1 && /studio/i.test(next)) return DESIRED;
-    return next;
+  // Every title write must use the same value, including Framer hydration.
+  function normalizeTitle() {
+    return DESIRED;
   }
 
   var proto = Document.prototype;
