@@ -6955,6 +6955,20 @@ section[data-framer-name="Hero"] > [data-framer-name="First screen"] .framer-1on
 section[data-framer-name="Hero"] > [data-framer-name="First screen"] .framer-Tl0Oq {
   background: #000 !important;
 }
+section[data-framer-name="Hero"] > [data-framer-name="First screen"]
+  .framer-Tl0Oq > .framer-143hdec-container > [aria-hidden="true"] {
+  background-color: #000 !important;
+  background-image: url("../assets/images/hero-wave.png?v=1") !important;
+  background-position: right top !important;
+  background-repeat: no-repeat !important;
+  background-size: 45% auto !important;
+}
+@media (max-width: 809.98px) {
+  section[data-framer-name="Hero"] > [data-framer-name="First screen"]
+    .framer-Tl0Oq > .framer-143hdec-container > [aria-hidden="true"] {
+    background-size: min(100%, 740px) auto !important;
+  }
+}
 section[data-framer-name="Hero"] > [data-framer-name="First screen"] [style*="rR6HYXBrMmX4cRpXfXUOvpvpB0"] {
   display: none !important;
   background-image: none !important;
