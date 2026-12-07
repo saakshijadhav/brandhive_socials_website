@@ -333,8 +333,9 @@
       }
     }
 
+    var finalSize = Math.max(28, Math.floor(best * 0.95));
     words.forEach(function (word) {
-      word.style.setProperty("font-size", best + "px", "important");
+      word.style.setProperty("font-size", finalSize + "px", "important");
     });
   }
 
