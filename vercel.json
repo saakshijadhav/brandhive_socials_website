@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node scripts/build-web3forms-config.mjs",
+  "outputDirectory": "dist"
+}

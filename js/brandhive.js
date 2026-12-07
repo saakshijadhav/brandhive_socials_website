@@ -2208,7 +2208,7 @@
 /* --- contact-form.js --- */
 /**
  * Contact form - injected just above the footer.
- * Validates fields, then emails Saakshi via FormSubmit (mailto fallback).
+ * Validates fields, then submits through Web3Forms (mailto fallback).
  */
 (function () {
   "use strict";
@@ -2217,9 +2217,10 @@
   window.__brandhiveContactFormLoaded = true;
 
   var SECTION_ID = "contact";
-  var TO_EMAIL = "saakshvijadhav@gmail.com";
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + TO_EMAIL;
-  var FORM_VERSION = "9";
+  var TO_EMAIL = "saakshi@brandhivesocials.com";
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = window.BH_WEB3FORMS_ACCESS_KEY || "";
+  var FORM_VERSION = "10";
 
   var PACKAGES = [
     {
@@ -2639,16 +2640,16 @@
     setSubmitting(form, true);
     setStatus(form, "Sending your enquiry…", "pending");
 
-    var payload = new FormData();
-    payload.append("name", data.name);
-    payload.append("email", data.email);
-    payload.append("package", data.package);
-    payload.append("phone", data.phone);
-    payload.append("note", data.note || "—");
-    payload.append("_subject", "BrandHive enquiry — " + data.package);
-    payload.append("_template", "table");
-    payload.append("_captcha", "false");
-    payload.append("_honey", "");
+    var subject = "BrandHive enquiry — " + data.name + " — " + data.package;
+    var payload = {
+      access_key: ACCESS_KEY,
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      package: data.package,
+      subject: subject,
+      message: data.note || "No additional note provided.",
+    };
 
     var done = function (ok, message) {
       setSubmitting(form, false);
@@ -2668,6 +2669,11 @@
       }
     };
 
+    if (!ACCESS_KEY) {
+      done(false, "The online form is not configured yet. Opening your email app…");
+      return;
+    }
+
     if (!window.fetch) {
       done(false);
       return;
@@ -2680,8 +2686,11 @@
     fetch(FORM_ENDPOINT, {
       signal: controller ? controller.signal : undefined,
       method: "POST",
-      body: payload,
-      headers: { Accept: "application/json" },
+      body: JSON.stringify(payload),
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
     })
       .then(function (res) {
         return res.json().catch(function () {
@@ -2691,7 +2700,8 @@
             done(
               true,
               (json && json.message) ||
-                "Thanks — your enquiry was sent to " + TO_EMAIL + ".",
+                (json && json.body && json.body.message) ||
+                "Thanks, " + data.name + " — your enquiry has been sent.",
             );
           } else {
             done(false);
