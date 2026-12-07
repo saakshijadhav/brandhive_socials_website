@@ -665,9 +665,7 @@
 
 /* --- collaborators.js --- */
 /**
- * Brand Collaborators logo marquee - sibling BELOW Services (never inside it).
- * Scroll reveal mirrors Hero → Clients: tucked under the Services box with
- * translateY + scale as that box scrolls away.
+ * Brand Collaborators logo marquee - sibling below Services, always visible.
  */
 (function () {
   "use strict";
@@ -675,8 +673,6 @@
   var SECTION_ID = "collaborators";
   var TITLE = "Brand Collaborators";
   var mutating = false;
-  var scrollBound = false;
-  var reduceMotion = false;
 
   var BRAND_COLLABORATOR_LOGOS = [
     {
@@ -708,10 +704,6 @@
       alt: "Zomato",
     },
   ];
-
-  function clamp(n, min, max) {
-    return Math.max(min, Math.min(max, n));
-  }
 
   function getServices() {
     return (
@@ -783,62 +775,26 @@
     return marquee;
   }
 
-  function updateReveal() {
+  function updateLayout() {
     var section = document.getElementById(SECTION_ID);
     var panel = section && section.querySelector(".bh-collaborators__panel");
-    var services = getServices();
-    if (!section || !panel || !services) return;
+    if (!section || !panel) return;
 
-    var mainGap = 190;
-    try {
-      if (window.matchMedia("(max-width: 809.98px)").matches) mainGap = 50;
-      else if (window.matchMedia("(max-width: 1199.98px)").matches)
-        mainGap = 120;
-    } catch (e) {}
-
-    if (reduceMotion) {
-      panel.style.transform = "none";
-      section.style.marginBottom = -mainGap + "px";
-      return;
-    }
-
-    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-    var servicesRect = services.getBoundingClientRect();
-    var start = vh * 0.92;
-    var end = vh * 0.28;
-    var progress = clamp((start - servicesRect.bottom) / (start - end), 0, 1);
-
-    var lift = window.matchMedia("(max-width: 809.98px)").matches ? 160 : 290;
-    var y = (1 - progress) * -lift;
-    var scale = 0.95 + progress * 0.05;
-    panel.style.transform =
-      "translate3d(0, " + y + "px, 0) scale(" + scale + ")";
-    section.style.marginBottom = -(mainGap + (1 - progress) * lift) + "px";
+    panel.style.transform = "none";
+    panel.style.willChange = "auto";
+    var parent = section.parentElement;
+    var parentStyle = parent && window.getComputedStyle(parent);
+    var parentGap = parentStyle
+      ? parseFloat(parentStyle.rowGap || parentStyle.gap) || 0
+      : 0;
+    var targetGap = window.innerWidth <= 809 ? 14 : 18;
+    var overlap = Math.max(0, parentGap - targetGap);
+    section.style.marginTop = "-" + overlap + "px";
+    section.style.marginBottom = "-" + overlap + "px";
   }
 
-  function bindScrollReveal() {
-    if (scrollBound) {
-      updateReveal();
-      return;
-    }
-    scrollBound = true;
-    reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        updateReveal();
-      });
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    updateReveal();
+  function keepVisible() {
+    updateLayout();
   }
 
   function ensurePanel(section) {
@@ -912,7 +868,7 @@
         if (existing.previousElementSibling !== services) {
           services.parentNode.insertBefore(existing, services.nextSibling);
         }
-        bindScrollReveal();
+        keepVisible();
         return;
       }
 
@@ -938,7 +894,7 @@
       logosHost.appendChild(buildMarquee());
 
       services.parentNode.insertBefore(section, services.nextSibling);
-      bindScrollReveal();
+      keepVisible();
     } finally {
       mutating = false;
     }
@@ -946,6 +902,7 @@
 
   function init() {
     ensureCollaborators();
+    window.addEventListener("resize", updateLayout, { passive: true });
     [600, 1800, 4000].forEach(function (ms) {
       setTimeout(ensureCollaborators, ms);
     });
@@ -992,7 +949,6 @@
   var SECTION_ID = "client-featured-on";
   var TITLE = "Client Featured On";
   var mutating = false;
-  var scrollBound = false;
 
   var FEATURED_LOGOS = [
     { src: "assets/icons/clients/collaborators/vogue.png?v=2", alt: "Vogue" },
@@ -1113,44 +1069,29 @@
     return false;
   }
 
-  function updateFeaturedReveal() {
+  function updateFeaturedLayout() {
     var section = document.getElementById(SECTION_ID);
-    var projects = getProjects();
     var panel = section && section.querySelector(".bh-collaborators__panel");
-    if (!section || !projects || !panel) return;
-    var phone = window.matchMedia("(max-width: 809.98px)").matches;
-    var tablet = window.matchMedia("(max-width: 1199.98px)").matches;
-    var gap = phone ? 50 : tablet ? 120 : 190;
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var height = window.innerHeight || 800;
-    var progress = reduced ? 1 : Math.max(0, Math.min(1,
-      (height * 0.92 - projects.getBoundingClientRect().bottom) / (height * 0.64)));
-    var lift = phone ? 160 : 290;
-    var y = (1 - progress) * -lift;
-    var scale = 0.95 + progress * 0.05;
-    panel.style.transform = reduced ? "none"
-      : "translate3d(0, " + y + "px, 0) scale(" + scale + ")";
-    panel.style.willChange = progress > 0 && progress < 1 ? "transform" : "auto";
-    section.style.marginBottom = -(gap + (1 - progress) * lift) + "px";
+    if (!section || !panel) return;
+    panel.style.transform = "none";
+    panel.style.willChange = "auto";
+    var parent = section.parentElement;
+    var parentStyle = parent && window.getComputedStyle(parent);
+    var parentGap = parentStyle
+      ? parseFloat(parentStyle.rowGap || parentStyle.gap) || 0
+      : 0;
+    var isPhone = window.innerWidth <= 809;
+    var targetTopGap = isPhone ? 24 : 32;
+    var targetBottomGap = isPhone ? 14 : 18;
+    var topOverlap = Math.max(0, parentGap - targetTopGap);
+    var bottomOverlap = Math.max(0, parentGap - targetBottomGap);
+    section.style.marginTop = "-" + topOverlap + "px";
+    section.style.marginBottom = "-" + bottomOverlap + "px";
   }
 
-  function syncFeaturedReveal() {
-    // Match the existing Services-to-Collaborators reveal, this time behind Work.
-    if (!scrollBound) {
-      scrollBound = true;
-      var ticking = false;
-      function scheduleReveal() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function () {
-          ticking = false;
-          updateFeaturedReveal();
-        });
-      }
-      window.addEventListener("scroll", scheduleReveal, { passive: true });
-      window.addEventListener("resize", scheduleReveal, { passive: true });
-    }
-    updateFeaturedReveal();
+  function keepFeaturedVisible() {
+    // Keep the section in normal flow; it no longer lifts in from behind Projects.
+    updateFeaturedLayout();
   }
 
   function ensureFeaturedOn() {
@@ -1175,7 +1116,7 @@
         if (existing.previousElementSibling !== projects) {
           projects.parentNode.insertBefore(existing, projects.nextSibling);
         }
-        syncFeaturedReveal();
+        keepFeaturedVisible();
         return;
       }
 
@@ -1201,7 +1142,7 @@
       logosHost.appendChild(buildMarquee());
 
       projects.parentNode.insertBefore(section, projects.nextSibling);
-      syncFeaturedReveal();
+      keepFeaturedVisible();
     } finally {
       mutating = false;
     }
@@ -1209,6 +1150,7 @@
 
   function init() {
     ensureFeaturedOn();
+    window.addEventListener("resize", updateFeaturedLayout, { passive: true });
     [700, 2000, 4500].forEach(function (ms) {
       setTimeout(ensureFeaturedOn, ms);
     });

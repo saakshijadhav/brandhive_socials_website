@@ -2976,23 +2976,18 @@ footer [data-framer-name="Social"] a[href*="dribbble"] {
   }
 }
 
-/*
-  Brand Collaborators - sibling BELOW Services (not inside it).
-  Mirrors Hero → Clients: tucked under the Services box and scroll-revealed.
-*/
+/* Brand Collaborators follows Services in normal page flow. */
 #services.framer-8d5aox,
 section#services[data-framer-name="Services"] {
-  /* Stacking only - Services stays the covering box over Brand Collaborators */
-  z-index: 2;
+  z-index: auto;
 }
 
 .bh-collaborators {
   position: relative;
-  z-index: 1;
+  z-index: auto;
   width: 100%;
-  /* Cancel Main gap and tuck under Services like Clients under Hero */
-  margin-top: -190px;
-  margin-bottom: -190px;
+  margin-top: 0;
+  margin-bottom: 0;
   padding: 0;
   box-sizing: border-box;
   background: transparent;
@@ -3007,8 +3002,8 @@ section#services[data-framer-name="Services"] {
   padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 36px) 0;
   box-sizing: border-box;
   transform-origin: 50% 0%;
-  will-change: transform;
-  transform: translate3d(0, -290px, 0) scale(0.95);
+  will-change: auto;
+  transform: none;
 }
 
 .bh-collaborators__inner {
@@ -3117,15 +3112,15 @@ section#services[data-framer-name="Services"] {
 
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .bh-collaborators {
-    margin-top: -120px;
-    margin-bottom: -120px;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 }
 
 @media (max-width: 809.98px) {
   .bh-collaborators {
-    margin-top: -50px;
-    margin-bottom: -50px;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
   .bh-collaborators__panel {
@@ -3153,10 +3148,9 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
 
 .bh-client-featured.bh-collaborators,
 #client-featured-on.bh-collaborators {
-  z-index: 1;
-  margin-top: -190px;
-  /* Main gap (190) + extra pull so the next section sits tight under the logos */
-  margin-bottom: -190px;
+  z-index: auto;
+  margin-top: 0;
+  margin-bottom: 0;
   padding: 0;
   background: transparent;
   color: #0a0a0a;
@@ -3232,8 +3226,8 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .bh-client-featured.bh-collaborators,
   #client-featured-on.bh-collaborators {
-    margin-top: -120px;
-    margin-bottom: -120px;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
   .bh-client-featured .bh-collaborators__panel,
@@ -3245,9 +3239,8 @@ section[data-framer-name="Projects"]:has(+ #client-featured-on) {
 @media (max-width: 809.98px) {
   .bh-client-featured.bh-collaborators,
   #client-featured-on.bh-collaborators {
-    /* Leave a little air above and below (Main gap is 50px) */
-    margin-top: -50px;
-    margin-bottom: -50px;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
   .bh-client-featured .bh-collaborators__panel,
@@ -7164,5 +7157,389 @@ section[data-framer-name="Projects"] .framer-4olikp {
   section[data-framer-name="Hero"] .bh-hero-copy > .bh-hero-copy__body:first-of-type,
   section[data-framer-name="Hero"] .bh-hero-copy__body + .bh-hero-copy__body {
     margin-top: 0;
+  }
+}
+
+/* Keep client and press strips visible in normal page flow. */
+.framer-7u37s9[data-framer-name="Clients"],
+.framer-7u37s9[data-framer-name="Clients"] [data-framer-appear-id] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* The source Clients layout had 70px gaps between its label and logo strip. */
+.framer-7u37s9[data-framer-name="Clients"] .framer-1tc7eep,
+.framer-7u37s9[data-framer-name="Clients"] .framer-71ja9w {
+  gap: clamp(16px, 2vw, 24px) !important;
+}
+
+.framer-7u37s9[data-framer-name="Clients"] .framer-71ja9w {
+  gap: clamp(14px, 1.8vw, 22px) !important;
+}
+
+.bh-collaborators__panel {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  will-change: auto !important;
+  padding-top: clamp(12px, 1.4vw, 18px) !important;
+  padding-bottom: 0 !important;
+}
+
+.bh-collaborators__inner {
+  gap: clamp(12px, 1.5vw, 18px) !important;
+}
+
+/* Match Clients and Client Featured On to the original Collaborators scale. */
+.framer-7u37s9[data-framer-name="Clients"] .bh-clients-marquee__track-source > *,
+.framer-7u37s9[data-framer-name="Clients"] .bh-clients-marquee__track-clone > *,
+.bh-client-featured .bh-clients-marquee__track-source > *,
+.bh-client-featured .bh-clients-marquee__track-clone > * {
+  flex-basis: clamp(156px, 15.5vw, 200px) !important;
+  width: clamp(156px, 15.5vw, 200px) !important;
+  height: clamp(86px, 8.8vw, 104px) !important;
+}
+
+.framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card,
+.bh-client-featured .bh-client-logo-card {
+  padding: clamp(16px, 2vw, 24px) !important;
+}
+
+.framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card__img,
+.bh-client-featured .bh-client-logo-card__img {
+  max-width: 82% !important;
+  max-height: 64% !important;
+}
+
+.framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg,
+.bh-client-featured .bh-client-logo-card--lg {
+  padding: clamp(12px, 1.4vw, 18px) !important;
+}
+
+.framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg .bh-client-logo-card__img,
+.bh-client-featured .bh-client-logo-card--lg .bh-client-logo-card__img {
+  max-width: 90% !important;
+  max-height: 76% !important;
+}
+
+.bh-client-featured .bh-collaborators__panel {
+  padding-top: clamp(12px, 1.4vw, 18px) !important;
+  padding-bottom: 0 !important;
+}
+
+.bh-client-featured .bh-collaborators__inner {
+  gap: clamp(12px, 1.5vw, 18px) !important;
+}
+
+/* Give the featured press logos a modest size increase inside unchanged cards. */
+.bh-client-featured .bh-client-logo-card__img {
+  max-width: 88% !important;
+  max-height: 70% !important;
+}
+
+.bh-client-featured .bh-client-logo-card--lg .bh-client-logo-card__img {
+  max-width: 94% !important;
+  max-height: 80% !important;
+}
+
+/* The section ID has stronger CSS specificity than its feature class. */
+#client-featured-on .bh-client-logo-card__img {
+  max-width: 100% !important;
+  max-height: 96% !important;
+}
+
+#client-featured-on .bh-client-logo-card--lg .bh-client-logo-card__img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+@media (max-width: 809.98px) {
+  /* Leave a clear gutter around the black hero frame on narrow phones. */
+  section[data-framer-name="Hero"] .framer-1b8ph4g {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 10px !important;
+  }
+
+  /* Disable the hero entrance transform that can feel like size jitter while scrolling. */
+  section[data-framer-name="Hero"] .framer-n6szvs {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-brand__word {
+    font-size: clamp(28px, 8.2vw, 42px) !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-clients-marquee__track-source > *,
+  .framer-7u37s9[data-framer-name="Clients"] .bh-clients-marquee__track-clone > * {
+    flex-basis: clamp(136px, 40vw, 172px) !important;
+    width: clamp(136px, 40vw, 172px) !important;
+    height: clamp(74px, 21vw, 90px) !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .framer-1tc7eep,
+  .framer-7u37s9[data-framer-name="Clients"] .framer-71ja9w {
+    gap: 16px !important;
+  }
+
+  .bh-collaborators__panel,
+  .bh-client-featured .bh-collaborators__panel {
+    padding: 18px 18px 0 !important;
+  }
+
+  .bh-collaborators__inner {
+    gap: 14px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card,
+  .bh-client-featured .bh-client-logo-card {
+    padding: clamp(16px, 2vw, 24px) !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card__img,
+  .bh-client-featured .bh-client-logo-card__img {
+    max-width: 82% !important;
+    max-height: 64% !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg,
+  .bh-client-featured .bh-client-logo-card--lg {
+    padding: 12px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg .bh-client-logo-card__img,
+  .bh-client-featured .bh-client-logo-card--lg .bh-client-logo-card__img {
+    max-width: 90% !important;
+    max-height: 76% !important;
+  }
+
+  .bh-collaborators__panel,
+  .bh-client-featured .bh-collaborators__panel {
+    padding-top: 12px !important;
+    padding-bottom: 0 !important;
+  }
+
+  .bh-collaborators__inner {
+    gap: 12px !important;
+  }
+}
+
+/* Give the existing hero wave a little more contrast without changing its shape. */
+section[data-framer-name="Hero"] > [data-framer-name="First screen"]
+  .framer-Tl0Oq > .framer-143hdec-container > [aria-hidden="true"] {
+  filter: brightness(1.55) !important;
+}
+
+/* Keep the hero title steady on tablet widths as well as phones. */
+@media (max-width: 1199.98px) {
+  section[data-framer-name="Hero"] .framer-n6szvs {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  section[data-framer-name="Hero"] .bh-hero-brand__word {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tablet logo sizing: modestly larger artwork with the same card dimensions. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card {
+    padding: 12px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card__img {
+    width: 100%;
+    height: 100%;
+    max-width: 88% !important;
+    max-height: 72% !important;
+    object-fit: contain;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg {
+    padding: 10px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg .bh-client-logo-card__img {
+    max-width: 96% !important;
+    max-height: 84% !important;
+  }
+}
+
+/* Phone logo sizing: larger marks for all three logo strips. */
+@media (max-width: 809.98px) {
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card {
+    padding: 10px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card__img {
+    width: 100%;
+    height: 100%;
+    max-width: 92% !important;
+    max-height: 78% !important;
+    object-fit: contain;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg {
+    padding: 8px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg .bh-client-logo-card__img {
+    max-width: 96% !important;
+    max-height: 86% !important;
+  }
+
+  #client-featured-on .bh-client-logo-card {
+    padding: 4px !important;
+  }
+
+  #client-featured-on .bh-client-logo-card__img {
+    width: 100%;
+    height: 100%;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain;
+  }
+
+  #client-featured-on .bh-client-logo-card--lg {
+    padding: 3px !important;
+  }
+
+  #client-featured-on .bh-client-logo-card--lg .bh-client-logo-card__img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+}
+
+/* The touch layouts give every client logo more room without enlarging rows. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card {
+    padding: 12px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card__img {
+    max-width: 88% !important;
+    max-height: 72% !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg {
+    padding: 10px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg .bh-client-logo-card__img {
+    max-width: 96% !important;
+    max-height: 84% !important;
+  }
+
+  #client-featured-on .bh-client-logo-card {
+    padding: 6px !important;
+  }
+
+  #client-featured-on .bh-client-logo-card--lg {
+    padding: 5px !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card {
+    padding: 10px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card__img {
+    max-width: 92% !important;
+    max-height: 78% !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg {
+    padding: 8px !important;
+  }
+
+  .framer-7u37s9[data-framer-name="Clients"] .bh-client-logo-card--lg .bh-client-logo-card__img,
+  .bh-collaborators:not(.bh-client-featured) .bh-client-logo-card--lg .bh-client-logo-card__img {
+    max-width: 96% !important;
+    max-height: 86% !important;
+  }
+
+  #client-featured-on .bh-client-logo-card {
+    padding: 4px !important;
+  }
+
+  #client-featured-on .bh-client-logo-card--lg {
+    padding: 3px !important;
+  }
+}
+
+/* The Featured On PNGs have large transparent borders; zoom artwork, not cards. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  #client-featured-on .bh-client-logo-card__img {
+    transform: scale(1.35);
+    transform-origin: center;
+  }
+
+  #client-featured-on .bh-client-logo-card--lg .bh-client-logo-card__img {
+    transform: scale(1.45);
+  }
+
+  #client-featured-on .bh-client-logo-card__img[src*="forbes.png"] {
+    transform: scale(1.7);
+  }
+}
+
+@media (max-width: 809.98px) {
+  #client-featured-on .bh-client-logo-card__img {
+    transform: scale(1.65);
+    transform-origin: center;
+  }
+
+  #client-featured-on .bh-client-logo-card--lg .bh-client-logo-card__img {
+    transform: scale(1.75);
+  }
+
+  #client-featured-on .bh-client-logo-card__img[src*="forbes.png"] {
+    transform: scale(2.15);
+  }
+
+}
+
+@media (max-width: 479.98px) {
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .ssr-variant,
+  section[data-framer-name="Hero"] .framer-1kxwov3 > .framer-1vjzos2-container,
+  section[data-framer-name="Hero"] .framer-vAymd,
+  section[data-framer-name="Hero"] .framer-vAymd.framer-1wwdfxz {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Company"] {
+    width: max-content !important;
+    max-width: 100% !important;
+  }
+
+  section[data-framer-name="Hero"] .framer-vAymd [data-framer-name="Team Member Company"] .framer-text {
+    white-space: nowrap !important;
   }
 }

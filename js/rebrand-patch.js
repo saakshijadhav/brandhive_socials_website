@@ -311,42 +311,14 @@
     var tablet =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(min-width: 810px) and (max-width: 1199.98px)").matches;
-    var shortLandscape = window.innerWidth >= 568 && window.innerHeight <= 550;
-    if (mobile || tablet) {
-      var usableHeight = window.innerHeight - 68;
-      var phone = window.innerWidth < 600;
-      hi = Math.min(hi, phone ? 86 : 162,
-        Math.floor(usableHeight / (phone ? 7.6 : 5.1)));
-      if (shortLandscape) hi = Math.min(hi, 52);
+    if (mobile) {
+      var phoneSize = Math.round(window.innerWidth * 0.082);
+      hi = Math.min(hi, Math.max(28, Math.min(42, phoneSize)));
+    } else if (tablet) {
+      var tabletSize = Math.round(window.innerWidth * 0.052);
+      hi = Math.min(hi, Math.max(36, Math.min(46, tabletSize)));
     } else {
       hi = Math.min(hi, Math.floor(available / 4.05), 132);
-    }
-    var grid = brand.closest(".framer-1kxwov3");
-    function fitsStackHeight() {
-      if (!(mobile || tablet) || shortLandscape || !grid) return true;
-      var brandBlock = grid.querySelector(".framer-13u7xh5");
-      var copy = grid.querySelector(".framer-hsxobt");
-      var founder = Array.prototype.find.call(grid.querySelectorAll(".framer-vAymd"), function (card) {
-        return card.getBoundingClientRect().height > 0;
-      });
-      if (!brandBlock || !copy || !founder) return true;
-      var founderItem = founder;
-      for (var parent = founder.parentElement; parent && parent !== grid; parent = parent.parentElement) {
-        if (window.getComputedStyle(parent).display !== "contents") founderItem = parent;
-      }
-      function outerHeight(element) {
-        var itemStyle = window.getComputedStyle(element);
-        return element.getBoundingClientRect().height +
-          (parseFloat(itemStyle.marginTop) || 0) + (parseFloat(itemStyle.marginBottom) || 0);
-      }
-      var style = window.getComputedStyle(grid);
-      var needed = outerHeight(brandBlock) + outerHeight(copy) + outerHeight(founderItem) +
-        (parseFloat(style.rowGap) || 0) * 2 +
-        (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
-      var header = Math.max(60, parseFloat(document.documentElement.style.getPropertyValue("--bh-header-height")) || 60);
-      var screen = grid.closest('[data-framer-name="First screen"]');
-      var gutter = screen ? parseFloat(window.getComputedStyle(screen).paddingBottom) || 8 : 8;
-      return needed <= window.innerHeight - header - gutter + 0.5;
     }
     var best = lo;
 
@@ -356,7 +328,7 @@
       words.forEach(function (word) {
         word.style.setProperty("font-size", mid + "px", "important");
       });
-      if (probe.scrollWidth <= available + 0.5 && fitsStackHeight()) {
+      if (probe.scrollWidth <= available + 0.5) {
         best = mid;
         lo = mid + 1;
       } else {
