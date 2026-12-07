@@ -311,12 +311,9 @@
     var tablet =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(min-width: 810px) and (max-width: 1199.98px)").matches;
-    if (mobile) {
-      var phoneSize = Math.round(window.innerWidth * 0.082);
-      hi = Math.min(hi, Math.max(28, Math.min(42, phoneSize)));
-    } else if (tablet) {
-      var tabletSize = Math.round(window.innerWidth * 0.052);
-      hi = Math.min(hi, Math.max(36, Math.min(46, tabletSize)));
+    if (mobile || tablet) {
+      // Keep the earlier hero scale while avoiding viewport-height-based resizing.
+      hi = Math.min(hi, mobile ? 86 : 162);
     } else {
       hi = Math.min(hi, Math.floor(available / 4.05), 132);
     }

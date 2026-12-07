@@ -7271,7 +7271,6 @@ section[data-framer-name="Projects"] .framer-4olikp {
   }
 
   section[data-framer-name="Hero"] .bh-hero-brand__word {
-    font-size: clamp(28px, 8.2vw, 42px) !important;
     transform: none !important;
     transition: none !important;
   }
